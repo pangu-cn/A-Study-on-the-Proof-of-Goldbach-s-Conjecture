@@ -1,0 +1,175 @@
+% !TeX program = xelatex
+% 强哥德巴赫猜想研究论文模板
+% 编译示例：xelatex 论文模板.tex
+% 注意：此模板不代表已有证明。提交前替换所有方括号占位符，删除不适用章节，核实每条引用。
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\geometry{margin=2.7cm}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+% --- 定理环境 ---
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{conjecture}[theorem]{猜想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{说明}
+
+% --- 常用记号；按全文实际约定修改 ---
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\Gold}{\mathcal{G}}
+\newcommand{\GC}{\text{GC}}
+\newcommand{\Rtwo}{R_2}
+\DeclareMathOperator{\li}{li}
+
+\title{[论文标题：准确描述本文实际证明的结果]}
+\author{[作者姓名]\\[单位 / 联系方式]}
+\date{[日期]}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+[用 150--250 字说明研究问题、已证明的精确结果、主要方法和适用范围。若本文只有计算、启发式或部分结果，必须明确说明；不要把未证明的强哥德巴赫猜想写成本文结论。]
+\end{abstract}
+
+\noindent\textbf{关键词：} [解析数论；筛法；圆法；哥德巴赫问题；按需填写]
+
+\noindent\textbf{数学分类号：} [按投稿要求填写]
+
+\section{问题与主要结果}
+
+\begin{definition}[强哥德巴赫猜想]
+每个偶整数 $N\ge 4$ 均可写成两个素数之和，即存在素数 $p,q$ 使得 $N=p+q$。
+本文允许 $p=q$；如采用不同约定，请在此明确说明。
+\end{definition}
+
+定义表示数的计数约定：
+\[
+R_2(N)=\#\{(p,q): p,q\text{ 为素数且 }p+q=N\},
+\]
+此处按有序对计数。[若改为无序计数，请相应调整后文常数。]
+
+\begin{conjecture}[强哥德巴赫猜想；背景问题，非本文定理]
+对每个偶整数 $N\ge4$，都有 $R_2(N)>0$。
+\end{conjecture}
+
+\paragraph{本文结果状态。}
+[选择并准确描述：本文证明的定理 / 条件性定理 / 部分结果 / 有限计算验证 / 启发式分析。]
+当前尚未证明的命题不得放入“定理”环境，也不得在摘要或结论中暗示其已解决。
+
+\begin{theorem}[本文主要结果]
+[在此填写精确陈述，包括所有量词、范围、假设及结论。若尚无严格证明，请将本环境改成“目标命题（待证）”的普通文字，或移除此环境。]
+\end{theorem}
+
+\paragraph{与已知结果的区别。}
+[逐条比较最接近的文献结果，说明本文新增了什么；如没有新定理，应直说并把稿件定位为综述、研究计划或实验报告。]
+
+\section{符号、假设与预备知识}
+
+\begin{definition}[本文使用的对象]
+[定义专用记号、参数范围、素数计数约定，以及“大 $N$”“充分大”等术语的精确定义。]
+\end{definition}
+
+\begin{lemma}[已知引理或引用定理]
+[写出准确版本并列明来源。注明假设、误差项、有效常数和适用范围；若为直接引用，请标为“引用定理”。]
+\end{lemma}
+
+\begin{proof}
+[若为引用结果，给出引用及使用条件核验；若为本人的结果，提供完整证明。]
+\end{proof}
+
+\section{证明策略与关键困难}
+
+[概述论证路线，逐项说明哪些步骤是已证引理、哪些依赖外部定理、哪些是本文要证明的内容。不得以“显然”“标准方法”跳过影响结论的估计。]
+
+\begin{enumerate}[label=\arabic*.]
+  \item [主项或主弧贡献及其推导。]
+  \item [误差项控制、均匀性和参数选择。]
+  \item [逐点结论如何覆盖每个目标整数；如只能得到平均/密度一结论，应明确写出。]
+  \item [小范围、边界情况及有效阈值的处理。]
+\end{enumerate}
+
+\section{主要证明}
+
+\begin{lemma}[关键技术引理]
+[陈述可独立核查的技术命题。]
+\end{lemma}
+
+\begin{proof}
+[分步证明。每一步写出所用估计、变量范围、误差依赖及引用。特别检查量词交换、平均到逐点的跳步、以及隐含的未证假设。]
+\end{proof}
+
+\begin{proof}[定理 \thetheorem 的证明]
+[从前述引理逐项推出结论。证明完毕前检查所有参数范围和剩余有限例外。]
+\end{proof}
+
+\section{计算实验（如适用）}
+
+本节所有计算结论均是有限范围证据，不能替代对全部整数的证明。
+
+\begin{itemize}
+  \item 目标与精确验证区间：[填写。]
+  \item 算法与完整性依据：[筛法 / 素性测试 / 分段覆盖证明。]
+  \item 软件、版本、硬件与依赖：[填写。]
+  \item 溢出处理、边界测试及独立核验：[填写。]
+  \item 复现命令、输入和输出摘要：[填写或链接仓库文件。]
+\end{itemize}
+
+\section{限制与未解决问题}
+
+[精确列出本文没有证明的内容、依赖条件、尚未消除的误差项、未核验的文献和结论适用边界。尤其说明本文结果是否足以推出 $R_2(N)>0$ 对每个偶数成立。]
+
+\section{结论}
+
+[只总结已实际证明或完成的工作。若强哥德巴赫猜想仍未解决，请明确陈述本文没有证明该猜想。提出下一步时，写成可检验的数学问题而非未经论证的承诺。]
+
+\begin{thebibliography}{99}
+
+\bibitem{HL1923}
+Hardy, G. H., and Littlewood, J. E.,
+\emph{Some Problems of ``Partitio Numerorum.'' III. On the Expression of a Number as a Sum of Primes},
+Acta Mathematica 44 (1923), 1--70.
+DOI: \url{https://doi.org/10.1007/BF02403921}.
+
+\bibitem{Helfgott2015}
+H. A. Helfgott,
+\emph{The ternary Goldbach problem},
+arXiv:1501.05438, version 2, 2015.
+\url{https://arxiv.org/abs/1501.05438}.
+
+\bibitem{GoldbachEvidence2014}
+T. Oliveira e Silva, S. Herzog, and S. Pardi,
+\emph{Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$},
+Mathematics of Computation 83 (2014), no. 288, 2033--2060.
+DOI: \url{https://doi.org/10.1090/S0025-5718-2013-02787-1}.
+
+\bibitem{Chen}
+[作者、准确题名、期刊、卷期、页码、年份及 DOI/稳定链接。提交前核对原刊。]
+
+\end{thebibliography}
+
+\appendix
+\section{独立审查清单（提交前删除或移至内部笔记）}
+
+\begin{itemize}
+  \item 结论中的量词是否覆盖所有目标整数，而非仅平均或几乎所有？
+  \item 是否将计算、启发式或条件性结果误写成无条件定理？
+  \item 每个被调用定理的假设、范围和常数是否核实？
+  \item 所有边界值、奇偶性、模数障碍和有限例外是否处理？
+  \item 主项是否确实大于误差项，且常数/渐近记号没有隐藏依赖？
+  \item 是否存在循环论证、默认使用待证猜想或从“多数”跳到“全部”的问题？
+  \item 计算是否可复现，且验证完整性有依据？
+  \item 引文书目信息是否与原始来源一致？
+\end{itemize}
+
+\end{document}
