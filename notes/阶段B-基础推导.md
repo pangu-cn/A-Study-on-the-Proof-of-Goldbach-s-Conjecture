@@ -79,7 +79,7 @@ I_{\mathfrak m}(N)=\int_{\mathfrak m}S_\Lambda(\alpha)^2e(-N\alpha)d\alpha.
 \]
 两项各自可能是复数，但它们的和 $W(N)$ 为实数。
 
-**命题 4［基础推导；充分条件而非已完成的估计］**：如果对某个 $N$ 有已证明的实数界
+**命题 4［基础推导；充分条件而非已完成的估计］**：固定一个偶整数 $N\ge4$，令 $M(N)$ 为实数，$E_{\mathfrak M}(N),E_{\mathfrak m}(N)$ 为非负实数。如果有已证明的界
 \[
 \operatorname{Re}I_{\mathfrak M}(N)\ge M(N)-E_{\mathfrak M}(N),\qquad
 |I_{\mathfrak m}(N)|\le E_{\mathfrak m}(N),
@@ -93,6 +93,8 @@ M(N)-E_{\mathfrak M}(N)-E_{\mathfrak m}(N)>B(N),
 证明：$W(N)=\operatorname{Re}I_{\mathfrak M}+\operatorname{Re}I_{\mathfrak m}\ge M-E_{\mathfrak M}-E_{\mathfrak m}>B$，而引理 3 给 $G\ge W-B>0$。证毕。
 
 **尚未解决的核心**：本笔记没有给出对所有充分大偶数均满足上述严格不等式的主弧/次弧估计。因此命题 4 只是定位研究任务的充分条件，不是强猜想的证明。Helfgott 的三元估计不能直接填入这里的二次积分。
+
+**统一版本［条件性归约］**：若存在明确整数阈值 $N_0\ge4$，使上述假设和严格不等式对每个偶数 $N\ge N_0$ 成立，则这些偶数均有二素数表示；若再逐个核验 $4\le N<N_0$ 的所有偶数，才覆盖强猜想的全部范围。这里尚未给出这样的估计或阈值，文字上的量词明确化不构成对它们的证明。
 
 ## 5. 平均到逐点为什么需要额外论证
 
