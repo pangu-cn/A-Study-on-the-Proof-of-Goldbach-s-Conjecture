@@ -1,0 +1,199 @@
+% !TeX program = xelatex
+% Internal research note. This is not a proof of strong Goldbach.
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry,hyperref,enumitem}
+\geometry{margin=2.7cm}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{proposition}{命题}[section]
+\newtheorem{lemma}[proposition]{引理}
+\newtheorem{corollary}[proposition]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{说明}
+\DeclareMathOperator{\cond}{cond}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+
+\title{Pintz 二元 Goldbach 异常集方法的局部条件桥与参数缺口\\\large 研究札记（非完整证明）}
+\author{[作者信息待补]}
+\date{2026年12月17日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文记录对 Pintz 二元 Goldbach 异常集方法的一组可复核局部推导及尚未闭合的接口。我们给出同一零集合上的有限高度显式公式尾项、星号零和推出统一主弧正性的条件引理、固定参数次弧异常集的参数平均计数桥，以及同一 block 的完整 $\Lambda$ 卷积余量超过素数幂扣除量时推出纯素数表示的代数引理。我们还核对了 Part I 的共同参数显式公式与 Part II 正常分支在固定共同有限零集后的整除模式分组接口；该段没有逐目标重新选择 $P$，但实际零集仍须满足相应估计。本文复算了 $\vartheta=.281$ 下 Case 7/8 的若干数值门槛，并记录外部零密度输入的范围和出处边界。本文没有证明强哥德巴赫猜想，也没有从 Pintz 的零密度预算独立推出所有偶数的表示；关键未决项包括实际星号零和、Case 1--8 上游界、外部零密度参数兼容和异常集到逐点结论的闭合。
+\end{abstract}
+
+\noindent\textbf{关键词：} Goldbach 异常集；圆法；主弧；次弧；零密度；参数均匀性
+
+\noindent\textbf{MSC 2020：} 11P32, 11N36, 11M26（分类号为暂拟）
+
+\section{问题与本文范围}
+
+\begin{definition}[强哥德巴赫猜想]
+对每个偶整数 $N\ge4$，存在素数 $p,q$ 使 $N=p+q$。本稿允许 $p=q$，并以有序表示数
+\[
+G(N)=\sum_{p+q=N}\log p\log q
+\]
+作为表示正性的对象。
+\end{definition}
+
+强哥德巴赫猜想仍是开放问题。Pintz Part II 的 Theorem 1 声称异常集满足 $E(X)<X^{0.72}$（阈值 ineffective）\cite[Theorem 1]{PintzII}；该正指数界并不蕴含异常集为空。本文整理的项目级结果是局部代数命题和带明确假设的桥，不是新证明所有偶数均可表示的定理。
+
+本文状态标签：
+\begin{itemize}[nosep]
+\item \textbf{项目已证明：} 本文给出完整代数证明的局部引理；
+\item \textbf{引用输入：} Pintz 或其他作者的定理/公式，项目未重证其原始证明；
+\item \textbf{条件性桥：} 结论依赖列明但尚未证明的均匀零和、参数或弧估计；
+\item \textbf{待核：} 原文引用的对象、常数或参数适用范围尚未逐项认证。
+\end{itemize}
+
+\section{共同参数显式公式与有限高度截尾}
+
+Pintz Part II Theorem A (2.10) 的句法为逐目标存在 $P$；Part I Theorem 1 则给出对所有 $m\le X$ 同时成立的共同 $P$ 公式\cite[Theorem 1]{PintzI}。Part II 明确说其公式来自 Part I Theorem 1 与 Main Lemma 1\cite[§2, after (2.13)]{PintzII}。本节从 Part I 全公式直接截尾，而不把其 §10 (10.27) 中带 $[r_i,r_j]\le P$ 的和误作无限制的零对和。
+
+记 Part I 异常零集为
+\[
+\mathcal E=\{(\rho,\chi):\cond\chi=r\le P,\ \beta\ge1-H/\log X,\ |\gamma|\le\sqrt X\},
+\]
+并令 $\mathcal E_T=\{(\rho,\chi)\in\mathcal E:|\gamma|\le T\}$，$1\le T\le\sqrt X$。这里 $\rho=\beta+i\gamma$。
+
+\begin{proposition}[全异常零和的统一有限高度截尾；局部项目推导]
+假设采用 Part I Theorem 1 的共同 $P$ 公式，并把其 Main Lemma 系数界及 §10 的零数上界作为引用输入。固定 $H$ 及其余 Part I 参数。则对所有目标 $m\le X$ 同时，Part I 公式可以改写为对完整 $\mathcal E_T^2$ 求和且无 $[r_i,r_j]\le P$ 限制，代价为
+\[
+O_{H,\epsilon_I,\eta_0}\!\left(\mathfrak S(m)\frac X{\sqrt T}\right)
++O_{\epsilon_I}\!\left(\mathfrak S(m)Xe^{-c_{\epsilon_I}H}+X^{1-\epsilon_0}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Part I §10 (10.3) 给 $|\mathcal E|\le K_H\ll e^{3H}$，固定参数后该数与 $m$ 无关。Main Lemma 给 $|\mathfrak S(\chi_i,\chi_j,m)|\le\mathfrak S(m)$，且 (10.25) 给
+\[
+\left|\frac{\Gamma(\rho_i)\Gamma(\rho_j)}{\Gamma(\rho_i+\rho_j)}\right|
+\ll \max(|\gamma_i|,|\gamma_j|)^{-1/2}.
+\]
+对全公式中至少一个 $|\gamma|>T$ 的零对，该 Gamma 因子至多 $O(T^{-1/2})$。又 $\beta_i,\beta_j\le1$，故 $m^{\beta_i+\beta_j-1}\le m\le X$。至多 $K_H^2$ 对，故所删项和为 $O_H(\mathfrak S(m)X/\sqrt T)$，一致于所有 $m$。加上 Part I Theorem 1 原余项即得。此论证从全 $\mathcal E^2$ 公式删项，故没有 (10.27) 另加的 LCM 限制。\end{proof}
+
+对偶数 $m$，Hardy--Littlewood 奇异级数有 Euler 乘积
+\[
+\mathfrak S(m)=2C_2\prod_{\substack{p\mid m\\p>2}}\frac{p-1}{p-2}\ge2C_2>0.
+\]
+因此除以 $\mathfrak S(m)m$ 后，上述余项为
+\[
+O_{H,\epsilon_I}(T^{-1/2})+O_{\epsilon_I}(e^{-c_{\epsilon_I}H})+O_{\epsilon_I}(X^{-\epsilon_0}).
+\]
+固定 $H$ 大、再取固定 $T$ 大、最后令 $X$ 足够大，可令该相对误差小于任意预先指定常数。该结论是对引用公式的有限代数截尾，不是零密度定理的重证。
+
+\section{星号零和的条件性主弧正性桥}
+
+对共同有限零集 $\mathcal E_T$，令 $W_m$ 表示 Part II (2.21) 的星号和，即对 $(1,1)$ 之外且满足 (2.13) 的零对求和 $X^{-\delta_i-\delta_j}$。令 $K_*$ 为共同零集的统一零数上界，$s_*=2C_2>1$。
+
+\begin{lemma}[主弧正性；条件性]
+取 $0<\kappa<1/8$。假设对某个共同固定的 $P,H,T$ 及 block 内每个目标 $m$，都成立：
+\begin{enumerate}[label=(\roman*),nosep]
+\item $W_m\le1-4\kappa$；
+\item 所有非星号对的广义奇异级数系数满足 $|\mathfrak S(\chi_i,\chi_j,m)|\le\eta_*$，且 $K_*^2\eta_*/s_*\le\kappa/2$；
+\item Part I 有限高度相对公式的复误差满足 $|\mathrm{Err}(m)|\le\kappa\mathfrak S(m)m$，一致于 block。
+\end{enumerate}
+则当 $X$ 足够大（固定 $H$）时
+\[
+\operatorname{Re}R_1(m)\ge\kappa\mathfrak S(m)m>0
+\]
+对 block 内所有偶数 $m$ 同时成立。
+\end{lemma}
+
+\begin{proof}
+$(1,1)$ 主极点项为 $\mathfrak S(m)m$。Beta 积分给 Gamma 商 $1+O(H/\log X)$ 的绝对上界；又 $D=\delta_i+\delta_j\le2H/\log X$ 且 $m\in[X/2,X]$，有 $m^{-D}\le(1+O(H/\log X))X^{-D}$。故星号项归一化总贡献至多 $(1+\kappa)(1-4\kappa)\le1-3\kappa$。非星号项至多 $K_*^2$ 项，$X$ 充分大时总贡献不超过 $\kappa$。再扣除公式误差 $\kappa$，主极点留下至少 $\kappa$。\end{proof}
+
+Part II 取 $\eta=\varepsilon/K^2$ 的做法可满足非星号预算，但该 $\eta$ 同时决定星号集合与 $C(\eta)$；星号和必须对这个最终固定的集合本身验证。此桥不证明 $W_m$ 小，也不提供 (2.23)–(2.46) 所需零密度估计。
+
+\section{逐目标参数到固定参数坏集的条件性平均桥}
+
+本节只给抽象的条件性计数结论。设一个有限目标 block 为 $M$，参数 $t=\log P$ 取于 $J=[\log P_0,\log P_1]$，其中 $0<P_0\le P_1$。对每个 $m\in M$，$A_m\subseteq J$ 是主弧公式及足够正余量成立的候选参数集合；令 $B(t)$ 为参数 $P=e^t$ 时 minor bound 失败的目标集。假设 $A_m$ 可测且 $|A_m|\ge\delta_X>0$，$B$ 联合可测，且对几乎处处 $t\in J$
+\[
+|B(t)|\le C\frac{X}{e^t}(\log X)^{10}
+\]
+其中 $C$ 与 $t$ 无关。再假设对 $t\in A_m\setminus B^{-1}(m)$，同一个 block 弧划分及完整 $\Lambda$ 权下的主余量减 minor 绝对误差严格超过素数幂扣除尾项 $Q(Y)$，所以该目标有纯素数表示。
+
+定义全坏目标
+\[
+F=\{m\in M:|\{t\in A_m:m\notin B(t)\}|=0\}.
+\]
+由 Fubini 双计数，
+\[
+|F|\delta_X\le\int_J|B(t)|dt
+\le CX(\log X)^{10}\left(\frac1{P_0}-\frac1{P_1}\right)
+\le \frac{CX(\log X)^{10}}{P_0}.
+\]
+因此若 $P_0\ge X^{\vartheta+\epsilon}$，则
+\[
+|F|\ll\frac{X^{1-\vartheta-\epsilon}(\log X)^{10}}{\delta_X}.
+\]
+例如要有 $|F|=o(X^{1-\vartheta})$，一个充分条件是 $\delta_X/(X^{-\epsilon}(\log X)^{10})\to\infty$。任意 $m\notin F$ 有正测度的 good 参数，故在上述假设下有纯素数表示。
+
+此桥的关键候选集宽度、参数统一的 minor 常数和主弧正余量目前都没有从 Pintz Theorem A 的单点存在性推出。它不产生无条件异常集界，也不是把“存在某个 $P_m$”直接换成公共参数。
+
+\section{同一 block 的完整 $\Lambda$ 卷积到纯素数表示}
+
+\begin{proposition}[主次弧余量超过素数幂尾项]
+设 $Y\ge2$ 为整数，$N\in[Y,2Y]$ 为偶数，$S_Y(\alpha)=\sum_{n\le2Y}\Lambda(n)e(n\alpha)$，并对整个 block 固定一个可测划分 $[0,1)=\mathfrak M_Y\sqcup\mathfrak m_Y$。令
+\[
+I_M(N)=\int_{\mathfrak M_Y}S_Y(\alpha)^2e(-N\alpha)d\alpha,\quad
+I_m(N)=\int_{\mathfrak m_Y}S_Y(\alpha)^2e(-N\alpha)d\alpha,
+\]
+$K(Y)=\lfloor\sqrt{2Y}\rfloor\lfloor\log_2(2Y)\rfloor$、$Q(Y)=2K(Y)\log^2(2Y)$，其中 $\log$ 为自然对数。若
+\[
+\operatorname{Re}I_M(N)\ge B_Y(N),\quad |I_m(N)|\le U_Y(N),\quad B_Y(N)-U_Y(N)>Q(Y),
+\]
+则 $N$ 可写成两个素数之和。
+\end{proposition}
+
+\begin{proof}
+Fourier 正交性给 $W(N)=I_M(N)+I_m(N)=\sum_{n=1}^{N-1}\Lambda(n)\Lambda(N-n)\ge0$。其中至少一端为严格素数幂 $p^k,k\ge2$ 的项不超过 $2K(Y)$ 个，每项权重至多 $\log^2(2Y)$，故 $0\le W(N)-G(N)\le Q(Y)$。假设推出 $W(N)\ge\operatorname{Re}I_M-|I_m|>Q(Y)$，所以 $G(N)>0$。\end{proof}
+
+这是真正从加权卷积到纯素数表示的代数桥，但其逐点主、次弧输入目前没有建立。
+
+\section{参数桥、案例算术与外部输入边界}
+
+\subsection{共同参数与零集分组}
+Part I Theorem 1 给共同 $P$、对所有 $m\le X$ 的公式；直接截尾得到上节完整 $\mathcal E_T^2$ 的相对公式。Part II §2 (2.23)–(2.46) 在给定同一共同有限异常零集 $R$ 及其参数后，按目标 $m$ 的导体整除模式分组，再处理 $S_0$、准对角类与零密度计数；结构审阅未发现逐目标重新选择 $P$。这只是对固定 $R$ 后量词结构的审计，不表示本项目已证明 Pintz 的计数估计，也不表示实际共同零集满足所需输入。将其迁移到 Part I 的具体 $P,H,T$、目标范围，以及所需的 $K,\eta,C(\eta)$ 参数一致性仍待核验；若更换统一零数上界 $K$，必须同步重定并重核 $\eta=\varepsilon/K^2$、星号集合与常数，不能只替换 $K$。
+
+直接套用 Part II Theorem A 的同一外层 $\varepsilon$ 有参数冲突：Part I §10 标准选参取 $\epsilon_0=\epsilon_I/[10(M+1)^2]$；若要保证其共同 $P$ 窗口嵌入宽度 $\epsilon_{\rm out}$ 的 II 窗口需 $\epsilon_I<\epsilon_{\rm out}$，而 II Theorem A 要求 $\epsilon_{\rm out}<\epsilon_0$。相对公式给了另一条可研究路线，但后续零密度/Cases 必须在 Part I cutoff 上重新核验。
+
+\subsection{Case 7 与 Case 8}
+Case 7 记 $w=1/\vartheta$，则 $A(w)=e^{-.04w}-e^{-2.421w}$，$S\le A^2+C(w)(2A+B(w))$。由 II (9.6) 与 Corollary 1 的 $E_1=15.6$，对 $w\ge8/3$ 得可迁移总和界 $B(w)\le15.6e^{-(w-8/3)2.421}$。在 $\vartheta=.281$ 时 $A\approx.86713748$、$B\le1.79968662$；要满足 $S<1$ 仍需认证逐类 $C(w)<.07019675$。没有该 $C$ 上界，故该候选参数未通过 Case 7。
+
+Case 8 在 $\varepsilon=10^{-4}$ 时 $\alpha=2279791/2310000$、$\beta=119989/70000$。若接受 $E_2=10.4$ 与 $2.87$ 为有效上界，两支阈值为
+\[
+E_2<\min\{(87/200)25^\alpha,(500/287)25^{\beta-1}\}
+\approx\min\{10.42672022,17.35389674\}.
+\]
+但正 $\varepsilon$ 的 $10.4$ 外向有效性未认证。另 Theorem G (4.15) 写 $\min\{A,B\}$，Case 8 (9.31) 用 $\max\{A,3.96\}$；需核实 cap 不活跃或另有补充零自由估计，当前不据此判原文错误。
+
+\subsection{外部零密度引用状态}
+Part II (2.14) 只称依赖 log-free zero-density theorems “cf. Jutila [10]”；该编号对应 Jutila, “Zero-density estimates for L-functions”（见书目），但未标精确原始定理号，(7.11) 虽打印较具体估计，其定理条件及推导仍未逐项核对。§4 的 E--G 引用 Xylouris/Heath--Brown，且带 $q_0(T,\varepsilon)$、高度与模数条件；表格和高度扩展未完整重审。Xylouris 的 Bonn 学位论文与 Acta Arith. 发表版分列，相关输入均仍是引用/待核，而非项目证明。
+
+\section{测试与复现}
+仓库测试命令：
+\begin{verbatim}
+python -m unittest discover -s tests -v
+python -O -m unittest discover -s tests -v
+\end{verbatim}
+本轮两种模式各 14 项通过。有限 DFT、归一化预算和 toy 零集截尾测试仅核有限代数，不验证 Gamma 因子估计、零密度定理、连续圆法积分或任何无穷数论结论。
+
+\section{限制与下一步}
+当前仍缺：(i) 目标共同 $P$ 下的实际星号零和 $W_m$ 与 $S_0$ 估计；(ii) Case 7 的逐类 $C(w)$ 上界；(iii) Case 8 的 Theorem G cap 接口及正 $\varepsilon$ 常数认证；(iv) Jutila、Heath--Brown、Xylouris 原始输入及其 $q,T,\varepsilon$ 条件的完整核验；(v) 固定 $P$ 的 minor 异常预算与共同主弧正性在同一目标集合的并合；(vi) 任意偶数逐点表示所需的有效阈值与有限低端闭合。本文没有证明 $R_2(N)>0$ 对所有偶数成立，也没有证明强哥德巴赫猜想。
+
+\begin{thebibliography}{99}
+\bibitem{PintzI} J. Pintz, \emph{A new explicit formula in the additive theory of primes with applications I. The explicit formula for the Goldbach and Generalized Twin Prime Problems}, arXiv:1804.05561v1 (2018), especially Theorem 1, Main Lemma 1, §§2, 7, 10. \url{https://arxiv.org/abs/1804.05561}.
+\bibitem{PintzII} J. Pintz, \emph{A new explicit formula in the additive theory of primes with applications II. The exceptional set in Goldbach's problem}, arXiv:1804.09084v2 (2018), especially §2, (2.21)--(2.46), §§4, 7, 9. \url{https://arxiv.org/abs/1804.09084}.
+\bibitem{JutilaZeroDensity} M. Jutila, \emph{Zero-density estimates for L-functions}, Acta Arith. 32 (1977), no. 1, 55--62. DOI: \url{https://doi.org/10.4064/aa-32-1-55-62}. Pintz II §2 (2.14) 的 “cf. Jutila [10]” 指向此零密度文献；该处仅为转引，原始定理条件仍待逐项核验。作者名与卷期页据 Crossref 元数据；Pintz II 参考文献[10]所印年份为 1975，与正式记录的 1977 有异，本稿采用正式记录。
+\bibitem{JutilaLinnik} M. Jutila, \emph{On Linnik's constant}, Math. Scand. 41 (1977), 45--62. DOI: \url{https://doi.org/10.7146/math.scand.a-11701}. 这是与上述零密度论文不同的文献，不能替代 Pintz II [10]。
+\bibitem{HeathBrown1992} D. R. Heath-Brown, \emph{Zero-free regions for Dirichlet $L$-functions, and the least prime in an arithmetic progression}, Proc. London Math. Soc. (3) 64 (1992), no. 2, 265--338. DOI: \url{https://doi.org/10.1112/plms/s3-64.2.265}.
+\bibitem{XylourisThesis} T. Xylouris, \emph{On Linnik's constant}, Diplomarbeit, Universität Bonn (2009; in German), arXiv:0906.2749. \url{https://arxiv.org/abs/0906.2749}. arXiv 元数据将其标为德文学位论文；此条专指学位论文/预印本。
+\bibitem{XylourisActa} T. Xylouris, \emph{On the least prime in an arithmetic progression and estimates for the zeros of Dirichlet $L$-functions}, Acta Arith. 150 (2011), no. 1, 65--91. DOI: \url{https://doi.org/10.4064/aa150-1-4}. 学位论文与期刊发表版不应混称，相关表格计算未由本项目重做。
+\end{thebibliography}
+\end{document}

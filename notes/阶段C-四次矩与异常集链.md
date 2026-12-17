@@ -177,7 +177,7 @@ python -O -m unittest discover -s tests -v
 
 2. **Theorem B/零自由区分支（标准输入可补足）**：II §2 (2.16)–(2.18) 字面没有展开 Landau–Page 论证。设实际 $P\le X^a$、$a=\vartheta+2\varepsilon\le.44$；用标准 Landau–Page 结论：对 primitive conductor $q\le P$，至多一个简单实异常零落在 $\beta>1-c_L/\log P$ 中。取 $0<c_0<\min(h,c_L/a)$，则闭区间 $[1-c_0/\log X,1]$ 严格落在该异常带内；非异常分支无实零，若异常零落入此闭区间则它满足 $\beta>1-h/\log X$，且 $q\le P\le X^{.44}<X^{4/9-10^{-3}}$，故由 Theorem B 处理。Imprimitive 特征的零继承其 primitive inducing character，故覆盖所有模数 $r\le P$。所以分支完备性可由引用 Landau–Page 补链，但需列为外部输入，并在 (2.22) 的实际上端点验证 $\vartheta+2\varepsilon\le.44$；本项目未审该定理证明，也未核实能支持此统一 $q\le P$ 形式的具体原始/教材页码。正式依赖应明列 Landau–Page 统一 conductor 版本并补确切来源；不要把未核的 Davenport Ch.14 / Iwaniec–Kowalski Ch.5 页码或定理号列为证据。Pintz II (2.18) 是其文内零自由区结论，不是 Landau–Page 的完整展开。
 
-3. **Case 8 正 $\varepsilon$（条件性数值修补，尚非完整认证）**：Theorem G 允许固定正 $\varepsilon$，但要求 $q>q_0(T,\varepsilon)$；Corollary 1 的 $E_2=10.4$ 继承 Theorem C/D 条件，包括随 $\varepsilon$ 变化的导体阈值和字符乘积限制。且 Theorem C 的误差形式有 $(1+C\varepsilon)$，文中未给足够的 $C$ 或原始舍入余量来证明 $\varepsilon=10^{-4}$ 时 $10.4$ 仍是外向上界。若暂以 $10.4$、$2.87$ 为有效上界，则 $29.848=2.87\cdot10.4$，上述整数幂比较和单调性证明 Case 8 解析尾部成立；但这仍是条件性算术验证，不认证从零密度定理到这些常数的推导。定向计算给出的两支严格阈值为 $E_2<\min\{(87/200)25^\alpha,(500/287)25^{\beta-1}\}$，其中 $\beta-1=49989/70000$；两支数值分别约为 $10.426720220274$ 与 $17.353896738981$，故共同上限由第一支决定。尤其 α 支路为 $E_2<.435\cdot25^\alpha\approx10.42672022$；若实际误差可写成 $E_2=10.4(1+C\varepsilon)+\delta$，则还需 $10.4C\cdot10^{-4}+\delta<.435\cdot25^\alpha-10.4\approx0.02672022$，目前 $C,\delta$ 均未核实；若仅作代数阈值说明，需 $\delta<0.02672022027405142$ 且 $C<(0.02672022027405142-\delta)/0.00104$，特别在 $\delta=0$ 时 $C<25.69251949$，但原文未提供足以认证该条件的数值 $C$ 或舍入余量。可复核的有向幂次证书为：$\alpha>9869/10000$ 且 $25^{9869}87^{10000}>2080^{10000}$；$\beta>5/3$ 且 $25^8-3731^3=100651023734>0$，从而 $25^{\beta-1}>3731/625=29.848/5$。相关源为官方 II §4 (4.8)–(4.15)、§9 (9.31)–(9.37)。
+3. **Case 8 正 $\varepsilon$（条件性数值修补，尚非完整认证）**：Theorem G 允许固定正 $\varepsilon$，但要求 $q>q_0(T,\varepsilon)$；Corollary 1 的 $E_2=10.4$ 继承 Theorem C/D 条件，包括随 $\varepsilon$ 变化的导体阈值和字符乘积限制。且 Theorem C 的误差形式有 $(1+C\varepsilon)$，文中未给足够的 $C$ 或原始舍入余量来证明 $\varepsilon=10^{-4}$ 时 $10.4$ 仍是外向上界。若暂以 $10.4$、$2.87$ 为有效上界，则 $29.848=2.87\cdot10.4$，上述整数幂比较和单调性证明 Case 8 解析尾部成立；但这仍是条件性算术验证，不认证从零密度定理到这些常数的推导。定向计算给出的两支严格阈值为 $E_2<\min\{(87/200)25^\alpha,(500/287)25^{\beta-1}\}$，其中 $\beta-1=49989/70000$；两支数值分别约为 $10.426720220274$ 与 $17.353896738981$，故共同上限由第一支决定。尤其 α 支路为 $E_2<.435\cdot25^\alpha\approx10.42672022$；若实际误差可写成 $E_2=10.4(1+C\varepsilon)+\delta$，则还需 $10.4C\cdot10^{-4}+\delta<.435\cdot25^\alpha-10.4\approx0.02672022$，目前 $C,\delta$ 均未核实；若仅作代数阈值说明，需 $\delta<0.02672022027405142$ 且 $C<(0.02672022027405142-\delta)/0.00104$，特别在 $\delta=0$ 时 $C<25.69251949$，但原文未提供足以认证该条件的数值 $C$ 或舍入余量。可复核的有向幂次证书为：$\alpha>9869/10000$ 且 $25^{9869}87^{10000}>2080^{10000}$；$\beta>5/3$ 且 $25^8-3731^3=100651023734>0$，从而 $25^{\beta-1}>3731/625=29.848/5$。另有一个需单列的原文接口问题：官方 HTML 原始 MathML 中 Theorem G (4.15) 的零自由阈值明确为 $\Lambda(\lambda)=\min\{A=(12/11-\varepsilon)\log(1/\lambda),B=(1/3)\log\log\log q\}$，而 Case 8 (9.31) 使用 $\Lambda^*=\max\{A,3.96\}$。由 (4.15) 的 min 阈值与 Table 5 的 $3.96$ 下界，直接合并通常只给 $\lambda\ge\max\{\min(A,B),3.96\}$，不自动是 $\max\{A,3.96\}$；要推出印刷式，需例如证明 cap 不活跃 $A\le B$（等价要求 $\lambda_1\ge(\log\log q)^{-1/[3(12/11-\varepsilon)]}$）或给独立更强零自由估计。当前 §9 相邻文字仅写“by Theorem G and Table 5”，尚未找到此条件/补充界。此为精确的引用接口待核，不据此判原文错误，但 Case 8 对 θ 参数的余量使用不能视作项目已认证。相关源为官方 II §4 (4.8)–(4.15)、§9 (9.31)–(9.37)。
 
 4. **严格 $0.72$（原文定理成立与项目独立推出须区分）**：II §1 Theorem 1 (1.9) 明确声称存在 ineffective $X_2$，当 $X>X_2$ 时 $E(X)<X^{.72}$。但 (2.26)–(2.30) 的删类计数以 $O_\varepsilon(X^{1-\vartheta})$ 逐类给出，乘有限类数后仍是 $O_\varepsilon(X^{1-\vartheta})$，不能凭隐常数推出严格系数 $1$。§9 的 $S_0<1$ 解决零和的正性，不会自动压低该计数常数；Case 7 的余量也不能不重算其余 Cases 和上游表格而推出 $\vartheta>7/25$。因此 $E(X)<X^{.72}$ 应作为 Pintz 引用定理；本项目尚未独立重建其严格系数/指数闭合。dyadic 对统一 $CY^{.72}$ 仍只给带常数的 $O(X^{.72})$。
 
@@ -219,7 +219,11 @@ X^{-\delta_i-\delta_j}
 \[
 A(w)=e^{-.04w}-e^{-2.421w},\qquad S\le A(w)^2+C(w)(2A(w)+B(w)),
 \]
-其中 $B(w)=\sum b_i(w)$、$C(w)=\max_i b_i(w)$，二者也依赖权重及上游零计数。原文仅在 $w_0=25/7$ 给 $B(w_0)<1.74516$、$C(w_0)<.0715$、$A(w_0)<.86671$。候选 $\vartheta=.281$ 对应 $w=1/.281\approx3.5587188612<w_0$；将原印刷 $B,C$ **冻结不变**仅作诊断，得 $A(w)\approx.867137477$，而 $A^2+.0715(2A+1.74516)\approx1.000707>1$，故这个朴素替代失败。此数不构成反证，因为真实 $B(w),C(w)$ 随 $w$ 的变化未重算。
+其中 $B(w)=\sum b_i(w)$、$C(w)=\max_i b_i(w)$，依赖权重及上游零计数。原文在 $w_0=25/7$ 给 $B(w_0)<1.74516$、$C(w_0)<.0715$、$A(w_0)<.86671$。候选 $\vartheta=.281$ 对应 $w=1/.281\approx3.5587188612<w_0$，$A(w)\approx.867137477$。把原印刷 $B,C$ 冻结不变是诊断，得 $S\approx1.000707>1$，不能沿用原数字；但本轮已从官方 II §9 (9.6)、Corollary 1 的 $E_1=15.6$ 取得一个可迁移的**总和界**：因 $b_i(w)=w\int_{\Lambda_1}^H N_i(\lambda)e^{-w\lambda}d\lambda$，对 $w\ge8/3$ 可将核拆成 $e^{-(w-8/3)\lambda}e^{-(8/3)\lambda}$，并用 $\lambda\ge\Lambda_1$ 提出 $e^{-(w-8/3)\Lambda_1}$；配合 (9.6) 对余下的 $8/3$ 权重和界，得到
+\[
+B(w)\le15.6e^{-(w-8/3)\Lambda_1}.
+\]
+在 $w=1/.281,\Lambda_1=2.421$ 时，右侧约为 $1.799686623$。这是对 $B$ 的可迁移上界，不是对 $C$ 的界。以 $\bar B=1.799686623$ 代入 (9.4)，在 $A=.867137477020$ 下需逐类上界 $C(1/.281)<(1-A^2)/(2A+\bar B)\approx.07019674395$；若错误冻结 $C=.0715$ 而用此 $\bar B$，则 $S\approx1.004605657>1$。因此新界量化了总和项，但尚未打通 Case 7，瓶颈集中到 $\max_i b_i(w)$ 的逐类认证。
 
 严格可代入的通过条件是给出认证上界 $\bar B_\vartheta\ge B(1/\vartheta)$、$\bar C_\vartheta\ge C(1/\vartheta)$ 并证明
 \[
@@ -317,7 +321,7 @@ A(\rho_i)A(\rho_j)\mathfrak S(\chi_i,\chi_j,m)
 \]
 这里 $\mathcal E_T^2$ **没有** $[r_i,r_j]\le P$ 附加条件；这与直接使用 Part I §10 (10.27) 不同。
 
-**证明**：Part I Theorem 1 全公式的双和本来遍历 $\mathcal E^2$。Part I §10 (10.3) 给异常零个数 $K_H\ll e^{3H}$（$H$ 固定时不依赖 $X,m$）；Main Lemma (1.20) 给 $|\mathfrak S(\chi_i,\chi_j,m)|\le\mathfrak S(m)$；(10.25) 给伽马商 $\ll(\max(|\gamma_i|,|\gamma_j|))^{-1/2}$。在删去至少一个高度 $>T$ 的零对上，该因子 $\ll T^{-1/2}$；又 $\beta_i,\beta_j\le1$，故 $m^{\beta_i+\beta_j-1}\le m\le X$。零对数至多 $K_H^2$，于是全删项绝对值总和 $\ll_H\mathfrak S(m)X/\sqrt T$，界对所有 $m$ 一致。再加 Theorem 1 原有误差即得。注意 (10.25)–(10.27) 直接截尾时出现 $[r_i,r_j]\le P$，本引理绕开它是因为从 Theorem 1 的**全 $\mathcal E^2$ 公式**删高零，而非把 (10.27) 的受限求和误当成全求和。\(\square\)
+**证明**：Part I Theorem 1 全公式的双和本来遍历 $\mathcal E^2$。Part I §10 (10.3) 给异常零个数 $K_H\ll e^{3H}$（$H$ 固定时不依赖 $X,m$）；Main Lemma (1.20) 给 $|\mathfrak S(\chi_i,\chi_j,m)|\le\mathfrak S(m)$；(10.25) 给伽马商 $\ll(\max(|\gamma_i|,|\gamma_j|))^{-1/2}$。在删去至少一个高度 $>T$ 的零对上，该因子 $\ll T^{-1/2}$；又 $\beta_i,\beta_j\le1$，故 $m^{\beta_i+\beta_j-1}\le m\le X$。零对数至多 $K_H^2$，于是全删项绝对值总和 $\ll_{H,\epsilon_I,\eta_0}\mathfrak S(m)X/\sqrt T$，界对所有 $m$ 一致。再加 Theorem 1 原有误差即得。注意 (10.25)–(10.27) 直接截尾时出现 $[r_i,r_j]\le P$，本引理绕开它是因为从 Theorem 1 的**全 $\mathcal E^2$ 公式**删高零，而非把 (10.27) 的受限求和误当成全求和。\(\square\)
 
 若 $m$ 是偶数，则由 (2.9) 的 Euler 乘积
 \[
@@ -333,17 +337,17 @@ O_H(T^{-1/2})+O_{\epsilon_I}(e^{-c_{\epsilon_I}H})+O_{\epsilon_I,C_2}(X^{-\epsil
 
 ### 11.7 星号零和到统一主弧正下界的归一化引理
 
-给定一个 block $m\in[X/2,X]$ 内共同固定的 $P,H,T$ 和 $\mathcal E_T$，设 $K_T=|\mathcal E_T|$。定义 Part II (2.21) 的星号和
+给定一个 block $m\in[X/2,X]$ 内共同固定的 $P,H,T$ 和 $\mathcal E_T$，设 $K_*$ 是该共同异常集的统一零数上界，即 $K_*\ge|\mathcal E_T|$。定义 Part II (2.21) 的星号和
 \[
 W_m=\sum_{\substack{(\rho_i,\rho_j)\in\mathcal E_T^2\setminus\{(1,1)\}\\(2.13)\text{ 成立}}}X^{-\delta_i-\delta_j}.
 \]
 设 Main Lemma 的系数界对所有该共同集合中的字符对成立：除去主极点对 $(1,1)$ 后的非星号对有 $|\mathfrak S(\chi_i,\chi_j,m)|\le\eta_*$，全部对有 $|\mathfrak S(\chi_i,\chi_j,m)|\le\mathfrak S(m)$。令 $s_*=2C_2$，并取 $0<\kappa<1/8$。如果统一于 block 全体 $m$ 有
 \[
-W_m\le1-4\kappa,\qquad \frac{K_T^2\eta_*}{s_*}\le\frac{\kappa}{2},
+W_m\le1-4\kappa,\qquad \frac{K_*^2\eta_*}{s_*}\le\frac{\kappa}{2},
 \]
 且 §11.6 的有限高度主弧公式余项满足
 \[
-|\mathrm{Err}(m)|\le\kappa\,\mathfrak S(m)m,
+|\mathrm{Err}(m)|\le\kappa\,\mathfrak S(m)m\quad\text{对 block 内所有 }m\text{ 一致},
 \]
 则当 $X$ 足够大（固定 $H$）时，对 block 内所有偶数 $m$ 同时有
 \[
@@ -358,4 +362,15 @@ W_m\le1-4\kappa,\qquad \frac{K_T^2\eta_*}{s_*}\le\frac{\kappa}{2},
 \]
 这里用 Beta 积分给 $|\Gamma(\rho_i)\Gamma(\rho_j)/\Gamma(\rho_i+\rho_j)|\le B(\beta_i,\beta_j)=1+O(H/\log X)$，以及 $m^{-D}\le(1+O(H/\log X))X^{-D}$，$D=\delta_i+\delta_j\le2H/\log X$。$X$ 大到使总因子至多 $1+\kappa$ 后，星号贡献至多 $(1+\kappa)(1-4\kappa)\le1-3\kappa$。非星号项至多 $K_T^2$ 个，归一化后每项不超过 $(1+O(H/\log X))\eta_*/s_*$；再取 $X$ 大，使其总和至多 $\kappa$。最后扣除公式余项 $\kappa$，得到下界 $1-(1-3\kappa)-\kappa-\kappa=\kappa$。全程常数与条件对 $m$ 一致。\(\square\)
 
-与 Part II 原文参数接轨时固定其选择 $\eta=\varepsilon/K^2$（$K=|\mathcal E_T|$ 或该证明采用的有效统一上界），并且 $W_m$ 必须按该同一 $\eta$ 定义和验证，不能事后改阈值。此时非星号归一化总和 $\nu\le K^2\eta/s_*=\varepsilon/s_*<\varepsilon$，因为 Euler 乘积 $C_2=\prod_{p>2}(1-(p-1)^{-2})>1/2$（它是 $\prod_{n=2}^\infty(1-n^{-2})=1/2$ 的子乘积），所以 $s_*=2C_2>1$。若同一星号和满足 $W_m\le1-2\varepsilon$，取 $X$ 大使 Beta 与 $m/X$ 的合并膨胀因子至多 $1+\varepsilon/4$，则全部次级项归一化不超过 $(1+\varepsilon/4)(1-\varepsilon)\le1-3\varepsilon/4$。若再使 §11.6 公式误差至多 $(\varepsilon/4)\mathfrak S(m)m$，主极点扣除这些误差后仍有 $\operatorname{Re}R_1(m)\ge(\varepsilon/2)\mathfrak S(m)m$。这给出与 II 标准阈值匹配的明确充分条件，而不改变 $\eta$。§11.6 的相对误差允许先固定 $H$ 大、再取固定 $T$ 足够大、最后令 $X$ 充分大以满足该余项前提。因此本引理给出一条**不必直接援引 Part II Theorem A 的 $\varepsilon<\epsilon_0$ 参数化**的条件性桥：若能够在该共同 $P$ 上证明 (2.21) 的星号和界及非星号系数界，就得到 block 统一主弧正性。但它不估计 $W_m$，不提供 (2.23)–(2.46) 的零密度/异常类预算，也不控制 minor 坏集；这些仍须独立核验和证明。新增 `tests/test_conditional_bridges.py` 仅用有理数检查此余量预算、有限 toy 零对截断的集合逻辑和 cutoff 参数冲突；这不是对 Gamma 界、零密度输入或 Goldbach 表示的验证。
+与 Part II 原文参数接轨时固定其选择 $\eta=\varepsilon/K^2$（$K$ 是该证明对同一共同零集使用的有效统一零数上界），并且 $W_m$ 必须按该同一 $\eta$ 定义和验证，不能事后改阈值。此时非星号归一化总和 $\nu\le K^2\eta/s_*=\varepsilon/s_*<\varepsilon$，因为 Euler 乘积 $C_2=\prod_{p>2}(1-(p-1)^{-2})>1/2$（它是 $\prod_{n=2}^\infty(1-n^{-2})=1/2$ 的子乘积），所以 $s_*=2C_2>1$。若同一星号和满足 $W_m\le1-2\varepsilon$，取 $X$ 大使 Beta 与 $m/X$ 的合并膨胀因子至多 $1+\varepsilon/4$，则全部次级项归一化不超过 $(1+\varepsilon/4)(1-\varepsilon)\le1-3\varepsilon/4$。若再使 §11.6 公式误差至多 $(\varepsilon/4)\mathfrak S(m)m$，主极点扣除这些误差后仍有 $\operatorname{Re}R_1(m)\ge(\varepsilon/2)\mathfrak S(m)m$。这给出与 II 标准阈值匹配的明确充分条件，而不改变 $\eta$。§11.6 的相对误差允许先固定 $H$ 大、再取固定 $T$ 足够大、最后令 $X$ 充分大以满足该余项前提。因此本引理给出一条**不必直接援引 Part II Theorem A 的 $\varepsilon<\epsilon_0$ 参数化**的条件性桥：若能够在该共同 $P$ 上证明 (2.21) 的星号和界及非星号系数界，就得到 block 统一主弧正性。但它不估计 $W_m$，不提供 (2.23)–(2.46) 的零密度/异常类预算，也不控制 minor 坏集；这些仍须独立核验和证明。新增 `tests/test_conditional_bridges.py` 仅用有理数检查此余量预算、有限 toy 零对截断的集合逻辑和 cutoff 参数冲突；这不是对 Gamma 界、零密度输入或 Goldbach 表示的验证。
+
+### 11.8 Part II 正常分支零集分组不重新择取 $P$
+
+本轮对 Pintz II 官方 HTML v2 §2 (2.23)–(2.46) 作结构核查。给定一个共同固定的有限异常零集合 $\mathcal R\subseteq\mathcal E_T$ 后：
+
+1. (2.23) 以零点总数上界固定 $K(\varepsilon)$；若沿用 Part I 全高度起始集合，可用 §10 (10.3) 的 $K_H\ll e^{3H}$ 作为统一上界，而不只引用 II (2.14) 的 $K\ll e^{2H}$ 转述。
+2. (2.24)–(2.25) 固定 $\eta=\varepsilon/K^2(\varepsilon)$ 和 $C(\eta)=C_1(\varepsilon)$；不满足 (2.13) 的对由每项 $\le\eta$ 和总对数 $\le K^2$ 控制。这些都是对固定集合 $\mathcal R$ 的计数。
+3. (2.26) 按每个整数 $m$ 的导体可整除模式，将目标分至多 $2^K$ 个 pattern。(2.27)–(2.30) 对固定 pattern 取导体最小公倍数 $q(\mathcal R')$，删除 $q>X^\vartheta$ 的类并计数。这是对 $m$ 分组，不是对 $m$ 重新选择 $P$。
+4. 剩余 $q\le X^\vartheta$ 时，(2.31)–(2.35) 将星号和控制转成同一固定 $\mathcal R$ 上的 $S_0$ 界；(2.36)–(2.46) 再做共轭准对角等价类、Davenport 实零下界和各类零密度计数。逐式结构中未发现“对目标 $m$ 重新选 $P$”的步骤。
+
+**可确认的最大结论**：一旦有共同固定的 $P,\mathcal E_T$，(2.23)–(2.46) 的有限分组/条件计数框架本身可在该集合上运行；它没有字面上的逐目标重选 $P$。这使 §11.6–§11.7 的共同零集桥与后续框架在量词结构上相容。但这不是正常分支已闭合：必须对该实际共同 $\mathcal E_T$、Part I cutoff 和目标参数证明 (2.21) 的星号和及所有 $S_0$/Case 1–8 界，并核对 §3–§9 零密度与外部输入没有依赖不同的 $P,H,T,\epsilon_0$；Davenport 与 Jutila/HB/Xylouris 输入也仍须核条件。故仅把“后续按 $m$ 重选 $P$”从未解项移除，实际均匀估计仍待完成。
