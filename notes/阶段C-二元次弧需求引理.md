@@ -87,8 +87,9 @@ H_N\sqrt{\mu_NE_N}
 
 - 已核：有限 Fourier 系数提取恒等式；$|I_{\mathfrak m}|\le\min(E,\mu H^2,H\sqrt{\mu E})$ 的测度论推导；素数幂扣除充分条件的逻辑结构；$E_N\ll N\log N$ 的初等证明；形式局部乘积 $2C_2\ge1$。
 - 初等能量界可复核：Parseval 精确给 $E_N=\sum_{n\le N}\Lambda(n)^2$。若 $\psi(y)=\sum_{p^a\le y}\log p$，则由二项系数恒等式 $\psi(2m)-\psi(m)\le\log{2m\choose m}\le2m\log2$；在 $m=1,2,4,\dots,2^{k-1}$ 求和并取 $2^k\in[N,2N)$，得 $\psi(N)\le4N\log2$。于是 $E_N\le(\log N)\psi(N)\le4N\log N\log2$。所以 $O(N\log N)$ 不需 PNT；能量渐近等价才需要额外素数分布输入。
-- **直接文献比较**：János Pintz, arXiv:1804.09084v2 §2，官方 HTML [来源](https://arxiv.org/html/1804.09084v2)，式 (2.1)–(2.6) 定义一个截去 $p\le X_1=X^{1-\varepsilon_0}$ 的二元加权素数和与 $[X/2,X]$ 偶数上的 major/minor 分解。原文陈述：参数 $(\log X)^C\le P\le X^{4/9-\varepsilon}$、$Q=X/P$ 且 $P\le X^{2/5}$ 时，除至多 $C(X/P)\log^{10}X$ 个例外偶数 $m$ 外，minor 项满足 $|R_2(m)|\le X/\sqrt{\log X}$。这是一条“几乎所有目标”的非平凡二元结果，不是全体偶数逐点估计；本项目只直读该结果与定义，未重审其证明或引用的 part I §5。参数、截断和加权均与本稿的完整 $S_N$ 不同，不能直接代入本稿条件。
+- **直接文献比较**：Pintz, arXiv:1804.09084v2 §2，官方 HTML [来源](https://arxiv.org/html/1804.09084v2)，式 (2.1)–(2.6) 定义一个截去 $p\le X_1=X^{1-\varepsilon_0}$ 的二元加权素数和与 $[X/2,X]$ 偶数上的 major/minor 分解。原文陈述：参数 $(\log X)^C\le P\le X^{4/9-\varepsilon}$、$Q=X/P$ 且 $P\le X^{2/5}$ 时，除至多 $C(X/P)\log^{10}X$ 个例外偶数 $m$ 外，minor 项满足 $|R_2(m)|\le X/\sqrt{\log X}$。这是一条“几乎所有目标”的非平凡二元结果，不是全体偶数逐点估计；本项目只直读该结果与定义，未重审其证明或引用的 part I §5。参数、截断和加权均与本稿的完整 $S_N$ 不同，不能直接代入本稿条件。
 - 尚无本项目证明的二元 major-arc 正下界或对每个充分大偶数均够强的 minor-arc 上界；不把 Pintz 的几乎所有结果升级为逐点结果。
+- **参数优化的直接推论**：在上述异常数上界中，令 $P$ 尽可能接近允许的 $X^{2/5}$（并取足够小的固定 $\varepsilon$ 以兼容 $P\le X^{4/9-\varepsilon}$），则该估计至多给出异常项 $O(X^{3/5}\log^{10}X)$。这比 $X$ 小，但仍随 $X$ 增长；显示的上界本身不能把异常数压成 0。它只是该项估计的量级推论，不排除论文其他论证进一步处理，也不代表任何方法上的下界或不可能性。
 - 参数 $H_N,\mu_N,E_N$ 的不等式若只在平均 $N$、大多数 $N$ 或选定子序列成立，不能替代所有充分大偶数的一致控制。
 
 ## 6. 停止标准与下一步
