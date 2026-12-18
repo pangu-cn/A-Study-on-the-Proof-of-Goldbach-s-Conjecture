@@ -374,3 +374,213 @@ W_m\le1-4\kappa,\qquad \frac{K_*^2\eta_*}{s_*}\le\frac{\kappa}{2},
 4. 剩余 $q\le X^\vartheta$ 时，(2.31)–(2.35) 将星号和控制转成同一固定 $\mathcal R$ 上的 $S_0$ 界；(2.36)–(2.46) 再做共轭准对角等价类、Davenport 实零下界和各类零密度计数。逐式结构中未发现“对目标 $m$ 重新选 $P$”的步骤。
 
 **可确认的最大结论**：一旦有共同固定的 $P,\mathcal E_T$，(2.23)–(2.46) 的有限分组/条件计数框架本身可在该集合上运行；它没有字面上的逐目标重选 $P$。这使 §11.6–§11.7 的共同零集桥与后续框架在量词结构上相容。但这不是正常分支已闭合：必须对该实际共同 $\mathcal E_T$、Part I cutoff 和目标参数证明 (2.21) 的星号和及所有 $S_0$/Case 1–8 界，并核对 §3–§9 零密度与外部输入没有依赖不同的 $P,H,T,\epsilon_0$；Davenport 与 Jutila/HB/Xylouris 输入也仍须核条件。故仅把“后续按 $m$ 重选 $P$”从未解项移除，实际均匀估计仍待完成。
+
+### 11.9 固定有限零集的 divisibility-pattern 计数引理（有限自足版本）
+
+本小节只形式化固定有限零集上的整除模式，不复现 Pintz 的常数、零密度估计或 $S_0$ 界。设
+\[
+ \mathcal R=\{(\rho_i,\chi_i):1\le i\le K\}
+\]
+是一个已经固定的有限集合；记 $r_i=\cond(\chi_i)\in\mathbb N$。对有限整数目标集
+$\mathcal M\subseteq[X/2,X]\cap\mathbb Z$，定义
+\[
+ I(m):=\{i\in\{1,\ldots,K\}:r_i\mid m\},\qquad m\in\mathcal M.
+\]
+
+**引理（固定零集 pattern 分组；有限组合事实）。**
+
+1. 每个 $m\in\mathcal M$ 有唯一模式 $I(m)$，因而
+   \[
+   \mathcal M=\bigsqcup_{A\subseteq\{1,\ldots,K\}}\mathcal M_A,
+   \qquad \mathcal M_A:=\{m\in\mathcal M:I(m)=A\},
+   \]
+   是至多 $2^K$ 个互不相交类的并。某些模式可以为空；导体重复也不破坏按索引定义的唯一模式。
+2. 对 $A\subseteq\{1,\ldots,K\}$ 令
+   \[
+   q_A:=\operatorname{lcm}\{r_i:i\in A\},\qquad q_\varnothing:=1.
+   \]
+   则 $m\in\mathcal M_A$ 必满足 $q_A\mid m$，并且还必须满足 $r_j\nmid m$（$j\notin A$）。所以 $q_A\mid m$ 是必要条件而一般不是充分条件。
+3. 若 $\mathcal M\subseteq[X/2,X]$，则
+   \[
+   |\mathcal M_A|\le\#\{n\in[X/2,X]\cap\mathbb Z:q_A\mid n\}
+   \le \frac{X}{2q_A}+2.
+   \]
+   对所有 $A$ 求和只给出粗略的 $O(2^KX)$ 上界；带 $q_A$、对数因子或零密度指数的更强估计必须另行输入解析数论结果。
+
+**证明。** 对固定 $m$，每个条件 $r_i\mid m$ 或 $r_i\nmid m$ 恰有一个真值，故 $I(m)$ 唯一，并立即给出互不相交并集及模式数至多 $2^K$。若 $m\in\mathcal M_A$，则所有 $i\in A$ 的导体整除 $m$，故其最小公倍数 $q_A$ 整除 $m$；而 $j\notin A$ 的否定条件正是 $r_j\nmid m$。最后，区间 $[X/2,X]$ 中的 $q_A$ 倍数数目不超过区间长度除以 $q_A$ 再加端点余量，即不超过 $X/(2q_A)+2$。证毕。
+
+这里的 $r_i\mid m$ 只是原型模式。若实际使用 (2.13) 中的 $r_i\mid C(\eta)m$，应改定义为 $I_C(m)=\{i:r_i\mid C(\eta)m\}$，并重新写出相应最小公倍数及非整除条件；不能把本引理的 $q_A\mid m$ 无条件替换过去。本引理没有证明实际共同零集满足星号和界，也没有证明 Pintz (2.26)--(2.30) 的删类、零密度或 $S_0$ 估计；它只确认固定有限 $\mathcal R$ 后的模式唯一性、模式数和整除必要条件。
+
+### 11.10 固定有限导体模式的精确容斥计数
+
+沿用 §11.9 的有限导体索引 $I=\{1,\ldots,K\}$，取整数区间 $[L,U]$，其中 $1\le L\le U$。对 $d\ge1$ 定义
+\[
+ M_{L,U}(d)=\left\lfloor\frac Ud\right\rfloor-\left\lfloor\frac{L-1}{d}\right\rfloor,
+\]
+这是该区间内 $d$ 的倍数个数。对 $A\subseteq I$，令 $q_A=\operatorname{lcm}(r_i:i\in A)$，并约定 $q_\varnothing=1$。则恰好模式为 $A$ 的目标数有精确公式
+\[
+ \boxed{\quad \#\{m\in\mathbb Z:L\le m\le U,\ I(m)=A\}=
+ \sum_{J\subseteq A^c}(-1)^{|J|}
+ M_{L,U}\!\left(\operatorname{lcm}(q_A,r_j:j\in J)\right).\quad}
+\]
+
+**证明。** 对每个整数 $m$，模式指示函数满足
+\[
+ \mathbf 1_{I(m)=A}=\mathbf 1_{q_A\mid m}\prod_{j\in A^c}
+ (1-\mathbf 1_{r_j\mid m}).
+\]
+展开乘积并在区间上求和。给定 $J\subseteq A^c$，交事件等价于 $\operatorname{lcm}(q_A,r_j:j\in J)\mid m$；其计数正是相应的 $M_{L,U}$，故得公式。
+
+重复导体和导体 $1$ 不影响公式，因为容斥按索引标签而非不同数值进行；不可实现的模式由交错项抵消为零。此为标准有限容斥/整除计数恒等式在本问题记号下的形式化，不是新的解析数论定理，也不提供零密度增益。`tests/test_divisibility_patterns.py` 对小区间、重复导体、导体 $1$、空索引集与不可实现模式作直接穷举核验。
+
+若乘数确实是固定正整数 $C$，则可进一步约化 (2.13) 型条件：
+\[
+ r_i\mid Cm\quad\Longleftrightarrow\quad
+ s_i\mid m,
+ \qquad s_i:=\frac{r_i}{\gcd(r_i,C)}.
+\]
+这是因为写 $r_i=gs_i$、$C=gC'$ 后有 $(s_i,C')=1$。因此固定 $C$ 时，$I_C(m)=\{i:r_i\mid Cm\}$ 恰等于由约化导体 $s_i$ 定义的普通模式，§11.10 的容斥公式可直接迁移，只需将 $q_A$ 换成 $\operatorname{lcm}_{i\in A}s_i$。若 $C(\eta)$ 不是固定正整数，或其整性/参数依赖未核实，则不能使用此约化；这正是后续 R4-F 的待核条件。
+
+### 11.11 工作猜想：共同参数下的主弧均匀性（未证）
+
+作为可证伪的研究目标，猜想存在 $\varepsilon>0$、$\vartheta\in(0,4/9)$、$H,T>0$ 与 $X_0$，使对每个 $X\ge X_0$ 都存在依赖于 $X$ 的共同 $P=P(X)$（满足 Part I 窗口），令 $R=\mathcal E_T(H,P(X),X)$，并可选定随共同 $R$ 和 $\varepsilon$ 重定的 $K\ge|R|$、$\eta=\varepsilon/K^2$、$C(\eta)$，使整个 block 的所有偶数 $m\in[X/2,X]$ 满足
+\[
+ W_{X,P,R,\eta}(m)\le1-2\varepsilon,
+ \qquad |\operatorname{Err}_{X,P,R}(m)|\le(\varepsilon/4)\mathfrak S(m)m.
+\]
+这里“共同”只指固定 $X$ 时同一 block 使用同一个 $P(X)$ 与 $R$，不指跨所有 $X$ 固定。此处“存在参数”必须包含所有引用估计的高度、导体、端点与误差条件；只证明零和部分本身不足以闭合证明链。该工作猜想目前没有由测试支持，也没有完整上游条件；即使成立，仍需与 minor 坏集、素数幂尾项及低端范围闭合才能推出逐点表示。不得将其误述为强哥德巴赫猜想已证或本项目成果。`tests/test_working_conjecture.py` 只对有限 toy 零集执行共同 block 的阈值/反例回归测试；它不是解析证据。
+
+### 11.12 固定导体列的周期密度推论
+
+固定有限正整数导体列，令其全局周期为
+\[
+ \ell=\operatorname{lcm}(r_1,\ldots,r_K),
+ \qquad C_A=\{a\in\{0,\ldots,\ell-1\}:I(a)=A\},
+ \qquad c_A=|C_A|.
+\]
+空导体列 $K=0$ 时约定 $\ell=1$，此时只有空模式。
+模式只依赖于 $m\pmod\ell$。因此任意整数区间 $[L,U]$ 内，若 $N=U-L+1=q\ell+s$、$0\le s<\ell$，则
+\[
+ \#\{L\le m\le U:I(m)=A\}
+ =q c_A+\#\{0\le t<s:(L+t)\bmod\ell\in C_A\}.
+\]
+从而
+\[
+ \#\{L\le m\le U:I(m)=A\}=N\frac{c_A}{\ell}+O(\ell).
+\]
+若记 §11.10 的容斥系数
+\[
+ \delta_A=\sum_{J\subseteq A^c}\frac{(-1)^{|J|}}
+ {\operatorname{lcm}(q_A,r_j:j\in J)},
+\]
+ 则完整周期内的容斥展开给出 $c_A/\ell=\delta_A$。这是 §11.10 的周期化重述；对固定导体列误差是常数级，但若导体列或 $\ell$ 随 $X$ 增长，不能把 $O(\ell)$ 当作统一零密度估计。重复导体和导体 $1$ 按索引标签参与模式定义；只有不可实现的模式自动满足 $c_A=\delta_A=0$。
+
+### 11.13 固定乘数条件下的缩放周期
+
+若 $C\in\mathbb N_{>0}$ 固定，令
+\[
+ s_i=\frac{r_i}{\gcd(r_i,C)},
+ \qquad \ell_C=\operatorname{lcm}(s_1,\ldots,s_K).
+\]
+由 §11.10 的约化导体等价，条件模式
+\[
+ I_C(m)=\{i:r_i\mid Cm\}
+\]
+只依赖于 $m\pmod{\ell_C}$，而其一个完整周期内的模式密度正是约化导体列 $(s_i)$ 在 §11.12 中的密度。这里 $C$ 必须固定且为正整数；若 $C=C(X)$ 或 $C(\eta)$ 的整性未核实，则该周期长度和密度不能直接当作统一输入。新增测试只核有限缩放周期，不构成零密度或 Goldbach 结论。
+
+### 11.14 非均匀候选宽度的加权 Fubini 引理
+
+§11.4 的统一宽度假设可以放宽为逐目标宽度。设有限目标集 $M$、参数区间 $J$，每个目标有可测候选集 $A_m\subseteq J$，记 $\delta_m=|A_m|$；并假设每个
+\[
+ D_m=\{t\in J:m\in B(t)\}
+\]
+可测（有限 $M$ 时这就是所需的联合可测性）；令 $B(t)$ 为参数 $t$ 下 minor 估计失败的目标集。
+若 $F=\{m\in M:|A_m\setminus D_m|=0\}$ 是全坏目标，则
+\[
+ \sum_{m\in F}\delta_m
+ \le \sum_{m\in M}|A_m\cap D_m|
+ =\int_J\sum_{m\in M}\mathbf1_{A_m}(t)\mathbf1_{D_m}(t)\,dt
+ \le\int_J|B(t)|\,dt.
+\]
+所以对任意 $\delta_*>0$，
+\[
+ \#\{m\in F:\delta_m\ge\delta_*\}
+ \le \delta_*^{-1}\int_J|B(t)|\,dt.
+\]
+更强地，若某个目标满足 $|A_m\cap D_m|<\delta_m$，则它存在 good 参数；若 $|A_m\cap D_m|\le\eta_m\delta_m$ 且 $\eta_m<1$，同样得到 good 参数。证明只用有限指标函数的 Tonelli/Fubini 和非负性。
+
+这是对 §11.4 条件桥的加权推广，不提供 $A_m$ 宽度、$B(t)$ 统一上界或主弧条件；因此不能单独产生无条件 Goldbach 异常集界。`test_working_conjecture.py` 的 toy 测试只核这些有限加权不等式和边界，不是解析证据。
+
+离散版本也成立：设有限参数集 $T$ 带权 $\omega_t\ge0$，有限目标集 $M$ 的候选集和坏集为 $A_m,D_m\subseteq T$，令
+\[
+ \delta_m=\sum_{t\in A_m}\omega_t,
+ \qquad
+ \mathcal B=\sum_{t\in T}\omega_t\,|\{m\in M:t\in D_m\}|.
+\]
+若 $F=\{m:\sum_{t\in A_m\setminus D_m}\omega_t=0\}$，则有限双计数给出
+\[
+ \sum_{m\in F}\delta_m
+ \le\mathcal B,
+ \qquad
+ \#\{m\in F:\delta_m\ge\delta_*\}\le\mathcal B/\delta_*.
+\]
+可按 $2^j\delta_0\le\delta_m<2^{j+1}\delta_0$ 作几何分层。该版本只是一项有限加权组合事实；零权参数会使“全坏”按加权意义定义，不能未经说明替换为集合包含关系。
+
+若目标另带权重 $\nu_m\ge0$，令
+\[
+ \mathcal B_\nu=
+ \sum_{t\in T}\omega_t\sum_{m\in M:t\in D_m}\nu_m,
+\]
+则同一有限双计数给出更强的加权不等式
+\[
+ \sum_{m\in F}\nu_m\delta_m\le\mathcal B_\nu.
+\]
+因而对任意 $\delta_*>0$，
+\[
+ \sum_{m\in F:\delta_m\ge\delta_*}\nu_m
+ \le\frac{\mathcal B_\nu}{\delta_*};
+\]
+若所有相关 $\nu_m\ge\nu_*>0$，则相应基数不超过 $\mathcal B_\nu/(\nu_*\delta_*)$。若某个目标的坏候选权严格小于 $\delta_m$，则存在正权 good 参数；零权参数不保证集合意义的 good 点。这仍是有限组合事实，不是零密度或 Goldbach 结论。
+
+### 11.15 Part I/Part II 参数窗口交集的端点引理
+
+令 $X>1$，Part I 闭窗口为
+\[
+ I=[P_0X^{-\epsilon_I},P_0],
+\]
+Part II 开窗口为
+\[
+ J=(X^{\vartheta-\varepsilon},X^\vartheta).
+\]
+在 $P_0>0$、$\epsilon_I,\varepsilon>0$ 时，$I\cap J\ne\varnothing$ 当且仅当
+\[
+ X^{\vartheta-\varepsilon}<P_0<X^{\vartheta+\epsilon_I},
+\]
+等价于
+\[
+ (\vartheta-\varepsilon)\log X<\log P_0
+ <(\vartheta+\epsilon_I)\log X.
+\]
+端点等号因 $J$ 开而不产生交集。若使用 (2.22) 的平移参数 $\vartheta_A=\vartheta+2\varepsilon$、$\epsilon_A=\varepsilon$，交集条件改为
+\[
+ X^{\vartheta+\varepsilon}<P_0<X^{\vartheta+2\varepsilon+\epsilon_I}.
+\]
+这只是窗口量词的静态必要充分条件；minor 上端仍需独立核验 $\vartheta+2\varepsilon\le2/5$，Theorem A 的适用范围也需独立核验，不能从窗口非空推出这些解析估计。
+
+若同时把 minor 可用上端写成 $P\le X^{\lambda}$，则平移窗口与 Part I 窗口存在满足该上端的 $P$ 的严格内部可行条件为
+\[
+ \max\{P_0X^{-\epsilon_I},X^{\vartheta+\varepsilon}\}
+ <
+ \min\{P_0,X^{\vartheta+2\varepsilon},X^{\lambda}\}.
+\]
+在 $\lambda=2/5$ 时，这只是把 minor 的独立上端加入端点交集；它不替代 Theorem A 的 $\vartheta+3\varepsilon<4/9$ 或 zero-free 约束，也不证明窗口内的任何弧估计。`test_working_conjecture.py` 的 joint-window toy 检查验证严格内部情形并覆盖闭端退化单点。
+
+证明只用实数区间的端点逻辑：Part I 的下端和上端均可取，平移后的
+Part II 下端严格不可取而上端也严格不可取；附加的 minor cap
+$P\le X^\lambda$ 只再缩短可取的上端。于是严格正长度交集当且仅当所有下端的
+最大值严格小于所有上端的最小值。但若二者相等，还可能有唯一闭端点：令
+$A=P_0X^{-\epsilon_I}$、$B=P_0$、$C=X^{\vartheta+\varepsilon}$、
+$D=X^{\vartheta+2\varepsilon}$、$L=X^\lambda$，当
+$A=L$ 且 $C<A<\min(B,D)$ 时，交集含有单点 $A=L$。若等号来自
+Part II 的开端或上端，则该单点仍被排除。该说明不使用任何弧估计、零密度
+输入或 $S_0$ 界；它只是参数区间的静态端点分类。
