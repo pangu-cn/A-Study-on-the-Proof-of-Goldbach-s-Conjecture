@@ -177,7 +177,9 @@ python -O -m unittest discover -s tests -v
 
 2. **Theorem B/零自由区分支（标准输入可补足）**：II §2 (2.16)–(2.18) 字面没有展开 Landau–Page 论证。设实际 $P\le X^a$、$a=\vartheta+2\varepsilon\le.44$；用标准 Landau–Page 结论：对 primitive conductor $q\le P$，至多一个简单实异常零落在 $\beta>1-c_L/\log P$ 中。取 $0<c_0<\min(h,c_L/a)$，则闭区间 $[1-c_0/\log X,1]$ 严格落在该异常带内；非异常分支无实零，若异常零落入此闭区间则它满足 $\beta>1-h/\log X$，且 $q\le P\le X^{.44}<X^{4/9-10^{-3}}$，故由 Theorem B 处理。Imprimitive 特征的零继承其 primitive inducing character，故覆盖所有模数 $r\le P$。所以分支完备性可由引用 Landau–Page 补链，但需列为外部输入，并在 (2.22) 的实际上端点验证 $\vartheta+2\varepsilon\le.44$；本项目未审该定理证明，也未核实能支持此统一 $q\le P$ 形式的具体原始/教材页码。正式依赖应明列 Landau–Page 统一 conductor 版本并补确切来源；不要把未核的 Davenport Ch.14 / Iwaniec–Kowalski Ch.5 页码或定理号列为证据。Pintz II (2.18) 是其文内零自由区结论，不是 Landau–Page 的完整展开。
 
-3. **Case 8 正 $\varepsilon$（条件性数值修补，尚非完整认证）**：Theorem G 允许固定正 $\varepsilon$，但要求 $q>q_0(T,\varepsilon)$；Corollary 1 的 $E_2=10.4$ 继承 Theorem C/D 条件，包括随 $\varepsilon$ 变化的导体阈值和字符乘积限制。且 Theorem C 的误差形式有 $(1+C\varepsilon)$，文中未给足够的 $C$ 或原始舍入余量来证明 $\varepsilon=10^{-4}$ 时 $10.4$ 仍是外向上界。若暂以 $10.4$、$2.87$ 为有效上界，则 $29.848=2.87\cdot10.4$，上述整数幂比较和单调性证明 Case 8 解析尾部成立；但这仍是条件性算术验证，不认证从零密度定理到这些常数的推导。定向计算给出的两支严格阈值为 $E_2<\min\{(87/200)25^\alpha,(500/287)25^{\beta-1}\}$，其中 $\beta-1=49989/70000$；两支数值分别约为 $10.426720220274$ 与 $17.353896738981$，故共同上限由第一支决定。尤其 α 支路为 $E_2<.435\cdot25^\alpha\approx10.42672022$；若实际误差可写成 $E_2=10.4(1+C\varepsilon)+\delta$，则还需 $10.4C\cdot10^{-4}+\delta<.435\cdot25^\alpha-10.4\approx0.02672022$，目前 $C,\delta$ 均未核实；若仅作代数阈值说明，需 $\delta<0.02672022027405142$ 且 $C<(0.02672022027405142-\delta)/0.00104$，特别在 $\delta=0$ 时 $C<25.69251949$，但原文未提供足以认证该条件的数值 $C$ 或舍入余量。可复核的有向幂次证书为：$\alpha>9869/10000$ 且 $25^{9869}87^{10000}>2080^{10000}$；$\beta>5/3$ 且 $25^8-3731^3=100651023734>0$，从而 $25^{\beta-1}>3731/625=29.848/5$。另有一个需单列的原文接口问题：官方 HTML 原始 MathML 中 Theorem G (4.15) 的零自由阈值明确为 $\Lambda(\lambda)=\min\{A=(12/11-\varepsilon)\log(1/\lambda),B=(1/3)\log\log\log q\}$，而 Case 8 (9.31) 使用 $\Lambda^*=\max\{A,3.96\}$。由 (4.15) 的 min 阈值与 Table 5 的 $3.96$ 下界，直接合并通常只给 $\lambda\ge\max\{\min(A,B),3.96\}$，不自动是 $\max\{A,3.96\}$；要推出印刷式，需例如证明 cap 不活跃 $A\le B$（等价要求 $\lambda_1\ge(\log\log q)^{-1/[3(12/11-\varepsilon)]}$）或给独立更强零自由估计。当前 §9 相邻文字仅写“by Theorem G and Table 5”，尚未找到此条件/补充界。此为精确的引用接口待核，不据此判原文错误，但 Case 8 对 θ 参数的余量使用不能视作项目已认证。相关源为官方 II §4 (4.8)–(4.15)、§9 (9.31)–(9.37)。
+3. **Case 8 正 $\varepsilon$（条件性数值修补，尚非完整认证）**：Theorem G 允许固定正 $\varepsilon$，但要求 $q>q_0(T,\varepsilon)$；Corollary 1 的 $E_2=10.4$ 继承 Theorem C/D 条件，包括随 $\varepsilon$ 变化的导体阈值和字符乘积限制。且 Theorem C 的误差形式有 $(1+C\varepsilon)$，文中未给足够的 $C$ 或原始舍入余量来证明 $\varepsilon=10^{-4}$ 时 $10.4$ 仍是外向上界。若暂以 $10.4$、$2.87$ 为有效上界，则 $29.848=2.87\cdot10.4$，上述整数幂比较和单调性证明 Case 8 解析尾部成立；但这仍是条件性算术验证，不认证从零密度定理到这些常数的推导。定向计算给出的两支严格阈值为 $E_2<\min\{(87/200)25^\alpha,(500/287)25^{\beta-1}\}$，其中 $\beta-1=49989/70000$；两支数值分别约为 $10.426720220274$ 与 $17.353896738981$，故共同上限由第一支决定。尤其 α 支路为 $E_2<.435\cdot25^\alpha\approx10.42672022$；若实际误差可写成 $E_2=10.4(1+C\varepsilon)+\delta$，则还需 $10.4C\cdot10^{-4}+\delta<.435\cdot25^\alpha-10.4\approx0.02672022$，目前 $C,\delta$ 均未核实；若仅作代数阈值说明，需 $\delta<0.02672022027405142$ 且 $C<(0.02672022027405142-\delta)/0.00104$，特别在 $\delta=0$ 时 $C<25.69251949$，但原文未提供足以认证该条件的数值 $C$ 或舍入余量。可复核的有向幂次证书为：$\alpha>9869/10000$ 且 $25^{9869}87^{10000}>2080^{10000}$；$\beta>5/3$ 且 $25^8-3731^3=100651023734>0$，从而 $25^{\beta-1}>3731/625=29.848/5$。另有一个需单列的原文接口问题：官方 HTML 原始 MathML 中 Theorem G (4.15) 的零自由阈值明确为 $\Lambda(\lambda)=\min\{A=(12/11-\varepsilon)\log(1/\lambda),B=(1/3)\log\log\log q\}$，而 Case 8 (9.31) 使用 $\Lambda^*=\max\{A,3.96\}$。令 $c=12/11-\varepsilon>0$、$u=\log\log q$（需 $q>e^e$），则该 min cap 不活跃的充要条件为 $A\le B\iff u\ge\lambda_1^{-3c}\iff \lambda_1\ge(\log\log q)^{-1/(3c)}$。由于 $A=c\log(1/\lambda_1)$ 随 $\lambda_1\downarrow0$ 增大，正文的 $\lambda_1\le0.04$ 并不推出 $A\le3.96$，也不自动令 Theorem G 的 $B$-cap 不活跃。比如只作代数示意取 $c=1,\lambda_1=1/25$，临界量为 $u=25^3=15625$；这不是原文参数认证。更精确地，若已知输入仅是 Theorem G 下界 $\min(A,B)$ 与 Table 5 下界 $L=3.96$，组合只能给 $\max(\min(A,B),L)$；它等于所需 $\max(A,L)$ 当且仅当 $A\le L$ 或 $B\ge A$。证明分两类：若 $A\le L$，则两边均为 $L$；若 $A>L$，右边为 $A$，因 $L<A$，左边等于 $A$ 当且仅当 $\min(A,B)=A$，即 $B\ge A$。这对所有实数成立，不依赖数值近似；对 Case 8，$A\le L$ 不能由 $\lambda_1\le0.04$ 推出，原始 Heath–Brown (1992) PDF 已从 Oxford ORA 下载并作文本抽取（来源及 SHA-256 记录于本地 source note）。其 §8 Table 5（印刷页 46）表头为 $\lambda_1,\lambda,\lambda_2,(12/11)\log(1/\lambda_1)$；$\lambda_1=.04$ 行列出跨特征次零参数 $\lambda_2=3.96$ 与未修正的 $A_0=(12/11)\log25\approx3.511$。§6 的构造先消去 $L(s,\chi_1)$ 及其共轭的全部矩形内零，再选 $\rho_2$，所以实特征时 Table 5 的 $\lambda_2$ 不是同一 $L(s,\chi_1)$ 的次零；同特征次零 $\lambda'$ 由 Table 2 控制，$\lambda_1=.04$ 行给出 $\lambda'=7.06$。紧邻文字称 Table 5 按 Tables 1、2 同法计算，并说条件 $\lambda_2\le\lambda'$ 冗余（与 Table 2 比较）。这澄清了两张表的对象，但不自动闭合 Pintz (9.31) 的全体零点量词。§8 末还明确提醒这些估计未证明适用于“极小” $\lambda_1$，因为只考虑 rectangle (6.1) 中的零点。Table 2 的方法段明确把 $b=.04$ 作为 $0\le\lambda_1\le b$ 的区间上端，并在该行给同特征 $\lambda'=7.06$；Table 5 声称同法计算，故将其 .04 行读作对应区间界是有原文方法依据的推断，但表旁未像 Table 2 段落那样重述量词。更重要的是，Heath–Brown §8 末警告其估计不适用于“extremely small” $\lambda_1$，且所有界只针对其 rectangle (6.1) 中的 $\rho',\rho_2$。所以不得把 Table 5 的跨特征 $\lambda_2$ 混作同特征界，也不得从表行单独推出在 Pintz 的 $T,q$、矩形和 $q_0(T,\varepsilon)$ 条件下覆盖 Case 8 全部零点；仍需逐项核对对象与范围。尺度方面进一步核对 PDF 字体资源：Heath–Brown 记 $\mathcal L=\log q$，§6.1 的辅助高度整数是罗马体 $L$；抽取文本把二者都压成 `L`，但第 26 页相应 font resource 分别为 CMMI10 与 CMSY10，第 27 页 (6.2) 分母与显式公式中的 $\mathcal L^{-1}$ 同为 CMSY10。因此 $\lambda_i=(1-\beta_i)\mathcal L=(1-\beta_i)\log q$，与 Pintz (4.14) 归一化完全相同。此字形核对消除了归一化符号歧义，但其零点矩形/高度与 Pintz §4 将 $|\gamma|\le1$ 延至 $|\gamma|\le T$ 的应用仍须满足 $q>q_0(T,\varepsilon)$；仅归一化相同不足以完成集合迁移。这里已把“Table 5 完全未核”修正为“表行与对象已核、区间读法有方法依据，极小 $\lambda_1$ 与参数/高度接口待核”，不据此判原文错误。另做有限端点算术核对：Table 5 的相邻打印行差为 .04 行 $3.96-A_0(.03)=3.96-3.825=.135$，.03 行 $4.33-A_0(.02)=4.33-4.267=.063$，.02 行 $4.83-A_0(.015)=4.83-4.581=.249$，.015 行 $5.18-A_0(.01)=5.18-5.023=.157$，均按显示十进制严格为正，最小显示余量 .063。故**若**这些行按同方法确是对应上端点区间的 uniform lower bounds，且共同满足各自 $q$、矩形/高度条件，则在相邻区间 $(.03,.04]$、$(.02,.03]$、$(.015,.02]$、$(.01,.015]$ 的端点比较足以给出 $\lambda_2\ge(12/11-\varepsilon)\log(1/\lambda_1)$（因 $c=12/11-\varepsilon<12/11$，而 $\log(1/\lambda_1)$ 在这些区间上由左端最大控制）。.01 行的 $5.68$ 最多按此简单端点比较控制 $\lambda_1\ge e^{-5.68/(12/11)}=e^{-781/150}$；以正 Taylor 部分和几何尾余项作有理夹逼，严格核得 $27/5000<e^{-781/150}<11/2000$，即阈值在 .0054 与 .0055 之间；更小范围需额外界。此段是对打印小数的条件性有限比较，不验证连续表区间量词、舍入误差或 Pintz 的引用接口，不宣称完成 Case 8。另一方面，Case 7 表列范围 $[0.04,0.14)$ 与 Case 8 表列范围 $(0,0.06)$ 有重叠 $[0.04,0.06)$；Case 8 正文的 $\lambda_1\le0.04$ 与 Case 7 的范围拼接覆盖所有 $0<\lambda_1<0.14$，两正文范围交集仅为 $\{0.04\}$。因此当前发现不是 Case 7/8 的区间漏缝，而是 Case 8 的 min/max 零自由估计接口仍待核。新增有理数回归验证表列/正文区间端点、cap-inactive 阈值及 $\max(\min(A,B),L)=\max(A,L)$ 的充要次序条件；不验证任何零点估计。相关源为官方 II §4 (4.8)–(4.15)、§9 (9.31)–(9.37)。
+
+   **Table 5 有限分类补记（条件性打印表审计）**：若把“same way as Tables 1 and 2”按 Table 2 的上端点惯例解释为每个 $b$ 行对 $0\le\lambda_1\le b$ 均匀有效，则 .01 行结合 $\lambda_2=5.68$ 给出简易充分条件 $\lambda_1\ge e^{-781/150}$；测试以有理 Taylor 部分和及正尾几何界将该阈值严格夹在 $(.0054,.0055)$。其余打印行按顺序覆盖 $(.01,.015]$、$(.015,.02]$、$(.02,.03]$、$(.03,.04]$；由于 $A_0(x)=(12/11)\log(1/x)$ 递减，端点打印比较余量依次是 .157、.249、.063、.135，最小为 .063。另以 $\log y=m\log2+\log s$（$1\le s<2$）及 $\log((1+z)/(1-z))=2\sum_{k\ge0}z^{2k+1}/(2k+1)$、$z=(s-1)/(s+1)\le1/3$，截至 $k=12$ 并用几何尾界，得到 $A_0(.01),A_0(.015),A_0(.02),A_0(.03)$ 的严格有理上界分别小于 5.023822021078、4.581496448597、4.267661460468、3.825335887986；故四个实际对数比较在把表列 $\lambda_2$ 小数视为精确有理输入时也严格成立，不再依赖 Table 5 末列的转录值；从这些有理上界相减，四个严格 margin 下界分别为 .156177978922、.248503551403、.062338539532、.134664112014，最小为 .062338539532。这个证书不认证 $\lambda_2$ 打印数的舍入方向/零点界来源，因此 margin 是对打印输入的有理算术结论，而非实际零点界的认证余量。还可得到一个有限条件性 min-cap 桥：第一带上 $A_0(\lambda_1)\le5.68$（cutoff 处取等），其余四带由上述严格对数比较有 $A_0(\lambda_1)<L_b$；对 $0<\lambda_1<1$ 及 $0<c=12/11-\varepsilon<12/11$，Theorem G 采用正 $\varepsilon$，故 $0<c<12/11$；对 $0<\lambda_1<1$ 有 $A=c\log(1/\lambda_1)<A_0$，故逐带有 $A<L_b$（包括 cutoff 处，因 $A_0=L_b$ 但 $\varepsilon>0$）。若 Theorem G 的 $\min(A,B)$ 下界和相应 Table 5 floor $L_b$ 对同一个零点、同一 $\lambda_1$ 及兼容的共同参数同时适用，则 $\max(\min(A,B),L_b)=L_b=\max(A,L_b)$，不需在这些有限带上另证 $B\ge A$。这是条件性组合桥，不认证表格量词/数值，也不解决 cutoff 以下、矩形高度与 $q,T$ 迁移；故在上述表格量词假设下，非严格端点比较的有限带区间为 $[e^{-781/150},.01]$、$(.01,.015]$、$(.015,.02]$、$(.02,.03]$、$(.03,.04]$，无内部空档；但 cutoff 处 $A_0$ 与打印 floor 的比较恰为等号；若要求 $L_b>A_0$ 则需排除该端点。正 $\varepsilon$ 时 $A<A_0=L_b$ 已给出相对于 $A$ 的严格间隙，不能把这两个比较混为一谈。新增误差稳定性引理及输入验收清单见 `notes/Case8-打印行误差预算.md`：四个相邻行可接受的充分误差预算闭端点为 .156177978922、.248503551403、.062338539532、.134664112014；首行 cutoff 相对于 $A$ 的损失预算却需严格小于 $\varepsilon(781/150)$ 才能保证严格分离。上述预算均未由原文认证。这不是解析性全区间证明。表中数值的舍入方向/误差未认证，且 Heath–Brown 的矩形 (6.1)、极小 $\lambda_1$ 警告及 Pintz 的 $q,T$ 延拓条件仍未桥接，故分类不能越过其明确范围或闭合 Case 8。
 
 4. **严格 $0.72$（原文定理成立与项目独立推出须区分）**：II §1 Theorem 1 (1.9) 明确声称存在 ineffective $X_2$，当 $X>X_2$ 时 $E(X)<X^{.72}$。但 (2.26)–(2.30) 的删类计数以 $O_\varepsilon(X^{1-\vartheta})$ 逐类给出，乘有限类数后仍是 $O_\varepsilon(X^{1-\vartheta})$，不能凭隐常数推出严格系数 $1$。§9 的 $S_0<1$ 解决零和的正性，不会自动压低该计数常数；Case 7 的余量也不能不重算其余 Cases 和上游表格而推出 $\vartheta>7/25$。因此 $E(X)<X^{.72}$ 应作为 Pintz 引用定理；本项目尚未独立重建其严格系数/指数闭合。dyadic 对统一 $CY^{.72}$ 仍只给带常数的 $O(X^{.72})$。
 
@@ -196,6 +198,42 @@ A(X)\le\frac{\delta}{1-2^{-\alpha}}X^\alpha+O(Y_\delta).
 除以 $X^\alpha$ 令 $X\to\infty$，再令 $\delta\to0$，得 $A(X)=o(X^\alpha)$。\(\square\)
 
 **关系与限制**：该引理是可独立完成的计数/分块结果，要求同一个集合 $A$ 对所有充分大尺度满足统一小 $o$。若每块只有 $CY^{.72}$，只能得 $O(X^{.72})$；Pintz (2.22) 的 minor 小 $o$ 不能在统一 $P$ 缺口未补前视为 Goldbach 全局异常集的统一 block 小 $o$。此引理不消灭异常数，也不解决 Theorem A 的 $P$ 量词。
+
+### 10.1 统一 dyadic 小块界的对数节省传递
+
+**命题 [已证明]**：设 $A\subseteq\mathbb N$，$\alpha,\beta,C>0$，且 $Y_0>1$。若对所有实数 $Y\ge Y_0$ 一致有
+\[
+ B(Y):=\#\{n\in A:Y/2<n\le Y\}
+ \le C\frac{Y^\alpha}{(\log Y)^\beta},
+\]
+则
+\[
+ A(X):=\#\{n\in A:n\le X\}
+ =O_{A\cap[1,Y_0],C,\alpha,\beta,Y_0}
+ \left(\frac{X^\alpha}{(\log X)^\beta}\right).
+\]
+
+**证明**：取 $Y_j=X/2^j$。对满足 $Y_j\ge\sqrt X$ 且 $Y_j\ge Y_0$ 的尺度，$\log Y_j\ge\frac12\log X$，故
+\[
+ B(Y_j)\le C2^\beta\frac{X^\alpha}{(\log X)^\beta}2^{-j\alpha}.
+\]
+这些项由几何级数求和，合计至多
+\[
+ \frac{C2^\beta}{1-2^{-\alpha}}
+ \frac{X^\alpha}{(\log X)^\beta}.
+\]
+对 $Y_0\le Y_j<\sqrt X$ 的中间尺度，用 $(\log Y_j)^{-\beta}\le(\log Y_0)^{-\beta}$，所得几何尾和为 $O_{C,\alpha,\beta,Y_0}(X^{\alpha/2})$，而 $X^{\alpha/2}=O_{\alpha,\beta}(X^\alpha/(\log X)^\beta)$。最后取 $J$ 使 $Y_{J-1}\ge Y_0>Y_J$；块 $(Y_j/2,Y_j]=(Y_{j+1},Y_j]$ 两两不交并覆盖 $(Y_J,X]$，余下整数恰在 $A\cap[1,Y_0]$ 内。取 $X$ 充分大使 $\sqrt X\ge Y_0$；小 $X$ 吸收到最终常数。合并即得。\(\square\)
+
+**限制**：此命题要求同一个集合 $A$ 在所有 $Y\ge Y_0$ 上有统一的对数节省块界，不能从仅有 $O(Y^\alpha)$ 的块估计推出对数节省，也不能从 Pintz 的参数依赖 minor 估计自动获得一致常数 $C$。它只传递异常计数上界，不证明异常集为空或 Goldbach 表示存在。
+
+### 10.2 候选工作猜想：Goldbach 异常集的统一对数节省块界（未证）
+
+沿用表示函数 $G(m)=\sum_{p+q=m}\log p\log q$，定义 $E_{\rm GC}(Y)=\#\{4\le m\le Y:m\text{ 为偶数且 }G(m)=0\}$，其中素数对允许相等。作为对异常集方法的一个可证伪加强目标，猜想存在 $C>0$、$Y_0>1$ 与 $\beta>0$，使每个实数 $Y\ge Y_0$ 都满足
+\[
+ \#\{m:Y/2<m\le Y,\ m\text{ 偶数},\ G(m)=0\}
+ \le C\frac{Y^{0.72}}{(\log Y)^\beta}.
+\]
+若成立，取 $A=\{m\ge4:m\text{ 偶},G(m)=0\}$，§10.1 立即传递为 $E_{\rm GC}(X)=O(X^{0.72}/(\log X)^\beta)$。这是比 Pintz 引用的 $E(X)<X^{0.72}$ 更强的定量猜想（在排除低端约定差异后比较），不蕴含异常集为空，也不等价于强哥德巴赫猜想；当前没有项目证明或数值证据，且 §10.1 的传递引理并不提供其块界来源。这里特意不使用 $R_2$ 记号，因为本文前文已将 $R_2$ 用作 minor-arc Fourier 系数。
 
 **条件性参数压力测试 [待验证]**：候选取 $\vartheta=.281,\varepsilon=.001,\varepsilon'=.001$，则 (2.22) 的 $P$ 区间为 $[X^{.282},X^{.283}]$；外围约束 $P\le X^{2/5}$、平移后的 Theorem A 上界、$P\le X^{.44}$ 及 Theorem B conductor 上限均有指数余量。若能在此参数下重证正常分支 Cases 1–8 和统一坏集计数，使每个 block 有 $O(Y^{.719})$ 异常，再用上面的 dyadic 引理可得 $E(X)=O(X^{.719})$，进而对充分大 $X$ 有 $E(X)<X^{.72}$。目前仅外围幂次相容；统一 $P$、Case 7 薄余量和上游常数都未闭合，因此这只是下一轮的可证伪压力测试，不是指数改进。
 
@@ -584,3 +622,349 @@ $D=X^{\vartheta+2\varepsilon}$、$L=X^\lambda$，当
 $A=L$ 且 $C<A<\min(B,D)$ 时，交集含有单点 $A=L$。若等号来自
 Part II 的开端或上端，则该单点仍被排除。该说明不使用任何弧估计、零密度
 输入或 $S_0$ 界；它只是参数区间的静态端点分类。
+
+### 11.16 固定索引模式的区间密度误差界
+
+固定正整数导体列 $r_1,\ldots,r_K$（按索引区分，允许重复及 $r_i=1$），取模式
+$A\subseteq\{1,\ldots,K\}$。令 $q_A=\operatorname{lcm}_{i\in A}r_i$（$A=\varnothing$ 时为 $1$），并对 $J\subseteq A^c$ 令
+\[
+ d_J=\operatorname{lcm}(q_A,r_j:j\in J),\qquad
+ \delta_A=\sum_{J\subseteq A^c}\frac{(-1)^{|J|}}{d_J}.
+\]
+则对任意非空整数区间 $[L,U]$（整数 $L\le U$），$N=U-L+1$，有
+\[
+ \left|\#\{L\le m\le U:\{i:r_i\mid m\}=A\}-N\delta_A\right|
+ < 2^{K-|A|}.
+\]
+
+**证明**：模式指标恒等于
+$\mathbf1_{q_A\mid m}\prod_{j\in A^c}(1-\mathbf1_{r_j\mid m})$。按有限容斥展开后，每项为 $\pm\mathbf1_{d_J\mid m}$。对任意正整数 $d$，区间内 $d$ 的倍数个数为
+\[
+ M_{L,U}(d)=\left\lfloor\frac Ud\right\rfloor-
+ \left\lfloor\frac{L-1}{d}\right\rfloor,
+ \qquad |M_{L,U}(d)-N/d|<1,
+\]
+最后一不等式由两项的小数部分之差直接得到。求和共有 $2^{|A^c|}=2^{K-|A|}$ 项，三角不等式给出严格误差界。$K=0$ 时仅一个空模式，结论化为普通倍数计数的误差 $<1$。\(\square\)
+
+该误差仅依赖被排除指标数 $K-|A|$，不依赖全局周期 $\ell=\operatorname{lcm}(r_1,\ldots,r_K)$；当 $2^{K-|A|}<\ell$ 时它比 §11.12 的 $O(\ell)$ 形式更强，否则只是另一种显式界，并非总是更小。若 $K=K(X)$ 无统一控制，$2^{K-|A|}$ 仍不能充当零密度估计。此为精确容斥加倍数计数的有限组合推论，不产生任何解析 Goldbach 输入。
+
+作为对 Pintz 高 LCM 删类的条件性精化，固定 $Q>0$，令
+$\mathcal H_Q=\{A:q_A>Q\}$、$\Delta_Q=\sum_{A\in\mathcal H_Q}\delta_A$，并令
+$E_Q=\sum_{A\in\mathcal H_Q}2^{K-|A|}$。逐模式求和得到
+\[
+ \#\{m\in[L,U]:q_{I(m)}>Q\}
+ \le N\Delta_Q+E_Q,
+ \qquad
+ 0\le\delta_A\le q_A^{-1},\quad
+ \Delta_Q\le\sum_{A\in\mathcal H_Q}q_A^{-1}
+ \le\frac{|\mathcal H_Q|}{Q}.
+\]
+这可在实际固定导体列上比较 pattern-specific 密度与粗糙 $1/q_A$ 预算；若 $N\Delta_Q$ 与 $E_Q$ 都有目标尺度所需的小界，则对应高 LCM 类也有该界。没有一般无条件改进保证：$E_Q$ 汇总可高达 $3^K$，且 $\Delta_Q$ 仍可能只给 $2^K/Q$ 级粗界；$K$、导体列或共同 $P$ 随目标块变化时必须保持同一 block 的量词一致。此式不替代 Pintz (2.27)–(2.30) 的零密度估计。
+
+### 11.17 有限目标块的异常预算空集准则
+
+设 $M$ 是有限偶数目标块，$A,B,C,Q\subseteq M$ 分别代表主弧失败、次弧失败、端点未处理及素数幂尾项未被正余量压过的目标。假设对每个
+$m\in M\setminus(A\cup B\cup C\cup Q)$，同一 block 的表示桥已经给出
+$G(m)>0$。若已知
+\[
+ |A|\le a,\quad |B|\le b,\quad |C|\le c,\quad |Q|\le q,
+ \qquad a,b,c,q\ge0,
+\]
+令 $T=a+b+c+q$，逐类取整后的精确组合上界为
+\[
+ |A\cup B\cup C\cup Q|
+ \le \min\{|M|,\lfloor a\rfloor+\lfloor b\rfloor+
+ \lfloor c\rfloor+\lfloor q\rfloor\},
+ \qquad
+ \#\{m\in M:G(m)>0\}\ge |M|-
+ \min\{|M|,\lfloor a\rfloor+\lfloor b\rfloor+
+ \lfloor c\rfloor+\lfloor q\rfloor\}.
+\]
+因此若 $\sum_u\lfloor u\rfloor<1$（等价于每个预算均小于 $1$），坏集为空、整块均有表示；若该逐类取整和小于 $|M|$，至少保证一个目标有表示。较粗但常用的条件 $T<1$ 仍蕴含坏集为空。若每个目标另有权重 $\nu_m\ge\nu_*>0$，且坏并集满足
+$\sum_{m\in A\cup B\cup C\cup Q}\nu_m\le T_\nu$，则坏目标数至多
+$\lfloor T_\nu/\nu_*\rfloor$；特别地 $T_\nu<\nu_*$ 同样强制空集。
+
+**证明**：四个集合的基数分别为整数且不超过对应实预算，故分别不超过各自预算的下取整；并集次可加，并集也显然不超过 $|M|$。其补集上的表示正性按假设成立，即得下界。另由 $|A\cup B\cup C\cup Q|\le T$ 也可得较粗的 $\lfloor T\rfloor$ 界。加权情形由 $\nu_*|\mathrm{bad}|\le\sum_{\mathrm{bad}}\nu_m\le T_\nu$ 得到。\(\square\)
+
+这是一个有限组合闭合准则，不给出 $a,b,c,q$ 或 $T_\nu$ 的解析估值。特别不能将 Pintz 的渐近 $O(X^\alpha)$ 预算、或仅为正幂级别的异常上界当作小于 $1$ 的有限预算；各坏类还必须定义在同一目标块上。它不提供有效阈值以下的核查，也不证明所有偶数均有表示。`tests/test_conditional_bridges.py` 只测试整数性取整阈值和有限权重逻辑。
+
+### 11.18 逐模式坏集预算的高 LCM 精化
+
+固定导体列、非空整数区间 $I=[L,U]\cap\mathbb Z$ 及模式类
+$M_A=\{m\in I:I(m)=A\}$。对每个模式 $A$，设 $H_A\subseteq M_A$ 是一个坏子集，并已有逐模式预算 $|H_A|\le b_A$。给定 $Q>0$，令
+\[
+ H_Q=\bigcup_{q_A>Q}H_A.
+\]
+逐模式先利用整数性可 sharpen 为
+\[
+ |H_Q|\le \sum_{q_A>Q}
+ \min\left\{\lfloor b_A\rfloor,
+ \left\lceil N\delta_A+2^{K-|A|}\right\rceil-1\right\},
+ \qquad N=U-L+1.
+\]
+若右侧小于 $1$，则 $H_Q=\varnothing$。更强地，若每个 $q_A>Q$ 的模式都满足
+$N\delta_A+2^{K-|A|}<1$，则所有这些模式类本身为空。
+
+**证明**：模式类互不相交，故 $|H_Q|=\sum_{q_A>Q}|H_A|$。一方面 $|H_A|$ 是整数且 $|H_A|\le b_A$，故 $|H_A|\le\lfloor b_A\rfloor$；另一方面 $|H_A|\le|M_A|<x_A:=N\delta_A+2^{K-|A|}$，所以 $|H_A|\le\lceil x_A\rceil-1$。逐项取较小者并求和即得。加权版本同样成立：若 $\nu_m\ge0$ 且 $\sum_{m\in H_A}\nu_m\le B_A$，则
+\[
+ \sum_{m\in H_Q}\nu_m\le\sum_{q_A>Q}
+ \min\left\{B_A,\sum_{m\in M_A}\nu_m\right\}.
+\]
+若模式类上有 $\nu_m\le\nu_A^{\max}$，可再以
+$\nu_A^{\max}(N\delta_A+2^{K-|A|})$ 控制其总权重。
+
+这是有限模式和集合计数的条件性精化；没有逐模式预算 $b_A$ 时，它退化为 §11.16 的聚合界，不提供无条件解析增益。它不能替代 Pintz 的零密度、Case 或 $S_0$ 输入，也不把 toy 预算转成强哥德巴赫结论。
+
+
+### 11.19 多 dyadic 块的整数化异常预算准则
+
+设 $M_1,\ldots,M_J$ 是两两不交的有限目标块，$E_j\subseteq M_j$ 是坏集，且 $|E_j|\le B_j$、$B_j\ge0$。则
+\[
+ \left|\bigcup_jE_j\right|\le\sum_j\lfloor B_j\rfloor,
+ \qquad
+ \left|\bigcup_j(M_j\setminus E_j)\right|
+ \ge\sum_j|M_j|-\sum_j\lfloor B_j\rfloor.
+\]
+每个 $B_j<1$ 时所列块逐块无坏点；$\sum_jB_j<1$ 也强制这些块上的坏集并为空。若 $\sum_j\lfloor B_j\rfloor<\sum_j|M_j|$，至少有一个 good 目标。证明是各坏集基数为整数，逐项不超过 $\lfloor B_j\rfloor$，再用并集次可加性。
+
+以上不覆盖所列块族之外的低端目标；若要推出至 $X$ 的全局异常集清零，低端必须另行核查或加上相应预算。加权版假设块 $j$ 中 $\nu_m\ge\nu_{*,j}>0$，且坏权预算 $W_j$ 有限非负，则 $|E_j|\le\lfloor W_j/\nu_{*,j}\rfloor$。该准则不能将正幂级别的 Pintz 预算自动转成小于 $1$ 的有限预算。
+
+### 11.20 有限 Goldbach toy 实验（计算验证，非定理）
+
+脚本 `experiments/goldbach_toy.py` 用 Python 标准库 Eratosthenes 筛，在 $X=10000$ 的偶数区间 $[5000,10000]$ 上计算无序表示数
+\[
+ c(m)=\#\{p\le m-p:p,m-p\text{ 均为素数}\},
+\]
+允许 $p=m-p$。运行命令 `python experiments/goldbach_toy.py` 输出不超过 $10000$ 的素数 $1229$ 个、目标偶数 $2501$ 个、有限区间异常 $0$ 个，表示数范围 $51$–$329$。对导体 $(2,3,5,7)$ 按 $q_A>5$ 分组时，高 LCM 目标共 $1358$ 个；非空模式计数依次为 $(0):1143,(0,1):571,(0,1,2):143,(0,1,2,3):24,(0,1,3):95,(0,2):287,(0,2,3):47,(0,3):191$。
+
+筛法从 $2,\ldots,X$ 的候选表出发清除平方倍数；任一合数有不超过其平方根的素因子，因此输出恰是 $\le X$ 的素数。条件 $p\le m-p$ 使每个无序素数对恰计一次并允许重复素数。奇数起点会向上舍入到首个偶数，空目标块会拒绝；测试在 $0\le X\le200$ 与独立试除 oracle 交叉核验。所有输出只属于该有限范围，不是渐近结论、零密度估计或强哥德巴赫证明。
+
+### 11.21 高 LCM 模式中的 good 目标下界
+
+§11.16 的双边误差还可给出模式类大小的下界。记 $n_A=|M_A|$、$e_A=2^{K-|A|}$，则
+\[
+ |n_A-N\delta_A|<e_A
+ \quad\Longrightarrow\quad
+ n_A\ge \max\{0,\lfloor N\delta_A-e_A\rfloor+1\}.
+\]
+若 $H_A\subseteq M_A$ 且 $|H_A|\le b_A$，则该模式中的 good 目标数满足
+\[
+ |M_A\setminus H_A|
+ \ge \max\left\{0,
+ \lfloor N\delta_A-e_A\rfloor+1-\lfloor b_A\rfloor\right\}.
+\]
+因此高 LCM 模式的 good 目标总数至少为
+\[
+ \sum_{q_A>Q}\max\left\{0,
+ \lfloor N\delta_A-2^{K-|A|}\rfloor+1-\lfloor b_A\rfloor\right\}.
+\]
+
+**证明**：严格不等式 $n_A>N\delta_A-e_A$ 且 $n_A\in\mathbb Z$ 给出 $n_A\ge\lfloor N\delta_A-e_A\rfloor+1$；同时 $|H_A|\le\lfloor b_A\rfloor$。相减并以非负性截断，再对互不相交模式求和。该界可与 §11.18 的坏目标上界互补，但不估计 $b_A$ 或实际模式密度，也不能单独推出 Goldbach 全称结论。
+
+### 11.22 利用低 LCM 补集的双侧高模式误差界
+
+固定 $Q>0$，令 $\mathcal H=\{A:q_A>Q\}$、$\mathcal L=\mathcal H^c$，并设
+\[
+ \Delta_H=\sum_{A\in\mathcal H}\delta_A,\qquad
+ E_H=\sum_{A\in\mathcal H}e_A,\qquad
+ E_L=\sum_{A\in\mathcal L}e_A,
+ \qquad e_A=2^{K-|A|}.
+\]
+所有整除模式构成一个周期划分，故 $\sum_A\delta_A=1$。令 $n_H$ 为 $[L,U]$ 中高模式目标数，则除了直接界
+$n_H<N\Delta_H+E_H$，还可对低模式补集求和得到
+$n_H<N\Delta_H+E_L$。因此
+\[
+ n_H\le\min\left\{N,
+ \left\lceil N\Delta_H+E_H\right\rceil-1,
+ \left\lceil N\Delta_H+E_L\right\rceil-1\right\}.
+\]
+当高、低模式两侧都非空时，这比只使用高侧误差 $E_H$ 的界在 $E_L<E_H$ 时至少可能省去整数个目标。证明第二个严格不等式：低模式数 $n_L>N(1-\Delta_H)-E_L$，且 $n_H=N-n_L$，故 $n_H<N\Delta_H+E_L$；再由 $n_H\in\mathbb Z$ 转成 ceiling-minus-one。第一项来自 §11.16，对长度为 $N$ 的有限模式分割也有 $n_H\le N$。若高模式为空则 $n_H=0$；若低模式为空则 $n_H=N$，此时不得把空和的误差界形式化成严格不等式。例如导体 $(2,3)$、$Q=1$、区间 $[1,30]$ 时 $N=30,\Delta_H=2/3,E_H=5,E_L=4$，直接界给 $n_H\le24$，补集界改进为 $n_H\le23$，而实际计数为 $20$。
+
+该优化仍为有限组合估计：误差端取较小者，但没有无条件显著节省保证，也不替代 Pintz 的零密度/Cases 输入。
+
+### 11.23 conductor-only 对数矩高 LCM 尾界
+
+对固定正整数导体列 $r_1,\ldots,r_K$，从一个完整周期
+$L=\operatorname{lcm}(r_1,\ldots,r_K)$ 中均匀选取残数 $m$，令
+$Z(m)=\log q_{I(m)}$。由于最小公倍数不超过所选导体的乘积，逐点有
+\[
+ 0\le Z(m)\le\sum_{i=1}^K\mathbf1_{r_i\mid m}\log r_i.
+\]
+这里 $\log$ 表示自然对数；空导体列约定 $L=1$，此时 $Z=0$。在完整周期中
+$\Pr(r_i\mid m)=1/r_i$，不需也不假设各整除事件独立。因此
+\[
+ \mathbb E Z\le\sum_{i=1}^K\frac{\log r_i}{r_i}.
+\]
+对任意 $Q>1$，由 Markov 不等式得模式高 LCM 密度
+\[
+ \Delta_Q=\Pr(q_{I(m)}>Q)
+ \le \min\left\{1,
+ \frac{\sum_i(\log r_i)/r_i}{\log Q}\right\}.
+\]
+于是 §11.16/§11.22 中的 $N\Delta_Q$ 可进一步以
+$N\min\{1,\sum_i(\log r_i)/(r_i\log Q)\}$ 替换，再与相应有限模式误差取较小值。该 bound 只依赖导体列的一阶对数矩；它不一定优于精确 $\Delta_Q$ 或 $\sum_{q_A>Q}1/q_A$，且仍可能很粗，不构成零密度输入或 Goldbach 解析增益。`tests/test_divisibility_patterns.py` 仅在小周期上作浮点数值回归，定理本身由完整周期计数和 Markov 不等式证明。
+
+### 11.24 利用共享素数幂相关性的精确对数矩
+
+§11.23 的导体-only Markov 界使用 union bound，重复计算了同一目标上共享素数幂的整除事件。对每个素数 $p$ 和整数 $k\ge1$，令
+\[
+ S_{p,k}=\{i:p^k\mid r_i\},\qquad
+ \rho_{p,k}=\Pr\Bigl(\bigcup_{i\in S_{p,k}}\{r_i\mid m\}\Bigr)
+ =\sum_{\varnothing\ne J\subseteq S_{p,k}}
+ \frac{(-1)^{|J|+1}}{\operatorname{lcm}(r_j:j\in J)},
+\]
+其中概率在完整周期上均匀取 $m$。则精确有
+\[
+ \mathbb E\log q_{I(m)}=\sum_p(\log p)\sum_{k\ge1}\rho_{p,k},
+ \qquad
+ \Delta_Q\le\min\left\{1,
+ \frac{\sum_p(\log p)\sum_k\rho_{p,k}}{\log Q}\right\}
+ \quad(Q>1).
+\]
+求和因导体有限而有限。证明用 $v_p(q_{I(m)})=\sum_{k\ge1}\mathbf1_{\exists i\in S_{p,k}:r_i\mid m}$，再对各层有限并集作容斥并取周期均值。逐层 union bound 给 $\rho_{p,k}\le\sum_{i\in S_{p,k}}1/r_i$，重排后即恢复 §11.23 的 $\sum_i(\log r_i)/r_i$。若某个素数幂 $p^k$ 整除至少两个导体，相关整除事件有正密度交集，故该层 union bound 严格不等，导体对数矩严格改善。
+
+例如 $r=(2,4)$ 时，$p=2,k=1$ 层的并密度为 $1/2$ 而 union bound 为 $3/4$；$k=2$ 层密度为 $1/4$。故精确对数矩为 $(3/4)\log2$，§11.23 的粗界矩为 $\log2$。这仍只是固定导体完整周期上的有限概率/容斥结果；Markov 尾界可能仍远粗于精确 $\Delta_Q$，且不能替代 Pintz 的零密度估计。
+
+### 11.25 对数导体的精确二阶矩系数（有限周期命题）
+
+继续令 $L=\operatorname{lcm}(r_1,\ldots,r_K)$，在完整周期上均匀取 $m$。对每个实际出现的素数幂层 $a=(p,k)$，记
+\[
+ U_a=\bigcup_{i:p^k\mid r_i}\{m:r_i\mid m\},\qquad
+ Z(m)=\log q_{I(m)}=\sum_a(\log p)\mathbf1_{U_a}(m).
+\]
+对两层 $a=(p,k),b=(q,\ell)$，令 $S_a=\{i:p^k\mid r_i\}$、$S_b=\{j:q^\ell\mid r_j\}$，并定义
+\[
+ \sigma_{a,b}=\Pr(U_a\cap U_b)
+ =\sum_{\emptyset\ne A\subseteq S_a}\sum_{\emptyset\ne B\subseteq S_b}
+ \frac{(-1)^{|A|+|B|}}
+ {\operatorname{lcm}(r_t:t\in A\cup B)}.
+\]
+分母中的 lcm 对两组索引的并集取值；重复索引只在并集中保留一次。则有精确恒等式
+\[
+ \mathbb E Z^2=\sum_{a=(p,k)}\sum_{b=(q,\ell)}
+ \sigma_{a,b}(\log p)(\log q).
+\]
+证明是有限事件指标恒等式 $Z^2=\sum_{a,b}(\log p)(\log q)\mathbf1_{U_a\cap U_b}$；对交集中的两个并分别作容斥。每个交项是要求所有被选导体同时整除 $m$，在长度 $L$ 的完整周期上密度正是相应导体 lcm 的倒数。故公式不依赖独立性，所有系数均为有理数且非负；并满足 $\sigma_{a,b}=\sigma_{b,a}$。空导体列没有 prime-power 层，二阶矩为空和 $0$；导体 $1$ 同样不产生层。
+
+这给出一个可供后续核算方差的有限表达式：$\operatorname{Var}(Z)=\mathbb E Z^2-(\mathbb E Z)^2$，其中一阶矩由 §11.24 给出。但对数权仍是无理数，且即使精确算出方差，也只有在另行证明适当概率尾估计后才可能改善高 LCM 密度界；本命题本身不声称提供 Markov 界以外的普遍增益，更不是零密度或 Goldbach 解析输入。`conductor_log_second_moment_coefficients` 用 Fraction 容斥计算 $\sigma_{a,b}$，并以完整周期中每个模式的 $\log q_A$ 展开作独立有限 oracle；覆盖空列、$1$、重复/嵌套导体及共享 prime-power 事件。
+
+### 11.26 利用整数支撑的一阶 LCM 仿射尾界
+
+仍在完整周期均匀模型中，$q(m)=q_{I(m)}$ 是正整数，故 $q(m)\ge1$。令
+\[
+ M_1=\mathbb E q(m)=\sum_{A\subseteq\{1,\ldots,K\}}
+ q_A\delta_A,\qquad q_A=\operatorname{lcm}(r_i:i\in A),\quad q_\varnothing=1,
+\]
+其中 $\delta_A$ 是精确模式密度。对任意实数 $Q\ge1$ 令 $t=\lfloor Q\rfloor$。在事件 $q>Q$ 上整数性给 $q\ge t+1$，其补集上 $q\ge1$。因此
+\[
+ M_1\ge (1-\Delta_Q)\cdot1+\Delta_Q(t+1)=1+t\Delta_Q,
+ \qquad
+ \boxed{\Delta_Q\le\min\{1,(M_1-1)/\lfloor Q\rfloor\}}.
+\]
+端点是严格尾事件 $q>Q$：即使 $Q$ 为整数且 $q=Q$，该模式也不计入尾部；floor 正确体现下一可达整数至少为 $\lfloor Q\rfloor+1$。与普通 Markov 界 $\min\{1,M_1/(\lfloor Q\rfloor+1)\}$ 比较，仿射界总不更大，且当 $M_1<\lfloor Q\rfloor+1$ 时严格更小：未截断两式之差为
+\[
+ \frac{M_1}{t+1}-\frac{M_1-1}{t}
+ =\frac{t+1-M_1}{t(t+1)},\qquad t=\lfloor Q\rfloor\ge1.
+\]
+当 $M_1\ge t+1$ 时两界截断后都等于 $1$。此外，仅给定 $q\in\mathbb Z_{\ge1}$ 与均值 $M_1$，此仿射界是最优的：若 $1\le M_1\le t+1$，把概率质量 $\Delta=(M_1-1)/t$ 放在 $t+1$、其余放在 $1$ 即取等；若 $M_1\ge t+1$，可将全部质量放在 $t+1$ 及其上相邻整数而令尾概率为 $1$。具体 conductor 列的可达支撑限制可能让界非最优，但不能仅靠一阶矩与整数支撑普遍改进。
+
+例如 $(r_1,r_2)=(2,4)$ 的周期为 4，$q(m)$ 依次为 $1,2,1,4$，故 $M_1=2$。在 $Q=2$ 时实际 $\Delta_2=1/4$，新界为 $1/2$，而普通 Markov 界 $M_1/3=2/3$；在 $Q=4$ 时尾部为空但新界仍为 $1/4$，可再与精确模式密度上界取小。空导体列有 $M_1=1$，所有 $Q\ge1$ 的新界为零，且实际尾密度为零。
+
+这是有限周期的离散支撑/一阶矩推论：$M_1$ 可由有理模式密度精确计算；可把 $N\Delta_Q$ 替换进 §11.16/§11.22 的有限组合预算并与其他上界取小。它不提供实际 Pintz 异常零导体分布，也不是零密度或 Goldbach 定理。Fraction 测试逐周期与严格端点 oracle 对照；另对全部 $0\le K\le3$、$1\le r_i\le6$ 的有序导体列做完整周期穷举，独立核对 $M_1$ 和若干整数/非整数严格尾阈值，并测试它相对普通 Markov 界的逐点比较及一阶矩尖锐性 toy。
+
+### 11.27 精确二阶矩给出的 Cantelli 高尾预算
+
+仍在完整周期有限概率模型内，定义
+\[
+ M_2=\mathbb E q_{I(m)}^2=\sum_A q_A^2\delta_A,
+ \qquad V=M_2-M_1^2\ge0.
+\]
+对实阈值 $Q\ge1$，记 $n=\lfloor Q\rfloor+1$，于是严格事件 $q>Q$ 等价于整数事件 $q\ge n$。若 $n>M_1$，Cantelli 单侧方差不等式给
+\[
+ \Delta_Q\le \frac{V}{V+(n-M_1)^2};
+\]
+若 $n\le M_1$，仅用该矩条件的安全界取 $1$。因此组合 §11.26 得到
+\[
+ \boxed{\Delta_Q\le\min\left\{\min\!\left(1,\frac{M_1-1}{n-1}\right),
+ \begin{cases}\dfrac{V}{V+(n-M_1)^2},&n>M_1,\\1,&n\le M_1.\end{cases}\right\}.}
+\]
+Cantelli 的简证：对 $a=n-M_1>0$ 和 $Y=q-M_1$，事件 $Y\ge a$ 蕴含 $(Y+s)^2\ge(a+s)^2$；对任意 $s>0$ 用 Markov 后取 $s=V/a$，得到 $V/(V+a^2)$。若 $V=0$ 且 $n>M_1$，该项按 $0$ 理解，实际尾事件为空。若 $n\le M_1$，不把非正阈值代入 Cantelli；仍可用仿射界，而该界此时也等于 $1$。
+
+该二阶矩预算不是对 §11.26 的无条件改进，故 helper 取仿射界与 Cantelli 界的较小值。例 $(2,4)$ 有 $M_1=2,M_2=11/2,V=3/2$：$Q=2$ 时 Cantelli 给 $3/5$，仿射界 $1/2$ 更好；$Q=3$ 时 Cantelli 给 $3/11<1/3$，实际尾密度为 $1/4$。测试以精确 Fraction 周期枚举核对 $M_2,V$、严格端点及预算支配关系。所有输入矩均是固定有限导体周期上的精确量；该条件性组合界没有实际零导体估计，不能作为解析零密度或 Goldbach 结论。
+
+### 11.28 有限区间高 LCM 模式的合并容斥误差
+
+固定正整数导体列与整数区间 $[L,U]$（$1\le L\le U$），令 $N=U-L+1$，$H=\{A:q_A>Q\}$（严格阈值）。每个模式指标由容斥展开为
+\[
+ \mathbf1_{I(m)=A}=\sum_{J\subseteq A^c}(-1)^{|J|}
+ \mathbf1_{\operatorname{lcm}(r_i:i\in A\cup J)\mid m}.
+\]
+将所有 $A\in H$ 的项先按倍数模数 $d$ 合并，记
+\[
+ c_d=\sum_{A\in H}\sum_{J\subseteq A^c:
+        \operatorname{lcm}(r_i:i\in A\cup J)=d}(-1)^{|J|},
+ \qquad \Delta_H=\sum_{A\in H}\delta_A=\sum_d\frac{c_d}{d}.
+\]
+于是高 LCM 指标恒等于 $h_H(m)=\sum_dc_d\mathbf1_{d\mid m}$。令 $a_d=\{(L-1)/d\}$、$b_d=\{U/d\}$，倍数计数的偏差满足
+\[
+ \eta_d=\#\{m\in[L,U]:d\mid m\}-N/d=a_d-b_d.
+\]
+从 $0\le a_d,b_d<1$ 得到两种端点感知的上预算
+\[
+ B_U=\sum_{c_d>0}c_d(1-b_d)+\sum_{c_d<0}|c_d|b_d,
+ \qquad
+ B_L=\sum_{c_d>0}c_da_d+\sum_{c_d<0}|c_d|(1-a_d).
+\]
+若至少一个 $c_d>0$，则 $n_H<N\Delta_H+B_U$；若至少一个 $c_d<0$，则 $n_H<N\Delta_H+B_L$。因此可将各自严格式整数化为 $\lceil N\Delta_H+B\rceil-1$；没有严格符号的一侧使用 $\lfloor N\Delta_H+B\rfloor$，再与 $N$ 及另一侧界取小。若所有 $c_d=0$，则 $h_H\equiv0$，尾数精确为零。又 $B_U,B_L\le\sum_d|c_d|=:S_H\le\sum_{A\in H}2^{K-|A|}=E_H$，其中第一步由端点小数部分界，第二步由按 $d$ 合并前的三角不等式。因此合并不会劣于 §11.16 逐模式误差，若 lcm 项相消则可严格改善。更强地，所给上界也不大于 §11.22 的既有双侧误差界（$Q>0$）：合并预算中 $B_U\le S_H\le E_H$。若合并系数不全为零，则 $\Delta_H=\sum_dc_d/d\ge0$ 强迫至少一个 $c_d>0$（否则该和严格为负），故 $B_U$ 给出严格不等式 $n_H<N\Delta_H+B_U$；其整数化不大于 §11.22 用 $E_H$ 得到的高侧候选。§11.22 再与补集候选取小，故仍不低于本界。若所有 $c_d=0$ 或没有高模式，本界为精确 $0$；若没有低模式，§11.22 的界为总数 $N$，结论亦成立。
+
+例导体 $(2,3)$、$Q=1$ 时 $h_H(m)=\mathbf1_{2\mid m}+\mathbf1_{3\mid m}-\mathbf1_{6\mid m}$，故 $c_2=c_3=1,c_6=-1$，$S_H=3$ 而逐模式误差预算 $E_H=5$。在 $[1,30]$ 上 $\Delta_H=2/3$、$N\Delta_H=20$，$a_2=a_3=a_6=0$，故 $B_L=1$，严格界得 $n_H<21$，即 $n_H\le20$；实际计数恰为 20。该端点敏感的有限组合估计没有新渐近幂次，也不改善任何 Pintz 解析输入。测试在多个导体列、阈值和小区间上与直接逐目标计数比较。
+
+更完整地，把 $c_d^+=\max(c_d,0)$、$c_d^-=\max(-c_d,0)$。逐项对 $\eta_d=a_d-b_d$ 估计，得到四个 signed discrepancy 界（上界可取二者较小、下界可取二者较大）：
+\[
+ D\le U_L,\quad D\le U_U,\quad D\ge-L_U,\quad D>-L_L\quad(c\not\equiv0),
+\]
+其中
+\[
+ \begin{aligned}
+ U_L&=\sum_d[c_d^+a_d+c_d^-(1-a_d)],&
+ U_U&=\sum_d[c_d^+(1-b_d)+c_d^-b_d],\\
+ L_U&=\sum_d[c_d^+b_d+c_d^-a_d],&
+ L_L&=\sum_d[c_d^+(1-a_d)+c_d^-(1-b_d)].
+ \end{aligned}
+\]
+这里 $D\le U_L$、$D\le U_U$ 均成立，前者在存在负系数时严格，后者在存在正系数时严格；下界 $D\ge-L_U$ 总成立，而 $D>-L_L$ 对任意非零系数列严格。代码 bracket helper 分别以对应严格性做 floor/ceil 整数化，给出高模式计数的上下整数界；小区间测试包含单点、阈值等于可达 $q_A$、混合符号及高模式空等情形。
+
+### 11.29 受限离散支撑上的一、二阶矩线性规划
+
+令 $\mathcal S=\{q_A:\delta_A>0\}$ 为完整周期上实际可达的不同正整数值，$n=\lfloor Q\rfloor+1$。在所有支撑包含于 $\mathcal S$、并有相同精确矩 $M_1,M_2$ 的概率分布中，最大化
+\[
+ \sum_{s\in\mathcal S,\,s\ge n}p_s,\qquad
+ p_s\ge0,\quad \sum_sp_s=1,\quad
+ \sum_ssp_s=M_1,\quad\sum_ss^2p_s=M_2.
+\]
+此有限有理线性规划的最优值是严格尾概率的上界，因为真实周期分布可行。约束矩阵的列为 $(1,s,s^2)^T$；任一极点至多有三个正坐标（更多列线性相关，可沿保持三个等式的非零方向微扰直到一个坐标归零）。故可枚举至多三点支撑的可行解而精确求最优值。LP 可能严格改进仅用整数支撑的 Cantelli/仿射 bound，但如果保留每个模式的精确 $\delta_A$，直接求和就已得到真实尾概率；因此这只是“支持加两矩”的有限矩松弛，不是分析数论估计，也无渐近收益保证。
+
+例导体 $(2,3)$ 的周期值为 $q=(1,2,3,2,1,6)$，故实际支撑 $\mathcal S=\{1,2,3,6\}$，$M_1=5/2,M_2=55/6$。令 $p_6=x$，三个矩等式解得
+\[
+ p_1=\frac43-6x,\quad p_2=-\frac{13}{6}+15x,
+ p_3=\frac{11}{6}-10x,\quad p_6=x.
+\]
+非负性要求 $13/90\le x\le11/60$。对 $Q=2$，尾质量 $p_3+p_6=11/6-9x$，最大值为 $8/15$，在 $x=13/90$ 取得；仿射界为 $3/4$、Cantelli 界为 $35/38$，实际尾概率为 $1/3$。故该例的矩 LP 确有改进，但尚未恢复精确模式尾数。测试核对此有理例；并用与 helper 的 RREF 不同的显式一/二/三点插值权重公式独立枚举可行极点，对全部长度 $0$–$2$、导体项在 $1$–$5$，以及长度 $3$、导体项在 $1$–$4$ 的有序导体列，逐阈值验证独立 oracle 与 helper 的 LP 最优值一致，同时用完整周期逐点尾概率核验 LP 上界与阈值单调性。所有支撑与矩都来自固定有限 conductor 周期。
+
+### 11.30 固定导体列下尾预算对阈值的单调性
+
+固定导体列时，$q$ 的周期分布、可达支撑及其矩均与阈值无关。若 $Q_1\le Q_2$，则逐点有 $\mathbf1_{q>Q_2}\le\mathbf1_{q>Q_1}$，故精确尾概率非增。仿射界中 $n=\lfloor Q\rfloor+1$ 随阈值非减，$(M_1-1)/(n-1)$ 非增。Cantelli 分支在 $n>M_1$ 时为 $V/(V+(n-M_1)^2)$，亦非增；在 $n\le M_1$ 时 helper 使用仿射支。进入 Cantelli 分支时新界仍取仿射/Cantelli 的 min，所以跨分支也不增加。支撑矩 LP 的可行分布集合固定，只把目标函数改为 $\sum_{s>Q}p_s$，对每个可行分布非增，取最大值后仍非增。测试在若干小周期阈值序列上逐项核对三种预算单调。
+
+不同阈值的上界不能直接相减来估计尾带：$\Pr(Q_1<q\le Q_2)=\Pr(q>Q_1)-\Pr(q>Q_2)$，但两条尾界都是上界，差值没有所需方向；矩 LP 在两个阈值上的最优分布也可能不同。安全做法是对尾带事件本身另做一次目标 LP，或只用粗上界 $\Pr(Q_1<q\le Q_2)\le\Pr(q>Q_1)$。这是同一有限周期模型中的量词/预算提醒，不提供新的 Goldbach 解析输入。
+
+### 11.32 周期矩尾预算与局部端点括号：替换而非普遍协同
+
+令 $T$ 为导体列的一个周期，$h(m)=\mathbf1_{q(m)>Q}$，$\Delta=T^{-1}\sum_{m\in T}h(m)$，并对任意整数区间 $I=[L,U]$（长度 $N$）写
+\[
+ n_H(I)=N\Delta+D(I).
+\]
+§11.31 给出 $D(I)\le E_j(I)$（$j=L,U$ 对应左右端点形成的两个合法 signed 上预算；按系数符号决定严格/非严格整数化）。若完整周期矩或支撑 LP 证明某个预算 $B$ 满足 $\Delta\le B$，代入任一端点括号即得 $n_H(I)\le NB+E_j(I)$。每个整数化函数 $F_j(x)$ 都是单调的：非严格侧为 $\lfloor Nx+E_j\rfloor$，严格侧为 $\lceil Nx+E_j\rceil-1$，故 $B\ge\Delta$ 蕴含 $\min_jF_j(B)\ge\min_jF_j(\Delta)$。因此，固定导体列下若精确周期尾密度 $\Delta$ 已知，矩预算代入 signed bracket 不可能普遍优于 exact signed bracket；再与其他独立矩候选取 min 只是合法上界的整理。对下界同理，若密度下界 $b\le\Delta$，将 $b$ 代入 $N\Delta-E$ 只会降低下界候选；矩尾上界通常也不提供密度下界。
+
+反之，完整周期尾预算 $B$ 单独不是任意局部区间的尾密度上界。导体 $(2,3)$、$Q=2$ 时一周期 $q=(1,2,3,2,1,6)$，support-moment LP 给 $B=8/15$（仿射界 $3/4$），但单点区间 $I=[6,6]$ 的尾率为 $1>B$。在完整周期 $[1,6]$ 上，对每个 $d\mid T$ 有 $a_d=b_d=0$；此例合并后仅 $c_3=1$，故左端点上预算 $U_L=0$（非严格侧），signed bracket 给出 $n_H\le N\Delta=2$，即真实尾数 $2$。LP 只会给 $NB=16/5$，向下取整为 $3$。若基线只有较粗一阶预算 $B_1=3/4$，用 LP 值替换为 $8/15$ 确使同一 $NB+E_j$ 的中心项减少 $13N/60$；这是相对粗预算的严格 plug-in 改进，而非相对已知精确 $\Delta$ 的联合增益。
+
+真正更紧的联合 LP 可以保留区间 residue weights、各 $d$ 的偏差 $\eta_d$ 与矩约束，但这加入标量矩预算和端点预算之外的新相关信息；逐项用绝对端点预算替代 $\eta_d$ 会丢失相关性。任何协同增益均需证明额外的区间层相关约束。以上是有限模型中的边界说明，不是新的解析数论定理或 Goldbach 输入。回归测试用 $(2,3)$ 的单点 $[6,6]$ 与完整周期 $[1,6]$ 对照，确认不能将周期 LP 密度直接移植为任意区间比例，并直接断言完整周期 signed bracket 返回精确括号 $(2,2)$。

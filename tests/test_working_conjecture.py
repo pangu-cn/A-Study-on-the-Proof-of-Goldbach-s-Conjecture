@@ -1,6 +1,7 @@
 """Toy checks for the §11.11 quantifiers; not analytic-number-theory evidence."""
 
 import math
+from fractions import Fraction
 import unittest
 
 
@@ -219,7 +220,11 @@ def toy_window_intersection(X, P0, epsilon_i, theta, epsilon,
 
 def toy_joint_window_constraints(X, P0, epsilon_i, theta, epsilon,
                                  minor_limit=0.4):
-    """Intersect shifted Part I/II windows with P <= X**minor_limit."""
+    """Intersect shifted windows with a closed cap using float logs.
+
+    The closed-end singleton test is conservative at floating precision; use
+    ``exact_joint_window_exponents`` for exact rational endpoint decisions.
+    """
     lower, upper, _ = toy_window_intersection(
         X, P0, epsilon_i, theta, epsilon, shifted=True)
     if (not isinstance(minor_limit, (int, float)) or
@@ -238,11 +243,38 @@ def toy_joint_window_constraints(X, P0, epsilon_i, theta, epsilon,
     part_ii_upper = (theta + 2 * epsilon) * log_x
     cap = minor_limit * log_x
     singleton = (
-        math.isclose(part_i_lower, cap, rel_tol=1e-12, abs_tol=1e-15)
+        part_i_lower <= cap
+        and abs(part_i_lower - cap) <= 8 * max(math.ulp(part_i_lower),
+                                               math.ulp(cap))
         and part_ii_lower < part_i_lower < part_ii_upper
         and part_i_lower <= part_i_upper
     )
     return lower, capped_upper, lower < capped_upper or singleton
+
+
+def exact_joint_window_exponents(p0, epsilon_i, theta, epsilon, minor_limit):
+    """Exact-rational exponent check for the shifted closed-cap window.
+
+    Inputs represent log_X(P0), epsilon_I, theta, epsilon and lambda, so the
+    windows are [p0-epsilon_I,p0], (theta+epsilon,theta+2epsilon), and
+    (-infinity,lambda].  Integers and Fractions are exact; floats are rejected
+    to avoid claiming exact endpoint decisions after rounding.
+    """
+    values = (p0, epsilon_i, theta, epsilon, minor_limit)
+    if not all(isinstance(value, (int, Fraction)) and
+               not isinstance(value, bool)
+               for value in values):
+        raise ValueError("exact exponents must be integers or Fractions")
+    if epsilon_i <= 0 or epsilon <= 0:
+        raise ValueError("epsilons must be positive")
+    a = p0 - epsilon_i
+    b = p0
+    c = theta + epsilon
+    d = theta + 2 * epsilon
+    lower = max(a, c)
+    upper = min(b, d, minor_limit)
+    singleton = a == minor_limit and c < a < min(b, d)
+    return lower, upper, lower < upper or singleton
 
 
 def validate_shifted_constraints(theta, epsilon, minor_limit=0.4,
@@ -512,13 +544,59 @@ class WorkingConjectureToyTests(unittest.TestCase):
         theta = 0.281
         epsilon = 0.001
         epsilon_i = 0.01
-        cap_exponent = 0.2825
-        P0 = X ** (cap_exponent + epsilon_i)
+        P0 = X ** (0.2825 + epsilon_i)
+        cap_exponent = (math.log(P0) - epsilon_i * math.log(X)) / math.log(X)
         _, _, nonempty = toy_joint_window_constraints(
             X, P0=P0, epsilon_i=epsilon_i, theta=theta,
             epsilon=epsilon, minor_limit=cap_exponent,
         )
         self.assertTrue(nonempty)
+
+    def test_joint_window_cap_just_below_closed_lower_endpoint_is_empty(self):
+        X = 10**6
+        theta = 0.281
+        epsilon = 0.001
+        epsilon_i = 0.01
+        lower_exponent = 0.2825
+        P0 = X ** (lower_exponent + epsilon_i)
+        _, _, nonempty = toy_joint_window_constraints(
+            X, P0=P0, epsilon_i=epsilon_i, theta=theta,
+            epsilon=epsilon, minor_limit=lower_exponent - 1e-10,
+        )
+        self.assertFalse(nonempty)
+
+    def test_joint_window_cap_just_above_lower_endpoint_has_interval(self):
+        X = 10**6
+        theta = 0.281
+        epsilon = 0.001
+        epsilon_i = 0.01
+        lower_exponent = 0.2825
+        P0 = X ** (lower_exponent + epsilon_i)
+        lower, upper, nonempty = toy_joint_window_constraints(
+            X, P0=P0, epsilon_i=epsilon_i, theta=theta,
+            epsilon=epsilon, minor_limit=lower_exponent + 1e-10,
+        )
+        self.assertTrue(nonempty)
+        self.assertLess(lower, upper)
+
+    def test_exact_rational_joint_window_endpoint_classification(self):
+        # A=p0-epsilon_I=lambda, strictly inside the shifted Part II window.
+        singleton = exact_joint_window_exponents(
+            Fraction(3, 10), Fraction(1, 100), Fraction(11, 40),
+            Fraction(1, 100), Fraction(29, 100),
+        )
+        self.assertEqual(singleton, (Fraction(29, 100),
+                                     Fraction(29, 100), True))
+        empty = exact_joint_window_exponents(
+            Fraction(3, 10), Fraction(1, 100), Fraction(28, 100),
+            Fraction(1, 100), Fraction(289, 1000),
+        )
+        self.assertFalse(empty[2])
+        with self.assertRaises(ValueError):
+            exact_joint_window_exponents(
+                0.3, Fraction(1, 100), Fraction(11, 40),
+                Fraction(1, 100), Fraction(29, 100),
+            )
 
     def test_parameter_validator_checks_optional_part_i_window(self):
         X = 10**6

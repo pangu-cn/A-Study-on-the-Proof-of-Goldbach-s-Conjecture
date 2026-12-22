@@ -48,6 +48,8 @@ G(N)=\sum_{p+q=N}\log p\log q
 \item \textbf{项目已证明：} 本文给出完整代数证明的局部引理；
 \item \textbf{引用输入：} Pintz 或其他作者的定理/公式，项目未重证其原始证明；
 \item \textbf{条件性桥：} 结论依赖列明但尚未证明的均匀零和、参数或弧估计；
+\item \textbf{计算验证：} 仅指明确有限范围内的程序测试或 toy 回归，不推出无穷结论；
+\item \textbf{猜想/待证：} 研究中提出但尚未证明的命题；
 \item \textbf{待核：} 原文引用的对象、常数或参数适用范围尚未逐项认证。
 \end{itemize}
 
@@ -192,6 +194,24 @@ N\frac{c_A}{\ell}+O(\ell),
 \]
 这是精确容斥公式的周期化重述；当导体列随 $X$ 变化时，$O(\ell)$ 不提供统一密度估计。
 
+进一步的局部命题（研究札记 §11.16）给出不依赖全局周期的显式误差：固定索引模式 $A$ 时，任意整数区间内的模式计数与 $N\delta_A$ 之差严格小于 $2^{K-|A|}$。证明是将模式指标作有限容斥，并对每一项使用区间内倍数计数与长度除以模数之差小于 $1$。此界不依赖 $\ell$，且当 $2^{K-|A|}<\ell$ 时优于 $O(\ell)$ 形式；一般情形下二者不可一概排序。若 $K$ 随尺度增长，它仍不能单独成为统一零密度估计。
+
+对固定导体列的高 LCM 模式，逐模式求和还给出条件性界 $\#\{m\in[L,U]:q_{I(m)}>Q\}\le N\Delta_Q+E_Q$，其中 $\Delta_Q=\sum_{q_A>Q}\delta_A$、$E_Q=\sum_{q_A>Q}2^{K-|A|}$ 且 $\Delta_Q\le\sum_{q_A>Q}1/q_A$。这只有在实际 pattern-specific 密度和误差预算足够小时才有用；误差和可达 $3^K$，故不自动改进 Pintz 的删类估计。
+
+另一个有限组合准则（研究札记 §11.17）说明：若同一有限目标块上的主弧失败、次弧失败、端点及素数幂尾项坏类预算之和小于 $1$，则这些坏类的并集必为空，从而在表示桥假设下该块所有目标都有表示；若总预算小于块大小，只能保证至少一个目标有表示。准则也有正目标权版本。它不估计这些预算，正幂级别的渐近异常界不能自动成为小于 $1$ 的有限预算。
+
+研究札记 §11.18 进一步保留逐模式坏集预算：对高 LCM 模式，整数性将坏目标数界强化为各模式 $\lfloor b_A\rfloor$ 与严格模式大小界所给 $\lceil N\delta_A+2^{K-|A|}\rceil-1$ 的逐项最小值之和。没有逐模式预算时它退化为前述聚合界；因此这是精确的条件性 bookkeeping，不是新的零密度输入。
+
+相反方向，研究札记 §11.21 从相同模式误差界给出高 LCM 模式 good 目标数下界：若 $e_A=2^{K-|A|}$，逐类坏预算为 $b_A$，则该模式至少有 $\max\{0,\lfloor N\delta_A-e_A\rfloor+1-\lfloor b_A\rfloor\}$ 个 good 目标。对模式求和可给有限存在性结论，但须先有实际密度与逐类预算；本项目未证明这些解析输入。
+
+研究札记 §11.22 又利用完整模式密度满足 $\sum_A\delta_A=1$，从高模式及低模式补集两侧分别求误差；当高、低模式两侧都非空时，高 LCM 计数受两个 ceiling-minus-one 界与 $N$ 的最小值控制。若一侧为空，分别取精确计数 $0$ 或 $N$，不对空和误用严格误差界。只有当补集侧误差和更小时才可能改善；仍是有限组合优化，不提供零密度输入。
+
+另一项条件性密度控制（研究札记 §11.23）把完整周期上的模式当作概率分布，利用 $\mathbb E\log q_{I(m)}\le\sum_i(\log r_i)/r_i$ 推出 Markov 尾界 $\Delta_Q\le\min\{1,\sum_i(\log r_i)/(r_i\log Q)\}$。它是另一种导体列粗界，可和精确模式密度/union bound 比较取小值，但不保证普遍更强，也不提供 Goldbach 零密度估计。
+
+研究札记 §11.24 再按共享素数幂的整除事件并集精确计算周期对数矩系数 $\rho_{p,k}$，从而避免 §11.23 对重合事件的重复计数。例如导体 $(2,4)$ 的精确矩为 $(3/4)\log2$，而独立 union-bound 上界为 $\log2$。§11.25 将两层并事件交集作双重容斥，给出 $\mathbb E[(\log q_I)^2]$ 的有理系数恒等式，可供方差核算但不蕴含更强尾界。§11.26 利用 $q_I$ 为正整数及精确 $M_1=\mathbb E q_I$ 得到严格高尾界 $\Delta_Q\le\min\{1,(M_1-1)/\lfloor Q\rfloor\}$（$Q\ge1$）；它总不劣于整数阈值 Markov 界，均值低于 $\lfloor Q\rfloor+1$ 时严格更优。§11.27 再用精确 $M_2=\mathbb E q_I^2$ 与 Cantelli 单侧方差不等式提供候选高尾预算，并与仿射界取小，因其不保证总更强。导体 $(2,4)$、$Q=3$ 时 Cantelli 界为 $3/11$、实际密度为 $1/4$。§11.28 将高模式容斥系数按相同倍数模数合并，得到端点敏感的有限区间误差上界；对 $(2,3)$、$[1,30]$、$Q=1$，得计数上界 20，与直接计数相同。§11.29 在可达 LCM 支撑上固定精确一、二阶矩作有限 LP；$(2,3),Q=2$ 时矩 LP 上界为 $8/15$，优于仿射 $3/4$ 和 Cantelli $35/38$，但仍高于实际 $1/3$。§11.30 核对固定导体列时仿射、Cantelli 与支撑矩 LP 尾上界均随阈值非增；不同阈值的上界不可直接相减来界尾带。§11.31 对容斥合并后的带符号系数给出 signed discrepancy 两侧端点预算及正确整数化，覆盖固定区间模式计数。以上均是有限周期/组合预算，不是零密度输入或强哥德巴赫证明。
+
+另有一个明确标为\textbf{计算验证}的有限 toy 实验：`experiments/goldbach_toy.py` 在 $[5000,10000]$ 的 2501 个偶数上用标准库 Eratosthenes 筛得到 1229 个素数，并计算无序素数对数。输出中异常数为 $0$，表示数范围为 $51$ 到 $329$；固定导体 $(2,3,5,7)$ 的高 LCM 模式 $q_A>5$ 共覆盖 1358 个目标。该实验只证明程序所检查的有限范围内事实，不提供零密度、弧估计或强哥德巴赫的无穷结论。
+
 若 $C\in\mathbb N_{>0}$ 固定，则令 $s_i=r_i/\gcd(r_i,C)$，可取缩放条件 $r_i\mid Cm$ 的共同周期
 \[
 \ell_C=\operatorname{lcm}(s_1,\ldots,s_K).
@@ -207,14 +227,18 @@ N\frac{c_A}{\ell}+O(\ell),
 \]
 若每个 $D_m=\{t:m\in B(t)\}$ 可测（有限目标集时这等价于所需的联合可测性），且 $|A_m\cap D_m|<|A_m|$，则该目标存在 good 参数。这是条件性参数桥的加权推广；候选宽度、minor 失败集上界及主弧条件仍未由 Pintz 输入给出。若目标另带非负权 $\nu_m$，离散参数版本给出 $\sum_{m\in F}\nu_m\delta_m\le\mathcal B_\nu$，其中 $\mathcal B_\nu=\sum_t\omega_t\sum_{m:t\in D_m}\nu_m$；因此宽度阈值层的目标权也受 $\mathcal B_\nu/\delta_*$ 控制。零权参数只产生加权意义的 good 点，不保证集合意义上的 good 参数。
 
+另有一项可独立证明的组合型传递引理（研究札记 §10.1）：若同一集合 $A\subset\mathbb N$ 的每个充分大 dyadic 块都满足统一界 $\#\{n\in A:Y/2<n\le Y\}\le C Y^\alpha/(\log Y)^\beta$，其中 $\alpha,\beta,C>0$ 固定，则几何级数求和给出 $\#\{n\in A:n\le X\}=O(X^\alpha/(\log X)^\beta)$。其假设必须对所有尺度统一；它不从 $O(Y^\alpha)$ 自动制造对数节省，也不由 Pintz minor 参数估计自动满足。
+
+另提出一条明确标为\textbf{未证候选猜想}的定量加强（研究札记 §10.2）：令 $G(m)=\sum_{p+q=m}\log p\log q$，Goldbach 异常偶数满足 $G(m)=0$；猜想其在每个充分大 dyadic 块中的数量为 $O(Y^{0.72}/(\log Y)^\beta)$，对某个固定 $\beta>0$ 且常数对尺度统一。若成立，§10.1 给出相同对数节省的全局计数；它仍允许异常数为正，不蕴含强哥德巴赫猜想。项目目前无证明或数值证据，也未从 Pintz 引用界推出它。
+
 \subsection{新局部恒等式与工作猜想（明确状态）}
 本文新增的精确模式计数公式是上述有限区间容斥恒等式；它可用于核查固定零集的整除分组，但并不加强 Pintz 的零密度界。另记录一条\textbf{未证工作猜想}：存在 $\varepsilon>0$、$\vartheta\in(0,4/9)$、$H,T>0$ 及 $X_0$，使对每个 $X\ge X_0$ 都存在依赖于 $X$ 的共同 $P=P(X)$（满足 Part I 的窗口），令 $R=\mathcal E_T(H,P(X),X)$，并可选定随共同 $R$ 和 $\varepsilon$ 重定的 $K\ge|R|$、$\eta=\varepsilon/K^2$、$C(\eta)$，使整个 block 内所有偶数 $m\in[X/2,X]$ 满足 $W_{X,P,R,\eta}(m)\le1-2\varepsilon$ 且 $|\operatorname{Err}_{X,P,R}(m)|\le(\varepsilon/4)\mathfrak S(m)m$。这里 $P$ 只要求在每个 $X$ 上对整个 block 共同，不是跨所有 $X$ 固定。该猜想要求所有零密度输入、端点及参数映射同时成立；当前无证明或数值证据。即便成立，也只给主弧正余量，仍须另行闭合 minor 坏集、素数幂尾项与低端范围，不能据此宣称强哥德巴赫猜想。
 
-直接套用 Part II Theorem A 的同一外层 $\varepsilon$ 有参数冲突\cite[Theorem A]{PintzII}：Part I §10 标准选参取 $\epsilon_0=\epsilon_I/[10(M+1)^2]$；若要保证其共同 $P$ 窗口嵌入宽度 $\epsilon_{\rm out}$ 的 II 窗口需 $\epsilon_I<\epsilon_{\rm out}$，而 II Theorem A 要求 $\epsilon_{\rm out}<\epsilon_0$。静态地，闭窗口 $[P_0X^{-\epsilon_I},P_0]$ 与开窗口 $(X^{\vartheta-\varepsilon},X^\vartheta)$ 相交当且仅当
+直接套用 Part II Theorem A 的同一外层 $\varepsilon$ 有参数冲突\cite[Theorem A]{PintzII}：Part I §10 标准选参取 $\epsilon_0=\epsilon_I/[10(M+1)^2]$；若要保证其共同 $P$ 窗口嵌入宽度 $\epsilon_{\rm out}$ 的 II 窗口需 $\epsilon_I<\epsilon_{\rm out}$，而 II Theorem A 要求 $\epsilon_{\rm out}<\epsilon_0$。例如候选 $\vartheta=.281,\varepsilon_{II}=.001$ 的 II 外围参数窗为 $(X^{.282},X^{.283})$；取 $P_0\asymp X^{.283}$ 且固定 $0<\epsilon_I<.001$ 可使共同 $P$ 窗口在外围指数上相容，并满足 $P\le X^{2/5}$，但不消除上述完整公式接口的矛盾。因此原样 Theorem A 参数映射不可用；§11.6 相对截尾公式是待核替代路线，尚未证明它能驱动同一 $\mathcal E_T/P/H$ 下的 (2.21)、星号和及 Case 1--8。静态地，闭窗口 $[P_0X^{-\epsilon_I},P_0]$ 与开窗口 $(X^{\vartheta-\varepsilon},X^\vartheta)$ 相交当且仅当
 \[
  X^{\vartheta-\varepsilon}<P_0<X^{\vartheta+\epsilon_I};
 \]
-若使用 (2.22) 的平移参数 $\vartheta_A=\vartheta+2\varepsilon$、$\varepsilon_A=\varepsilon$，条件改为 $X^{\vartheta+\varepsilon}<P_0<X^{\vartheta+2\varepsilon+\epsilon_I}$。这只是端点量词检查；minor 上端还需独立满足 $\vartheta+2\varepsilon\le2/5$，Theorem A 还需 $\vartheta+3\varepsilon<4/9$ 等条件。若把 minor 可用上端抽象为 $P\le X^\lambda$，则平移窗口与 Part I 窗口还需满足 $\max\{P_0X^{-\epsilon_I},X^{\vartheta+\varepsilon}\}<\min\{P_0,X^{\vartheta+2\varepsilon},X^\lambda\}$；这仍只是静态端点条件，不是弧估计。相对公式给了另一条可研究路线，但后续零密度/Cases 必须在 Part I cutoff 上重新核验。
+若使用 (2.22) 的平移参数 $\vartheta_A=\vartheta+2\varepsilon$、$\varepsilon_A=\varepsilon$，条件改为 $X^{\vartheta+\varepsilon}<P_0<X^{\vartheta+2\varepsilon+\epsilon_I}$。这只是端点量词检查；minor 上端还需独立满足 $\vartheta+2\varepsilon\le2/5$，Theorem A 还需 $\vartheta+3\varepsilon<4/9$ 等条件。若把 minor 可用上端抽象为闭 cap $P\le X^\lambda$，则 $\max\{P_0X^{-\epsilon_I},X^{\vartheta+\varepsilon}\}<\min\{P_0,X^{\vartheta+2\varepsilon},X^\lambda\}$ 刻画严格正长度交集；存在性交集另有退化单点例外：若 $P_0X^{-\epsilon_I}=X^\lambda$ 且 $X^{\vartheta+\varepsilon}<P_0X^{-\epsilon_I}<\min(P_0,X^{\vartheta+2\varepsilon})$，交集正好包含该点。测试 helper 覆盖此闭端例外。这仍只是静态端点分类，不是弧估计。相对公式给了另一条可研究路线，但后续零密度/Cases 必须在 Part I cutoff 上重新核验。
 
 \subsection{Case 7 与 Case 8}
 Case 7（参见 Pintz II §9\cite[§9]{PintzII}）记 $w=1/\vartheta$，则 $A(w)=e^{-.04w}-e^{-2.421w}$，$S\le A^2+C(w)(2A+B(w))$。由 II (9.6) 与 Corollary 1 的 $E_1=15.6$，对 $w\ge8/3$ 得可迁移总和界 $B(w)\le15.6e^{-(w-8/3)2.421}$。在 $\vartheta=.281$ 时 $A\approx.86713748$、$B\le1.79968662$；要满足 $S<1$ 仍需认证逐类 $C(w)<.07019675$。没有该 $C$ 上界，故该候选参数未通过 Case 7。
@@ -235,10 +259,10 @@ Part II (2.14) 只称依赖 log-free zero-density theorems “cf. Jutila [10]”
 python -m unittest discover -s tests -v
 python -O -m unittest discover -s tests -v
 \end{verbatim}
-本轮普通与优化模式各 56 项通过。有限 DFT、归一化预算、toy 零集截尾、固定有限零集整除模式、精确容斥、周期密度、加权 Fubini、目标权预算、窗口交集、独立上端约束及 §11.11 toy 量词/参数测试仅核有限代数或模型逻辑；参数验证器还测试了超大整数元数据，避免 Python 整数转浮点时的伪溢出误报，并覆盖了闭端退化单点窗口。这些测试不验证 Gamma 因子估计、零密度定理、连续圆法积分或任何无穷数论结论。
+本轮普通与优化模式各 92 项通过（整除模式 41、条件桥/异常预算 9、cyclic minor arc 3、research identities 7、工作猜想 toy 量词/Fubini/参数/窗口/目标权 28、有限 Goldbach toy 4）。这些测试仅核有限代数或模型逻辑；窗口另有 Fraction 指数 oracle 精确核验闭端退化单点和 cap 两侧边界，参数验证器还测试了超大整数元数据。这些测试不验证 Gamma 因子估计、零密度定理、连续圆法积分或任何无穷数论结论。
 
 \section{限制与下一步}
-当前仍缺：(i) 在目标共同 $P,H,T$ 及最终 $\eta=\varepsilon/K^2$、$C(\eta)$ 选择下，实际星号零和 $W_m$、$S_0$（含准对角类）与 Case 1--8 统一上游界及参数兼容；(ii) Case 7 的逐类 $C(w)$ 上界；(iii) Case 8 的 Theorem G cap 接口及正 $\varepsilon$ 常数认证；(iv) Jutila、Heath--Brown、Xylouris 原始输入及其 $q,T,\varepsilon$ 条件的完整核验；(v) 固定 $P$ 的 minor 异常预算与共同主弧正性在同一目标集合的并合；(vi) 任意偶数逐点表示所需的有效阈值与有限低端闭合；(vii) 同一 block 的共同可测弧划分、完整 $\Lambda$ 权及逐点主/次弧余量超过素数幂尾项 $Q(Y)$；(viii) 固定 $P(X)$ 的 block 内异常并合、跨 dyadic block 求和以及将正幂异常预算清零；(ix) 无效阈值以下全部偶数的有限范围核查。本文没有证明 $R_2(N)>0$ 对所有偶数成立，也没有证明强哥德巴赫猜想。
+当前仍缺：(i) 在目标共同 $P,H,T$ 及最终 $\eta=\varepsilon/K^2$、$C(\eta)$ 选择下，实际星号零和 $W_m$、$S_0$（含准对角类）与 Case 1--8 统一上游界及参数兼容；(ii) Case 7 的逐类 $C(w)$ 上界；(iii) Case 8 的 Theorem G cap 接口及正 $\varepsilon$ 常数认证；(iv) Jutila、Heath--Brown、Xylouris 原始输入及其 $q,T,\varepsilon$ 条件的完整核验；(v) 固定 $P$ 的 minor 异常预算与共同主弧正性在同一目标集合的并合；(vi) 任意偶数逐点表示所需的有效阈值与有限低端闭合；(vii) 同一 block 的共同可测弧划分、完整 $\Lambda$ 权及逐点主/次弧余量超过素数幂尾项 $Q(Y)$；(viii) 固定 $P(X)$ 的 block 内异常并合、跨 dyadic block 求和以及将正幂异常预算清零；(ix) 无效阈值以下全部偶数的有限范围核查。本文没有证明表示函数 $G(N)>0$ 对所有偶数 $N\ge4$ 成立，也没有证明强哥德巴赫猜想。
 
 \begin{thebibliography}{99}
 \bibitem{PintzI} J. Pintz, \emph{A new explicit formula in the additive theory of primes with applications I. The explicit formula for the Goldbach problem and the Generalized Twin Prime Problem}, Acta Arith. 210 (2023), 53--94. DOI: \url{https://doi.org/10.4064/aa220728-31-3}. Preprint: arXiv:1804.05561v1, \url{https://arxiv.org/abs/1804.05561}. 本稿涉及的定理编号按预印本版本；未声称逐行审计发表版。

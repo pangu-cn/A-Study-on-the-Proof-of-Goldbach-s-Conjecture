@@ -1,7 +1,82 @@
 """Finite rational checks of bridge algebra, not analytic or Goldbach proofs."""
 
 from fractions import Fraction
+import math
 import unittest
+
+
+def finite_block_union_guarantees(block_size, budgets):
+    """Return (max_bad, min_good), flooring each category budget first."""
+    if (isinstance(block_size, bool) or not isinstance(block_size, int)
+            or block_size < 0):
+        raise ValueError("block_size must be a nonnegative integer")
+    total_bad = 0
+    for budget in budgets:
+        if isinstance(budget, bool) or not isinstance(
+                budget, (int, float, Fraction)):
+            raise ValueError("budgets must be finite nonnegative numbers")
+        if isinstance(budget, float) and not math.isfinite(budget):
+            raise ValueError("budgets must be finite nonnegative numbers")
+        if budget < 0:
+            raise ValueError("budgets must be nonnegative")
+        exact_budget = (Fraction(str(budget))
+                        if isinstance(budget, float) else Fraction(budget))
+        total_bad += exact_budget.numerator // exact_budget.denominator
+    max_bad = min(block_size, total_bad)
+    return max_bad, block_size - max_bad
+
+
+def weighted_finite_block_guarantees(block_size, weighted_budget,
+                                     minimum_weight):
+    """Return (max_bad, min_good) when each target weight >= minimum_weight."""
+    if (isinstance(block_size, bool) or not isinstance(block_size, int)
+            or block_size < 0):
+        raise ValueError("block_size must be a nonnegative integer")
+    values = (weighted_budget, minimum_weight)
+    if any(isinstance(value, bool) or not isinstance(
+            value, (int, float, Fraction)) or
+            (isinstance(value, float) and not math.isfinite(value))
+            for value in values):
+        raise ValueError("weights and budget must be finite numeric values")
+    if weighted_budget < 0 or minimum_weight <= 0:
+        raise ValueError("budget must be nonnegative and minimum weight positive")
+    budget = (Fraction(str(weighted_budget))
+              if isinstance(weighted_budget, float)
+              else Fraction(weighted_budget))
+    weight = (Fraction(str(minimum_weight))
+              if isinstance(minimum_weight, float)
+              else Fraction(minimum_weight))
+    quotient = budget / weight
+    max_bad = min(block_size, quotient.numerator // quotient.denominator)
+    return max_bad, block_size - max_bad
+
+
+def multiblock_union_guarantees(block_sizes, budgets):
+    """Combine budgets over pairwise-disjoint blocks.
+
+    The caller supplies disjoint block sizes; low-end targets outside these
+    blocks are intentionally not included. Float budgets use decimal-string
+    toy semantics (for exact proofs/tests prefer Fraction).
+    """
+    sizes = tuple(block_sizes)
+    bounds = tuple(budgets)
+    if len(sizes) != len(bounds):
+        raise ValueError("block sizes and budgets must have equal length")
+    if any(isinstance(size, bool) or not isinstance(size, int) or size < 0
+           for size in sizes):
+        raise ValueError("block sizes must be nonnegative integers")
+    converted = []
+    for bound in bounds:
+        if (isinstance(bound, bool) or not isinstance(
+                bound, (int, float, Fraction)) or
+                (isinstance(bound, float) and not math.isfinite(bound)) or
+                bound < 0):
+            raise ValueError("budgets must be finite nonnegative numbers")
+        converted.append(Fraction(str(bound))
+                        if isinstance(bound, float) else Fraction(bound))
+    bad = sum(min(size, bound.numerator // bound.denominator)
+              for size, bound in zip(sizes, converted))
+    return bad, sum(sizes) - bad
 
 
 class ConditionalBridgeAlgebraTests(unittest.TestCase):
@@ -68,6 +143,58 @@ class ConditionalBridgeAlgebraTests(unittest.TestCase):
                     self.assertLess(epsilon0, outer_width)
                     # Direct II Theorem A invocation would need the opposite.
                     self.assertFalse(outer_width < epsilon0)
+
+    def test_finite_block_union_budget_integer_boundaries(self):
+        # A total budget below one forces an empty union; exactly one does not.
+        self.assertEqual(finite_block_union_guarantees(
+            8, (Fraction(1, 3), Fraction(1, 2))), (0, 8))
+        self.assertEqual(finite_block_union_guarantees(
+            8, (Fraction(2, 3), Fraction(1, 3))), (0, 8))
+        # Less than the block size guarantees at least one good target.
+        self.assertEqual(finite_block_union_guarantees(
+            8, (3, 4)), (7, 1))
+        self.assertEqual(finite_block_union_guarantees(
+            8, (4, 4)), (8, 0))
+        # Independent category budgets <1 each force each category empty,
+        # even though their raw sum exceeds one.
+        self.assertEqual(finite_block_union_guarantees(
+            8, (Fraction(3, 5),) * 4), (0, 8))
+
+    def test_weighted_finite_block_empty_set_threshold(self):
+        self.assertEqual(weighted_finite_block_guarantees(
+            5, Fraction(9, 2), 1), (4, 1))
+        self.assertEqual(weighted_finite_block_guarantees(
+            5, Fraction(5), 1), (5, 0))
+        self.assertEqual(weighted_finite_block_guarantees(
+            5, Fraction(7, 2), Fraction(2)), (1, 4))
+        self.assertEqual(weighted_finite_block_guarantees(5, 1, 1), (1, 4))
+        self.assertEqual(weighted_finite_block_guarantees(5,
+                                                          Fraction(1, 2), 1),
+                         (0, 5))
+
+    def test_finite_block_budget_rejects_invalid_inputs(self):
+        with self.assertRaises(ValueError):
+            finite_block_union_guarantees(True, (1,))
+        with self.assertRaises(ValueError):
+            finite_block_union_guarantees(3, (float("inf"),))
+        with self.assertRaises(ValueError):
+            weighted_finite_block_guarantees(3, 1, 0)
+
+    def test_multiblock_integer_budget_combination(self):
+        self.assertEqual(multiblock_union_guarantees(
+            (4, 5, 6), (Fraction(1, 2), Fraction(3, 2), Fraction(1, 3))),
+                         (1, 14))
+        self.assertEqual(multiblock_union_guarantees(
+            (4, 5), (Fraction(1, 3), Fraction(1, 2))), (0, 9))
+        self.assertEqual(multiblock_union_guarantees((), ()), (0, 0))
+
+    def test_multiblock_budget_validation(self):
+        with self.assertRaises(ValueError):
+            multiblock_union_guarantees((3,), ())
+        with self.assertRaises(ValueError):
+            multiblock_union_guarantees((3,), (float("inf"),))
+        self.assertEqual(multiblock_union_guarantees((0, 3), (0, 10)), (3, 0))
+        self.assertEqual(multiblock_union_guarantees((), ()), (0, 0))
 
 
 if __name__ == "__main__":

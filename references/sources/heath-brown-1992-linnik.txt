@@ -1,0 +1,3646 @@
+PAGE 1
+Zero-Free Regions for Dirichlet L-Functions,
+and the Least Prime in an Arithmetic Progression
+D.R. Heath-Brown
+Magdalen College, Oxford OX1 4AU
+1 Introduction and Statement of Results
+The classical theorem of Dirichlet states that any arithmetic progression
+a(mod q) in whicha and q are relatively prime contains inﬁnitely many prime
+numbers. A natural question to ask is then, how big is the ﬁrst such prime,
+P (a, q) say? In one direction we have trivially
+max
+a
+P (a, q) ≥ (1 +o(1))φ(q) logq, (1.1)
+since the number of primes below (1− δ)φ(q) logq will be less thanφ(q) if q is
+large enough. Pomerance [33] showed that the factor 1 +o(1) can be replaced
+by eγ + o(1). Moreover ifq has at most
+exp(log logq/ log log logq)
+prime factors, as happens for “almost all”q, he showed that the right hand side
+of (1.1) may be replaced by
+(eγ + o(1))φ(q) logq (log logq)(log log log logq)(log log logq)2 .
+It has been conjectured by Granville and Pomerance [12] that
+max
+a
+P (a, q) ≫ φ(q) log2 q
+for allq.
+As regards upper bounds, the most important result is that of Linnik [24],
+[25], who proved that
+P (a, q) ≪ qL
+for some absolute constantL. On the Generalized Riemann Hypothesis one can
+in fact show that
+P (a, q) ≪ φ(q)2 log2 q.
+1
+PAGE 2
+L Date Author Reference
+10000 1957 Pan [30]
+5448 1958 Pan [31]
+777 1965 Chen [3]
+630 1971 Jutila [39] 1
+550 1970 Jutila [20]
+168 1977 Chen [4]
+80 1977 Jutila [21]
+36 1977 Graham [9]
+20 1981 Graham [11]
+17 1979 Chen [5]
+16 1986 Wang [40]
+13.5 1989 Chen & Liu [7]
+Table 1: Estimates for Linnik’s Constant
+A very slightly weaker result follows from a remark of Hooley [16]. This falls
+just short of the conjecture thatP (a, q) ≤ q2 for allq ≥ 2.
+In the light of the above remarks it is of interest to know admissable values
+for the constant L in Linnik’s Theorem. This question has been addressed
+by a number of authors, and the results are displayed in Table 1. In this
+connection it should be pointed out that even though Chen’s paper [5] appears to
+antedate that of Graham [11], Chen’s work was based on a preprint of Graham’s
+– although this is not apparent from the references cited by Chen.
+Treatments of Linnik’s Theorem depend on three main principles. The ﬁrst
+of these is the zero-free region for Dirichlet L-functions (Gronwall [13], Landau
+[23] and Titchmarsh [35]):-
+Principle 1 There is an eﬀectively computable positive constantc1 such that
+∏
+χ(mod q)
+L(s, χ) (1.2)
+has at most one zero in the region
+σ ≥ 1 − c1
+log q(2 +|t|) .
+Such a zero, if it exists, is real and simple, and corresponds to a non-principal
+real character.
+The second principle due to Linnik [25], is the “Deuring-Heilbronn”
+phenomenon:-
+1This paper of Tur´ an quotes Jutila’s unpublished result – see page 370.
+2
+PAGE 3
+Principle 2 There is an eﬀectively computable positive constantc2 such that,
+if the exceptional zero in Principle 1 exists, and is1 − δ/(log q) say, then the
+function (1.2) has no other zeros in the region
+σ ≥ 1 − c2(log δ−1)log q(2 +|t|) .
+The third principle, also due to Linnik [24], is the “log-free” zero-density estimate:-
+Principle 3 There is an eﬀectively computable positive constantc3 such that
+∑
+χ(mod q)
+N (σ, T, χ) ≪ (qT )c3(1−σ) (T ≥ 1).
+In fact Linnik’s versions of the latter two estimates were restricted to small
+ranges oft and T , but this is inessential.
+It is perhaps appropriate to mention here the treatment of Linnik’s Theorem
+given by Motohashi [29]. This avoids the use of Principles 2 and 3. Instead it
+feeds the ideas behind their proofs directly into the estimation of a prime number
+sum, without mentioning zeros of L-functions.
+Principles 1, 2 and 3 have been established in a variety of ways. Linnik’s orig-
+inal treatment was considerably simpliﬁed by the introduction of Tur´ an’s power
+sum method (see Tur´ an [38] and Knapowski [22]). A further round of sim-
+pliﬁcation was initiated by Selberg’s “pseudo-characters” (see Motohashi [28]).
+Perhaps the other most important development was Graham’s generalization [9]
+of Principle 1 to give wider regions containing at most 4 zeros, say.
+A number of forms of the above results have been given, with various con-
+straints on t, T and the charactersχ. The strongest versions comparable with
+the results of the present paper are as follows.
+The estimate of Principle 1 holds withc1 = 0.10367, if q is large enough.
+Graham [11] attributes this to unpublished work of Schoenfeld. There is a
+proof in Chen [6; Lemma 10]. See also McCurley [26] and Stechkin [34].
+If q is suﬃciently large, the function (1.2) has at most 2 distinct zeros in
+the region
+σ ≥ 1 − 0.2069log q(2 +|t|) ,
+and at most 4 distinct zeros in the region
+σ ≥ 1 − 0.2769log q(2 +|t|) .
+This is due to Graham [11; Theorems 2 and 3].
+The estimate of Principle 2 holds for anyc2 < 23 , providing thatq is large
+enough and δ is small enough.
+3
+PAGE 4
+For this see Graham [9].
+Let N (λ) be the the number of L-functions modulo q which have a zero in
+the region
+σ ≥ 1 − λlog q , |t| ≤ 1.
+Then
+N (λ) ≤ 6.2557λ e3.5λ
+for λ ≤ log log logq, and q suﬃciently large.
+This follows from Theorem 1 of Chen [5].
+For comparison, we shall prove as follows.
+Theorem 1 If q is suﬃciently large the function (1.2) has at most one zero in
+the region
+σ ≥ 1 − 0.348log q , |t| ≤ 1.
+Such a zero, if it exists, is real and simple, and corresponds to a non-principal
+real character.
+Theorem 2 If q is suﬃciently large, the function (1.2) has at most2 zeros,
+counted according to multiplicity, in the region
+σ ≥ 1 − 0.696log q , |t| ≤ 1.
+Moreover, for large enough q, there exists a character χ1(mod q) such that
+L(s, χ) is non-vanishing for
+σ ≥ 1 − 0.702log q , |t| ≤ 1
+for all charactersχ(mod q) with χ ⁄= χ1, χ1.
+Theorem 3 If q is suﬃciently large, there are charactersχ1, χ2(mod q) such
+that L(s, χ) is non-vanishing for
+σ ≥ 1 − 0.857log q , |t| ≤ 1
+for all charactersχ(mod q) with χ ⁄= χ1, χ1, χ2, χ2.
+Theorem 4 Let ε >0 be given. Suppose thatχ is a real non-principal character
+modulo q, and that
+L(1 − λlog q , χ) = 0,
+4
+PAGE 5
+with λ ≤ 0.348. Then, if q is suﬃciently large, the function (1.2) has only the
+zero s = 1− λ/ log q in the region
+σ ≥ 1 − min{( 1211 − ε) log1λ , 13 log log logq}log q .
+Theorem 5 Let ε >0 be given. Then, ifq is suﬃciently large, we have
+N (λ) ≤ (1 +ε) 676λ (e73λ/30 − e16λ/15)
+for λ ≤ 13 log log logq.
+Clearly Theorems 1–4 are signiﬁcant improvements over what was known
+previously. By contrast Theorem 5 is better solely because we make use of
+new bounds for character sums, due to Burgess [2], which were unavailable to
+previous authors.
+We may remark at this point that Pintz [32] has considered the situation
+in which Principle 1 is restricted to real zeros of a single real L-function. His
+line of attack is quite diﬀerent from ours, and leads to the valuec1 = 4 +o(1),
+which is appreciably better than our estimate 2.427 . . . ,given by Lemma 8.2.
+This suggests that Theorems 1–3 may be capable of further improvement.
+We also observe that the constant 0.857 in Theorem 3 is in fact 6/7 +o(1).
+This is indeed rather curious, since in general the constants produced by our
+proofs have every appearance of being transcendental.
+We apply our results to the estimation of the constant in Linnik’s Theorem.
+Theorem 6 We have P (a, q) ≪ q5.5.
+Our exponent 5.5 should be compared with the previous best, namely 13.5, due
+to Chen and Liu [7], and also with the exponent 2 +ε which one obtains on the
+Generalized Riemann Hypothesis. We may also point out that if the constant
+c1 in Principle 1 can be taken arbitrarily large, and if the exceptional zero does
+not exist, then one easily obtains a bound
+P (a, q) ≪ε q2.4+ε, (1.3)
+from the estimate
+∑
+χ(mod q)
+N (σ, T, χ) ≪ε (qT )( 125 +ε)(1−σ), (T ≥ 1). (1.4)
+The latter is a combination of a log-free bound of Jutila [21] with a result of
+Huxley [17]. In this way Iwaniec [18] established the bound (1.3) for thoseq
+composed of any ﬁxed set of prime divisors.
+5
+PAGE 6
+Another conditional result, which will be of importance to us, is that of
+Heath-Brown [14]. Here one assumes that the exceptional zero of Principle 1
+does indeed exist, and is 1− λ/ log q say. One then has
+P (a, q) ≪ε q3+ε,
+providing thatλ ≤ λ(ε). It follows that, for the purposes of proving Theorem 6,
+one may assume thatλ ≫ 1. This is useful, since the order of magnitude ofλ is
+then constant. Moreover the result of Heath-Brown [14] is eﬀective, so that the
+constant in our Theorem 6 is also eﬀectively computable.
+It should be noted that our work makes crucial use of Burgess’s bounds
+[1], [2] for L-functions. Indeed one reason for our improvements is that we are
+able to bring these into play, as in§3, where other authors had failed. Burgess
+obtains better bounds for cube-free moduli than for the general case, and it
+follows that all our work could be improved if the modulusq was assumed to be
+cube-free. Unfortunately it is by no means clear, without a complete reworking
+of this paper, just what exponent one would achieve in Theorem 6, for example,
+if q were assumed to be cube-free.
+The various techniques involved in the proofs will be discussed in detail in
+the relevant sections. However we may remark here that the arguments rely
+heavily on numerical calculations. These we do not reproduce in full, nor have
+we attempted any rigorous analysis of the rounding and truncation errors in the
+computer algorithms employed. Indeed we take the view that the precise value
+of the constants obtained is unimportant; what matters is their clear superiority
+over those contained in previous works. At this stage only one point of notation
+need be speciﬁed: we shall write
+log q = L
+the parameter L being of extremely frequent occurence.
+Finally it is a pleasure to record my thanks to Dr Wang Wei, who started
+my interest in these problems.
+6
+PAGE 7
+2 Burgess’s Bounds
+In this section we consider bounds for Dirichlet L-functions. We take as our
+starting point the following estimates due to Burgess [1], [2].
+Lemma 2.1 Let q ≥ 1 and let χ be a primitive character moduloq. Let N ≥ 1
+and 1 ≤ H ≤ q. Then for anyε >0 we have
+∑
+N <n≤N +H
+χ(n) ≪ε,k q(k+1)/(4k2)+εH 1−1/k (2.1)
+for k = 2or 3. Moreover if q is cube-free the estimate (2.1) holds for anyk ∈ N.
+Actually Burgess’s formulation refers to characters which are non-principal, but
+not necessarily primitive. Of course (2.1) holds trivially when 1≤ H ≤ q and χ
+is identically 1.
+In order to cover the case in whichq is not quite cube-free we may use the
+following lemma to factorizeχ.
+Lemma 2.2 Let q = uv with (u, v) = 1. If χ is a primitive character moduloq,
+then there exist primitive charactersχu and χv, to moduliu and v respectively,
+such that χ = χuχv. Moreover, the orders ofχu and χv will divide the order
+of χ.
+For the proof one sets
+χu(n) =χ(n + uu(1 − n))
+where uu ≡ 1(mod v), and similarly forχv. The required properties now follow
+from the observation thatχu(n) =χ(nu) with
+nu ≡ n(mod u), n u ≡ 1(mod v).
+We now suppose thatχ is primitive to modulusq, and we writeq = uv,
+where u is the product of those factorspe||q for whiche ≤ 2. If n ∈ (N, N+ H]
+and n ≡ a(mod v) we may setn = a + vs where
+N − a
+v < s≤ N − av + Hv .
+We then have
+χ(n) =χu(n)χv(n) =χu(a + vs)χv(a) =χu(va + s)χu(v)χv(a),
+where vv ≡ 1(mod u) as before. We now writet = va + s and
+I(a) = (N − av + va , N − av + va + Hv ].
+7
+PAGE 8
+It therefore follows from Lemma 2.1 that
+|
+∑
+N <n≤N +H
+χ(n)| ≤
+v∑
+a=1
+|
+∑
+t∈I(a)
+χu(t)|
+≪ vu(k+1)/(4k2)+ε( Hv )1−1/k
+providing that 1≤ H/v ≤ u. However, when 1≤ H ≤ v, we trivially have
+∑
+N <n≤N +H
+χ(n) ≪ H
+≪ v1/kH 1−1/k
+= v( Hv )1−1/k
+≪ vu(k+1)/(4k2)+ε( Hv )1−1/k.
+We therefore conclude as follows.
+Lemma 2.3 Let χ be a primitive character to modulusq, and let v be the
+product of those factorspe||q for which e ≥ 3. Suppose that N ≥ 1 and that
+1 ≤ H ≤ q. Then
+∑
+N <n≤N +H
+χ(n) ≪ε,k v(3k−1)/(4k2)q(k+1)/(4k2)+εH 1−1/k
+for any ε >0 and k ∈ N.
+Our next task is to give estimates involving the order of the characterχ. We
+begin by examining the case in whichq is a prime powerpe, and we use the fact
+that an Abelian group is isomorphic to its character group. The multiplicative
+group modulo pe has orderφ(pe) and exponentn(pe), say, where
+n(pe) =
+
+
+
+φ(pe), p odd,
+1, p = 2, e = 1,
+2, p = 2, e = 2,
+2e−2, p = 2, e ≥ 3.
+Moreover, for e ≥ 2, there are exactlyp−1φ(pe) elements whose order divides
+p−1n(pe). It follows that there are exactlyφ(pe−1) characters whose order di-
+vides n(pe−1), except when p = 2 ande = 3. However there areφ(pe−1) char-
+acters to moduluspe−1, and the order of these dividesn(pe−1). It follows that
+the order of a primitive character cannot dividen(pe−1) whene ≥ 2, except for
+p = 2 ande = 3. Thus, ifχ is a primitive character of orderl and modulus pe,
+we havepe−1|l if p is odd and 2e−2|l for p = 2.
+8
+PAGE 9
+We now use Lemma 2.2 to factorize a primitive character moduloq into
+characters χu, where u = pe, for eachpe|q. If χ has order dividingl, so willχu,
+and we conclude thatpe−1|2l whenever e ≥ 2. Thus, ifv is as in Lemma 2.3 we
+will havev|(2l)2. From Lemma 2.3 we then deduce the following.
+Lemma 2.4 Let χ be a primitive character to modulusq, and letl be the order
+of χ. Suppose thatN ≥ 1 and 1 ≤ H ≤ q. Then
+∑
+N <n≤N +H
+χ(n) ≪ε,k l3/2kq(k+1)/(4k2)+εH 1−1/k
+for any ε >0 and any k ∈ N. In particular (2.1) holds for allk ∈ N, providing
+that the order ofχ is at mostL, say.
+We turn our attention now to estimates for L-functions. Suppose thatχ is
+a non-principal primitive character moduloq and that
+1 − 1k ≤ σ ≤ 1 +log LL
+for some integerk ≥ 2. The P´ olya-Vinogradov inequality
+∑
+n≤N
+χ(n) ≪ q
+1
+2 L
+yields ∑
+n>q
+χ(n)
+ns ≪ q
+1
+2 −σ+ε(1 +|t|) (2.2)
+by partial summation, ifs = σ + it. Similarly, forN ≤ q, Lemmas 2.1 and 2.4
+yield ∑
+n≤N
+χ(n) ≪ q(k+1)/(4k2)+εN 1−1/k (N ≤ q)
+for appropriate k, so that partial summation produces
+∑
+q1<n≤q
+χ(n)
+ns ≪ q1−1/k−σ1 q(k+1)/(4k2)+ε(1 +|t|) (2.3)
+for 1≤ q1 ≤ q. Finally we have the trivial bound
+∑
+1≤n≤q1
+χ(n)
+ns ≪ q1−σ1 qε. (2.4)
+We now chooseq1 = q(k+1)/(4k), and combine the bounds (2.2),(2.3) and (2.4)
+to obtain
+L(s, χ) ≪ q(1−σ)(1/4+1/4k)+ε(1 +|t|).
+9
+PAGE 10
+We may remove the condition thatχ should be primitive via the observation
+that, ifχ is induced byχ∗, then
+L(s, χ) ≪ qεL(s, χ∗) ( σ ≥ 12 ).
+In the case in which onlyk = 2 and 3 are permissible we shall in fact usek = 3,
+so that 1
+4 + 14k = 13 ≤ 13 (1 +k−10 ) k0 ∈ N.
+We may then conclude as follows.
+Lemma 2.5 Let χ be a non-principal character to modulusq, and deﬁne φ =
+φ(χ) = 14 if q is cube-free, or if the order ofχ is at most L; and let φ = 13
+otherwise. Then for any positive integerk ≥ 3, and any ε >0, we have
+L(σ + it, χ) ≪ε,k qφ(1−σ)(1+k−1)+ε(1 +|t|) (2.5)
+uniformly for
+1 − 1k ≤ σ ≤ 1 +log LL .
+10
+PAGE 11
+3 L′L (s, χ) and the Zeros
+The usual starting point for investigations intoL′/L(s, χ) is the partial fraction
+decomposition
+L′
+L (s, χ) =
+∑
+ρ
+( 1s − ρ + 1ρ ) − 12 log qπ − 12 Γ′Γ ( 12 (s + a)) +B(χ), (3.1)
+where χ is a primitive character (modq), (q > 1), ρ runs over the non-trivial
+zeros of L(s, χ), ais 1 or 0 according asχ is even or odd, andB(χ) is a con-
+stant depending only on χ. The above formula may be found in Davenport
+[8; Chapter 12, (17)] for example. If we take real parts, and use the fact that
+ℜB(χ) =−
+∑
+ℜ( 1ρ ),
+we obtain
+ℜ L′
+L (s, χ) =
+∑
+ρ
+ℜ 1s − ρ − 12 log q + O(log(2 +|t|)),
+for 12 ≤ σ ≤ 2, say. If χ is now non-primitive, but is induced by the primitive
+character χ∗(mod q∗), then
+| L′
+L (s, χ) − L′L (s, χ∗)| ≤ ∑p|q,p |/ q∗(p−σ + p−2σ + · · ·) logp
+≤ 2
+∑
+p|q/q ∗
+p−σ log p + O(1)
+≤ 12 log q/q ∗ + O(1)
+for σ ≥ 12 . One therefore has
+−ℜ L′
+L (s, χ) ≤ −
+∑
+ρ
+ℜ 1s − ρ + 12 L + O(log logq) (3.2)
+for 12 ≤ σ ≤ 2, |t| ≤ L , for any non-principal character, primitive or not.
+The term 12 L in (3.2) plays a key rˆ ole in estimating the width of the zero-free
+region of L(s, χ). It is important therefore to see whether one may reduce the
+constant 12 . In order to do this we must discard some of the zeros, since (3.2)
+is “almost an equality”. A device of Stechkin [34] has, until now been the most
+successful in this context. One replaces12 L by
+√
+5 − 1
+2
+√
+5 L .= (0.2764)L,
+11
+PAGE 12
+and takes only a ﬁnite number of zeros in the sum (3.2). Stechkin’s method
+makes no use of Burgess’s bounds, and indeed it is hard to see how they could
+be incorporated into the argument. We shall therefore give a quite diﬀerent
+approach, which reduces the constant 0.2764 to φ2 = 16 or 18 . Even with the
+trivial estimate φ = 12 one would reduce 0.2764 to 0.25 by our method.
+Lemma 3.1 Let χ be a non-principal character moduloq and let φ be as in
+Lemma 2.5. Then for anyε >0 there exists aδ = δ(ε) > 0 such that
+−ℜ L′
+L (s, χ) ≤ −
+∑
+|1+it−ρ|≤δ
+ℜ 1s − ρ + (φ2 + ε)L
+uniformly for
+1 + 1L log L ≤ σ ≤ 1 +log LL
+and |t| ≤ L , providing thatq is suﬃciently large.
+In proving the above we shall apply the following result.
+Lemma 3.2 Let f (z) be holomorphic for|z − a| ≤ R, and non-vanishing both
+at z = a and on the circle|z − a| = R. Let zk = a + rk exp (iθk) be the zeros of
+f (z) in the disc, and letzk have multiplicity nk. Then
+ℜ f ′
+f (a) =−
+∑
+nk(r−1k − rkR2 ) cosθk + 1πR ∫ 2π0 (cos θ) log|f (a + Reiθ)|dθ.
+This formula is related to the well-known theorem of Jensen, and to a less
+well-known one of Carleman (see Titchmarsh [36;§3.71]). An estimate using
+terms (r−1 − rR−2) cosθ was used by Heilbronn [15; Lemma 11] in connection
+with zero-free regions, and Miech [27] and Jutila [19] followed the same method.
+However Heilbronn’s estimate is weaker by a factor 4 than what one deduces
+from Lemma 3.2.
+In order to establish Lemma 3.2 we normalize to the casea = 0, and consider
+the contour integral
+I = 12πi ∮|z|=R(z−1 − zR−2) f ′(z)f (z) dz.
+This may be evaluated as
+f ′
+f (0) +
+∑
+nk(z−1k − zkR−2), (3.3)
+by Cauchy’s residue theorem. Alternatively, we may integrate by parts to obtain
+I = 12πi [(z−1 − zR−2) logf (z)]e2πi(1−)Re2πi(0+)R +
+12
+PAGE 13
++ 12πi ∮ (z−2 + R−2) logf (z)dz
+= 0 + 1πR ∫ 2π0 (cos θ) logf (a + Reiθ)dθ. (3.4)
+The lemma now follows on comparing the real parts of (3.3) and (3.4).
+To deduce Lemma 3.1 from Lemma 3.2 we takef (s) =L(s, χ) anda = s0 =
+σ0 + it0 (where s0 becomes s in Lemma 3.1), and we use a radiusR ≤ 1 to be
+speciﬁed in due course. We require a lower bound for
+∫ 2π
+0
+(cos θ) log|L(s0 + Reiθ, χ)|dθ = J,
+say. For 0≤ θ ≤ π/2 and 3π/2 ≤ θ ≤ 2π we trivially have
+| log L(s0 + Reiθ, χ)| ≤ log ζ(σ0 + R cos θ) ≤ log ζ(σ0) ≪ log L.
+The corresponding contribution toJ is therefore O(log L). If we assume that
+R ≤ 1/k then in the remaining rangeπ/2 ≤ θ ≤ 3π/2 we have
+1 − 1k ≤ σ0 − 1k ≤ σ0 + R cos θ ≤ σ0 ≤ 1 +log LL .
+We may therefore apply Lemma 2.5 to give
+log |L(s0 + Reiθ, χ)| ≤ { φ(1 +1k )(1 − σ0 − R cos θ) + 2ε}L
+≤ {− φ(1 +1k )R cos θ + 2ε}L (3.5)
+for large enoughq. The contribution toJ from suchθ is then
+∫ 3π/2
+π/2
+(cos θ) log|L(s0 + Reiθ, χ)|dθ
+≥ L
+∫ 3π/2
+π/2
+{−φ(1 +1k )R cos2 θ + 2ε cos θ}dθ (3.6)
+= L{− πR2 φ(1 +1k ) − 4ε}.
+Notice that the inequality sign becomes reversed in passing from (3.5) to (3.6),
+since cosθ ≤ 0.
+It now follows that
+J ≥ −L{ πR2 φ(1 +1k ) + 5ε}
+13
+PAGE 14
+for large enoughq, and Lemma 3.2 yields
+−ℜ L′
+L (s0, χ) ≤ −
+∑
+|s0−ρ|≤R
+ℜ( 1s0 − ρ − s0 − ρR2 ) +L{ 12 φ(1 +1k ) + 5επR }. (3.7)
+We chooseδ ≤ R−L−1 log L, so that the disc|s0−ρ| ≤ R includes |1+it0−ρ| ≤ δ.
+We may discard zeros from (3.7) which are not in the smaller disc, since
+ℜ( 1s0 − ρ − s0 − ρR2 ) = (σ0 − β)( 1|s0 − ρ|2 − 1R2 ) ≥ 0.
+Moreover there are at mostc0L zeros in the sum (for a suitable constantc0)
+and
+ℜ s0 − ρR2 = σ0 − βR2 ≤ R−2( log LL + δ)
+whenever |1 +it0 − ρ| ≤ δ. We therefore see that
+−ℜ L′
+L (s0, χ) ≤ −
+∑
+|1+it0−ρ|≤δ
+ℜ( 1s0 − ρ − s0 − ρR2 ) +L{ φ2 (1 +1k ) + 5επR }
+≤ −
+∑
+|1+it0−ρ|≤δ
+ℜ 1s0 − ρ + L{ φ2 (1 +1k ) + 5επR } +
++c0R−2{log L + δL}
+≤ −
+∑
+|1+it0−ρ|≤δ
+ℜ 1s0 − ρ + L{ φ2 (1 +1k ) + 6επR + c0δR2 }
+for large enough q. It remains to choose the constantsε, k, R,and δ so as to
+ensure that 0< R≤ 1/k, δ < Rand
+φ
+2k + 6επR + c0δR2 ≤ ε0,
+say, whereε0 ∈ (0, 1) will become the numberε appearing in Lemma 3.1. To
+do this we merely selectk = 3 + [3φ/2ε0], R = 1/k, ε = πε0/18k, and
+δ = min( 12k , ε03c0k2 ).
+This completes the proof of the lemma.
+We conclude by remarking that Lemma 3.2 may be used to obtain zero-free
+regions for the Riemann Zeta-function, when one has a bound for its order of
+magnitude in the critical strip. In the past this has often been done via two
+function theoretic lemmas of Landau (see Titchmarsh [37;§§3.9 and 3.10] for
+example). Now a single result suﬃces for the same purpose.
+14
+PAGE 15
+4 Zero-Free Regions and Derivatives ofL′L (s, χ)
+In order to motivate the next two sections we begin by reviewing the standard
+procedure for producing a zero-free region forL(s, χ). For simplicity we describe
+the situation when χ is non-real. Let ρ0 = β0 + iγ0 be a non-trivial zero of
+L(s, χ), and letσ ∈ (1, 2] be a parameter to be speciﬁed later. Sinceσ >1 ≥ β
+one has
+ℜ 1s − ρ = σ − β(σ − β)2 + (t − γ)2 ≥ 0 (4.1)
+for any zeroρ = β + iγ. If one uses this in (3.2) for all zerosρ ⁄= ρ0, one ﬁnds
+−ℜ L′
+L (σ + iγ0, χ) ≤ − 1σ − β0 + 12 L + O(log L).
+Similarly, if one discards all the zeros one has
+−ℜ L′
+L (σ + 2iγ0, χ2) ≤ 12 L + O(log L),
+since χ2 is non-principal. Finally, for the Riemann Zeta-function one has
+− ζ ′
+ζ (σ) = 1σ − 1 + O(1).
+At this point one appeals to the inequality
+3 + 4 cosθ + cos 2θ = 2(1 + cosθ)2 ≥ 0, (4.2)
+whence
+3 + 4ℜ{ χ(n)niγ0 } + ℜ{ χ2(n)n2iγ0 } ≥ 0 (4.3)
+and
+−3 ζ ′
+ζ (σ) − 4ℜ{ L′L (σ + iγ0, χ)} − ℜ{ L′L (σ + 2iγ0, χ2)}
+=
+∞∑
+n=1
+Λ(n)
+nσ (3 + 4ℜ{ χ(n)niγ0 } + ℜ{ χ2(n)n2iγ0 })
+≥ 0.
+It follows that 3
+σ − 1 − 4σ − β0 + 52 L + O(log L) ≥ 0. (4.4)
+One now makes the optimal choice ofσ, namely
+σ = 1 + (3 + 2
+√
+3)(1 − β0), (4.5)
+15
+PAGE 16
+whence
+− 1(7 + 4√3)(1 − β0) + 52 L + O(log L) ≥ 0
+and
+β0 ≤ 1 − 1(7 + 4√3)( 52 L + O(log L)) ≤ 1 − 1(34.82 . . .)L . (4.6)
+Of course, ifσ, given by (4.5), falls outside the range 1< σ≤ 2, then (4.6) still
+holds.
+One may improve the above result by using diﬀerent inequalities of the
+form (4.2), thereby changing the coeﬃcients 3, 4 and 52 in (4.4). Moreover it is
+clear that if one can reduce the term12 L in (3.2) one will get a corresponding
+improvement in (4.6). Thus Lemma 3.1 immediately leads to
+β ≤ 1 − 1cL
+with
+c = (7 + 4
+√
+3) 5φ2 + o(1) =
+
+
+
+11.60 . . . , φ= 13 ,
+8.70 . . . , φ= 14 .
+The idea we wish to describe in this section starts with the observation that
+one may diﬀerentiate (3.1)k times to obtain
+dk
+dsk
+L′
+L (s, χ) = (−1)kk! ∑ρ 1(s − ρ)k+1 − 12 dkdsk Γ′Γ ( 12 (s + a)), (4.7)
+whence
+ℜ( (−1)k
+k!
+dk
+dsk
+L′
+L (s, χ)) =
+∑
+ρ
+ℜ 1(s − ρ)k+1 + O(1). (4.8)
+Here there is no term inL. Unfortunately it is not possible to use this formula
+as a direct substitute for (3.2) sinceℜ(s − ρ)−k−1 is not one signed. However
+one does have, for example
+ℜ( 1s − ρ + (σ − 1) 1(s − ρ)2 ) = (2σ − β − 1)(σ − β)2 + (1− β)(t − γ)2[(σ − β)2 + (t − γ)2]2 ≥ 0.
+(4.9)
+Hence, if we write temporarily
+f (s, χ) = ℜ{− L′
+L (s, χ) + (σ − 1)( L′L )′(s, χ)}
+=
+∞∑
+n=1
+Λ(n)
+nσ {1 + (σ − 1) logn}ℜ χ(n)nit ,
+16
+PAGE 17
+we ﬁnd
+f (σ + iγ0, χ) ≤ − 1σ − β0 − σ − 1(σ − β0)2 + 12 L + O(log L),
+f (σ + 2iγ0, χ2) ≤ 12 L + O(log L),
+and
+f (σ, 1) = 1σ − 1 + σ − 1(σ − 1)2 + O(1).
+Moreover, since 1 + (σ − 1) logn ≥ 0, we have
+3f (σ, 1) + 4f (σ + iγ0, χ) +f (σ + 2iγ0, χ2) ≥ 0,
+by (4.3), so that
+6
+σ − 1 − 4( 1σ − β0 + σ − 1(σ − β0)2 ) +52 L + O(log L) ≥ 0.
+Now the optimal choice is
+σ = 1 +{3 + (36)1/3 + (48)1/3}(1 − β0),
+whence
+β0 ≤ 1 − 11
+14 (50 + 27.61/3 + 15.62/3)( 52 L + O(log L)) ≤ 1 − 1(26.53 . . .)L .
+If we use Lemma 3.1 we ﬁnd instead that
+β0 ≤ 1 − 1cL
+with
+c =
+
+
+
+8.84 . . . , φ= 13 ,
+6.63 . . . , φ= 14 .
+This improves the earlier result by about one third.
+One may extend this technique further by taking more complicated combi-
+nations of derivatives. In place of the result (4.9) we shall use inequalities of
+the form
+ℜp( 1z ) ≥ 0 for ℜz ≥ 1, (4.10)
+where
+p(X) =
+d∑
+k=1
+akX k
+17
+PAGE 18
+is a polynomial with real, non-negative coeﬃcients. One then has
+ℜp( σ − 1s − ρ ) ≥ 0, (σ >1).
+We may therefore follow through the previous argument, taking
+f (s, χ) = 1σ − 1 ℜ{
+d∑
+k=1
+ak
+(−1)k
+(k − 1)! (σ − 1)k dk−1dsk−1 ( L′L (s, χ))}
+=
+∞∑
+n=1
+Λ(n)
+nσ {
+d∑
+k=1
+ak
+((σ − 1) logn)k−1
+(k − 1)! }ℜ χ(n)nit ,
+and obtaining
+3p(1)
+σ − 1 −
+4p( σ−1σ−β0 )
+σ − 1 + 52 a1L + O(log L) ≥ 0.
+In order to establish inequalities of the type (4.10) the following corollary to
+the maximum modulus principle is useful.
+Lemma 4.1 Let F1(z) and F2(z) be holomorphic onH = {z ∈ C : ℜz ≥ 0},
+and suppose thatℜF1(z) ≥ |F2(z)| for ℜz = 0. Suppose further thatF1 and F2
+tend uniformly to0 on H as |z| → ∞ . Then ℜF1(z) ≥ |F2(z)| throughout H.
+We prove this by contradiction. Suppose thatℜF1(z0) < |F2(z0)| for some
+z0 ∈ H, and set
+δ = 13 (|F2(z0)| − ℜF1(z0)) > 0.
+Then
+|ℜF1(z)| , |F2(z)| ≤ δ
+on |z| = R, if R >|z0| is chosen large enough. Let
+F2(z0) =eiθ|F2(z0)|
+and deﬁne
+F3(z) =F1(z) − e−iθF2(z) + 2δ.
+On the boundary of the region
+HR = {z ∈ H; |z| ≤ R}
+we haveℜF3 ≥ 0, so thatℜF3 ≥ 0 throughoutHR. It follows that
+0 ≤ ℜF3(z0) =ℜF1(z0) − |F2(z0)| + 2δ = −δ.
+This contradiction proves the lemma.
+18
+PAGE 19
+In our case we takeF1(z) =p( 11+z ) and F2(z) = 0. It then suﬃces to check
+that
+ℜp( 11 +iy ) ≥ 0. (4.11)
+This is readily done, for instance when
+p(X) =X, X + X 2, X + X 2 + 23 X 3, or X + X 2 + 45 X 3 + 25 X 4. (4.12)
+The ﬁrst two of these correspond to the inequalities (4.1) and (4.9). Rather
+than search for polynomials which yield good zero-free regions we shall, in the
+next section, generalize our method further, to allow non-polynomial functions.
+We will then be able to ﬁnd the optimal function in certain problems by an
+appeal to the calculus of variations. It turns out that these optimal functions
+are not polynomials. None the less the procedure of this section is still of value
+in as much as the polynomials (4.12) are very convenient for calculations.
+19
+PAGE 20
+5 An “Explicit Formula”
+In this section we shall prove a formula relating the sum
+∑
+=
+∞∑
+n=1
+Λ(n) χ(n)ns f (L−1 log n)
+to a sum over zeros. This will be related to the well known formula forψ(x), as
+well as to the partial fraction decompositions (3.1) and (4.7). We shall suppose
+that f satisﬁes the condition below.
+Condition 1 Let f be a continuous function from[0, ∞) to R, supported in
+[0, x0), and let f be twice diﬀerentiable on(0, x0), with f ′′ being continuous and
+bounded byB.
+This condition can be modiﬁed substantially, but will suﬃce for our purposes.
+We note that
+|f ′(t0)| = | 1x0 (f (x0) − f (0))| = |f (0)|x0
+for somet0 ∈ (0, x0), whence
+|f ′(t)| ≤ | f ′(t) − f ′(t0)| + |f ′(t0)| ≤ B|t − t0| + x−10 |f (0)|
+≤ Bx0 + |f (0)|x0 (5.1)
+for allt ∈ (0, x0). Similarly we ﬁnd
+|f (t)| = |f (t) − f (x0)| ≤ | t − x0|{Bx0 + |f (0)|x0 } ≤ Bx20 + |f (0)| (5.2)
+for allt ∈ (0, x0).
+We write
+F (z) =
+∫ ∞
+0
+e−ztf (t)dt
+for the Laplace transform off. Since f has compact support,F (z) is entire. In
+the regionℜz >0 we have
+F (z) =
+∫ x0
+0
+e−ztf (t)dt
+= 1z f (0) +1z ∫ x00 e−ztf ′(t)dt
+= 1z f (0) +F0(z), (5.3)
+say. Here
+F0(z) =z−2[f ′(0+) − f ′(x0−)e−zx0 ] +z−2
+∫ x0
+0
+e−ztf ′′(t)dt,
+20
+PAGE 21
+whence
+|F0(z)| ≤ | z|−2(3Bx0 + 2|f (0)|x0 ) =|z|−2A(f ), (5.4)
+say.
+Now let σ ≥ 1 + 2L−1, and let χ be a primitive character to modulusq1,
+where q1|q, q1 ⁄= 1. We putα = 1 +L−1, and consider
+I = 12πi ∫ α+i∞α−i∞ (− L′L (w, χ))F0((s − w)L)dw. (5.5)
+This may be calculated by termwise integration. We have
+1
+2πi
+∫ α+i∞
+α−i∞
+n−wF0((s − w)L)dw
+= n−s
+2πi
+∫ σ−α+i∞
+σ−α−i∞
+nuF0(uL)du
+= L−1 n−s
+2πi limT →∞
+∫ σ−α+iT
+σ−α−iT
+nu
+u
+∫ x0
+0
+e−uLtf ′(t)dt du
+= L−1 n−s
+2πi limT →∞
+∫ x0
+0
+f ′(t)
+∫ σ−α+iT
+σ−α−iT
+nue−uLt
+u du dt,
+by Fubini’s Theorem. However
+∫ σ−α+iT
+σ−α−iT
+(ne−Lt)u
+u du ≪σ,n,q 1
+uniformly for T ≥ 0 and 0≤ t ≤ x0, and
+lim
+T →∞
+1
+2πi
+∫ σ−α+iT
+σ−α−iT
+(ne−Lt)u
+u du =
+{ 1, n > eLt,
+0, n < eLt.
+Hence Lebesgue’s Dominated Convergence Theorem yields
+1
+2πi
+∫ α+i∞
+α−i∞
+n−wF0((s − w)L)dw = L−1n−s
+∫ min(x0,L−1 log n)
+0
+f ′(t)dt
+= L−1n−s{f (L−1 log n) − f (0)}.
+We therefore obtain
+I = L−1 ∑ +L−1 L′
+L (s, χ)f (0). (5.6)
+We now move the line of integration in (5.5) toℜw = − 12 , giving
+I = 12πi ∫ − 12 +i∞− 12 −i∞ (− L′L (w, χ))F0((s − w)L)dw − ∑ρ F0((s − ρ)L).
+21
+PAGE 22
+According to the functional equation forL(w, χ) we have
+L′
+L (w, χ) = − L′L (1 − w, χ) − log q1 + O(log(2 +|w|))
+= − log q1 + O(log(2 +|w|))
+for ℜw = − 12 . Thus
+1
+2πi
+∫ − 12 +i∞
+− 12 −i∞
+(− L′
+L (w, χ))F0((s − w)L)dw
+= log q1
+2πi
+∫ − 12 +i∞
+− 12 −i∞
+F0((s − w)L)dw
++O( A(f )L2
+∫ − 12 +i∞
+− 12 −i∞
+log(2 +|w|)
+|s − w|2 |dw|),
+by (5.4). The ﬁrst integral on the right vanishes , as one sees by moving the
+line of integration to the left and appealing to (5.4). Moreover the error term
+is O(A(f )L−2 log(2 +|s|)). It follows that
+I = −
+∑
+ρ
+F0((s − ρ)L) +O(A(f )L−2 log(2 +|s|)).
+From (5.6) we therefore see that
+∑
+= −L
+∑
+ρ
+F0((s − ρ)L) − L′L (s, χ)f (0)
++O(A(f )L−1 log(2 +|s|)). (5.7)
+In particular whenf (0) = 0 we have
+∞∑
+n=1
+Λ(n) χ(n)ns f (L−1 log n) =−L ∑ρ F ((s − ρ)L) +O(A(f )L−1 log(2 +|s|)).
+If we writeg(t) =eαtf (t) then
+n−(s−α/L)f (L−1 log n) =n−sg(L−1 log n).
+The Laplace transform ofg(t) is merelyF (z − α). Moreover g will still satisfy
+Condition 1 with the samex0 as before. However, according to (5.1) and (5.2)
+we have to replaceB by
+eαx0 {B + 2α(Bx0 + |f (0)|x0 ) +α2(Bx20 + |f (0)|)}.
+22
+PAGE 23
+In view of (5.4) we therefore have
+A(g) ≪B,x0,|f (0)| L1/2,
+if 0≤ α ≤ (log L)/(3x0). It follows that
+∞∑
+n=1
+χ(n)
+ns−α/L f (L−1 log n) = −L ∑ρ F ((s − αL − ρ)L)
++OB,x0 (L−1/2 log(2 +|s|))
+for f (0) = 0, ℜs ≥ 1 + 2L−1. We conclude as follows.
+Lemma 5.1 Let χ be a primitive character moduloq >1, and let
+ℜs ≥ 1 − (log L)1/2
+L .
+Suppose thatf satisﬁes Condition 1, and thatf (0) = 0. Then
+∞∑
+n=1
+Λ(n) χ(n)ns f (L−1 log n)
+= −L
+∑
+ρ
+F ((s − ρ)L) +OB,x0(L−1/2 log(2 +|s|)).
+This is the explicit formula referred to earlier. However for applications we
+require f (0) ⁄= 0, and this entails using Lemma 3.1. We discard those terms in
+(5.7) with|1 +it − ρ| ≥ δ, with error
+≪ L
+∑
+|1+it−ρ|≥δ
+A(f )
+L2|s − ρ|2 ≪δ L−1A(f ) ∑ρ 11 +|t − γ|2
+≪ A(f ) log(2 +|s|).
+On taking real parts we therefore have
+ℜ{
+∑
+} = −
+∑
+|1+it−ρ|≤δ
+{Lℜ{F ((s − ρ)L)} − ℜ( f (0)s − ρ )} − f (0)ℜ( L′L (s, χ))
++O(A(f ) log(2 +|s|))
+≤ −L
+∑
+|1+it−ρ|≤δ
+ℜ{F ((s − ρ)L)} + f (0)( φ2 + ε)L
++O(A(f ) log(2 +|s|)), (5.8)
+providing thatf (0) ≥ 0. We may now proceed as in the proof of Lemma 5.1, to
+extend the range forσ. The inequality (5.8) then holds forσ ≥ 1−L−1(log L)1/2,
+23
+PAGE 24
+with error termOB,x0 (L1/2(log(2 +|s|)). Finally we may replace the sum∑ by
+that corresponding to the character (modq) induced byχ. The error in so doing
+is at most ∑ ′ Λ(n)
+nσ f (L−1 log n) ≪B,x0
+∑ ′1 ≪B,x0 Llog L ,
+where ∑ ′ denotes summation over prime powersn = pe ≤ qx0 with p|q. We
+now conclude as follows.
+Lemma 5.2 Let χ be a non-principal character(mod q) and lets = σ + it with
+|σ − 1| ≤ (log L)1/2
+L , |t| ≤ L .
+Suppose f satisﬁes Condition 1 and thatf (0) ≥ 0. Then, for anyε > 0 there
+is a correspondingδ ∈ (0, 1), which may depend onf, but not onχ, qor s such
+that
+∞∑
+n=1
+ℜ( χ(n)ns )f (L−1 log n)
+≤ −L
+∑
+|1+it−ρ|≤δ
+ℜ{F ((s − ρ)L)} + f (0)( φ2 + ε)L,
+providing thatq is suﬃciently large.
+It should be remarked that one can adjustσ by making changes tof and F
+as already described. However the given range forσ appears to be the most
+suggestive. We also remark that one may takeδ = 1/ log L, independent of f,
+since this may be done in Lemma 3.1. However the “suﬃciently large” condition
+on q will still depend onf.
+We conclude this section by establishing the analogous result for the principal
+character (mod q). If we write ψ(x) = x + R(x) then one ﬁnds from partial
+summation that
+∑
+A<n≤B
+Λ(n)
+ns f (L−1 log n) =
+∫ B
+A
+t−sf (L−1 log t)dt + O( |R(B)|Bσ )
++O( |R(A)|Aσ ) +O((|s| + L−1) ∫ BA |R(t)|t−1−σdt).
+Since σ ≥ 1 − L−1(log L)1/2 and
+R(t) ≪ t exp(−(log t)1/2)
+we haveR(t)t−σ ≪ L −2 for
+t ≥ A , A= exp(4 log2 L).
+24
+PAGE 25
+Thus ∑
+n>A
+Λ(n)
+ns f (L−1 log n) =
+∫ ∞
+A
+t−sf (L−1 log t)dt + O(1),
+on takingB = exp(Lx0). On noting that
+∑
+n≤A
+Λ(n)
+ns f (L−1 log n) ≪ AL−1(log L)1/2 log A ≪ log2 L
+and similarly
+∫ A
+1
+t−sf (L−1 log t)dt ≪ AL−1(log L)1/2 log A ≪ log2 L
+we deduce that
+∞∑
+n=1
+Λ(n)
+ns f (L−1 log n) =
+∫ ∞
+1
+t−sf (L−1 log t)dt + O(log2 L)
+= LF (s − 1) +O(log2 L).
+Finally we observe that
+∑
+χ0(n)⁄=1
+Λ(n)
+ns f (L−1 log n) ≪ ω(q) ≪ Llog L .
+We therefore conclude as follows.
+Lemma 5.3 Let s = σ + it with
+|σ − 1| ≤ (log L)1/2
+L , |t| ≤ L .
+Suppose f satisﬁes Condition 1. Then
+∞∑
+n=1
+Λ(n) χ0(n)ns f (L−1 log n) =LF ((s − 1)L) +O( Llog L ).
+25
+PAGE 26
+6 Zero-Free Regions – Preliminaries
+We begin by proving the following result.
+Lemma 6.1 For all suﬁciently largeq there exists a positive integerL ≤ 110 L,
+depending onq, such that none of the functionsL(s, χ) with charactersχ(mod q)
+have zeros in the rectangles
+1 − log logL3L ≤ σ ≤ 1 , L <|t| ≤ 10L.
+This is an easy consequence of the estimate
+∑
+χ(mod q)
+N (σ, T, χ) ≪ε (qT )(2+ε)(1−σ) ( 45 ≤ σ ≤ 1, T ≥ 1, ε >0)
+due to Jutila [21; Theorem 1]. For if none ofL = 10k, k= 0, 1, 2, . . . ,[ log L/10log 10 ]
+satisﬁes the conditions of the lemma, one would have
+∑
+χ(mod q)
+N (σ, L, χ) ≥ 1 + [log L/10log 10 ] ≫ log L, (σ = 1− log logL3L ).
+However, with this value ofσ, Jutila’s bound implies
+∑
+χ(mod q)
+N (σ, L, χ) ≪ε (qL)(2+ε)(1−σ) ≪ε q(2+2ε)(1−σ)
+= (log L)(2+2ε)/3,
+giving a contradiction for large enoughq, on choosingε = 13 .
+We proceed to number certain of the characters χ(mod q) and zeros
+ρ = β + iγ of L(s, χ) as follows. Letρ1 be a zero in the rectangle
+R = {s : 1− log logL3L ≤ σ ≤ 1, |t| ≤ L} (6.1)
+for whichβ is maximal, and letχ1 be a corresponding character. Now eliminate
+all zeros of L(s, χ1) and L(s, χ1), and choose ρ2 to be one of the remaining
+zeros in R, for which β is maximal. We take χ2 to be a character for which
+L(ρ2, χ2) = 0. One continues in this way until there are no further zeros inR
+to be considered. That is to say, at each stage we eliminate all zeros ofL(s, χi)
+and L(s, χi) for 1≤ i ≤ k, and then chooseρk+1, from the remaining zeros, to
+have β maximal. It follows that, ifχ ⁄= χi, χi for 1≤ i < k,then every zero of
+L(s, χ) satisﬁes
+ℜ(ρ) ≤ ℜ(ρk) or |ℑ(ρ)| ≥ 10L.
+We observe that
+χi ⁄= χj, χj for i ⁄= j.
+26
+PAGE 27
+For convenience of notation we shall set
+ρk = βk + iγk, βk = 1− L−1λk, γk = L−1µk. (6.2)
+To see how this information may be used in practice, let us consider estimates
+for λ2. We shall use Lemmas 5.2 and 5.3, and we therefore write
+K(s, χ) =
+∞∑
+n=1
+Λ(n)ℜ( χ(n)ns )f (L−1 log n),
+for ease of notation. Since|χ(n)n−iγ| ≤ χ0(n), we have the inequality
+{χ0(n) +ℜ(χ1(n)n−iγ1 )}{χ0(n) +ℜ(χ2(n)n−iγ2)} ≥ 0. (6.3)
+We now impose the following condition onf.
+Condition 2 The functionf is non-negative . Moreover its Laplace transform
+satisﬁes
+ℜ(F (z)) ≥ 0 for ℜ(z) ≥ 0.
+Since f is non-negative it follows that
+K(β1, χ0) +K(β1 + iγ1, χ1) +K(β1 + iγ2, χ2)
++ 12 K(β1 + iγ1 + iγ2, χ1χ2) +12 K(β1 + iγ1 − iγ2, χ1χ2) ≥ 0. (6.4)
+Since δ <1 ≤ L and |γi| ≤ L the condition
+|1 +iγ1 + iγ2 − ρ| ≤ δ
+implies
+|ℑ(ρ)| ≤ 3L <10L.
+It follows from the choice ofρ1 that all relevant zeros ofL(s, χ1χ2) have
+ℜ(F ((β1 + iγ1 + iγ2 − ρ)L) ≥ 0.
+Thus
+K(β1 + iγ1 + iγ2, χ1χ2) ≤ f (0)( 12 φ(χ1χ2) +ε)L, (6.5)
+by Lemma 5.2, and similarly
+K(β1 + iγ1 − iγ2, χ1χ2) ≤ f (0)( 12 φ(χ1χ2) +ε)L. (6.6)
+Here we need to observe that neitherχ1χ2 nor χ1χ2 is principal, sinceχ2 diﬀers
+from χ1 and χ1. By the same argument we have
+ℜ(F ((β1 + iγ1 − ρ)L)) ≥ 0
+27
+PAGE 28
+for all zeros in the disc
+|1 +iγ1 − ρ| ≤ δ.
+However ρ1 falls in this set, so that
+∑
+|1+iγ1−ρ|≤δ
+ℜ(F ((β1 + iγ1 − ρ)L)) ≥ F (0),
+and hence
+K(β1 + iγ1, χ1) ≤ −LF (0) +f (0)( 12 φ(χ1) +ε)L. (6.7)
+Similarly
+K(β1 + iγ2, χ2) ≤ −LF (λ2 − λ1) +f (0)( 12 φ(χ2) +ε)L. (6.8)
+Finally Lemma 5.3 yields
+K(β1, χ0) ≤ LF (−λ1) +f (0)εL. (6.9)
+Gathering together the bounds (6.4),(6.5),(6.6),(6.7),(6.8) and (6.9) we conclude
+that
+F (−λ1) − F (0) − F (λ2 − λ1) +f (0)(ψ + 4ε) ≥ 0,
+with
+ψ = 12 φ(χ1) +12 φ(χ2) +14 φ(χ1χ2) +14 φ(χ1χ2) ≤ 12 . (6.10)
+We therefore have:
+Lemma 6.2 Let λ1 and λ2 be deﬁned as above, and letf satisfy Conditions 1
+and 2. Then
+F (−λ1) − F (0) − F (λ2 − λ1) +f (0)(ψ + ε) ≥ 0,
+for any ε >0, where ψ is given by (6.10), providing thatq is suﬃciently large.
+We now consider a more complicated example. Suppose thatL(s, χ1) has a
+zero ρ′ ⁄= ρ1 in the rectangleR, given by (6.1) (or a repeated zeroρ′ = ρ1). In
+case χ1 is real andρ1 is complex we exclude also the valueρ′ = ρ1. Choose such
+a zeroρ′ with ℜ(ρ′) maximal, and put
+ρ′ = β′ + iγ′, β′ = 1− L−1λ′, λ′ = L−1µ′,
+in analogy to (6.2). We consider estimates forλ′ in the case in whichχ1 and ρ1
+are real. In view of the inequality
+{1 +χ1(n)}{1 +ℜ(χ1(n)n−iγ′)} ≥ 0
+28
+PAGE 29
+we obtain
+K(β′, χ0) +K(β′, χ1) +K(β′ + iγ′, χ1) +K(β′ + iγ′, χ0) ≥ 0. (6.11)
+To boundK(β′, χ1) using Lemma 5.2, we must consider
+∑
+|1−ρ|≤δ
+ℜ(F ((β′ − ρ)L). (6.12)
+By the choice ofβ′, all terms ρ ⁄= ρ1 produce non-negative contributions, so
+that they may be dropped. This yields
+K(β′, χ1) ≤ −LF (λ1 − λ′) +f (0)( 12 φ(χ1) +ε). (6.13)
+In estimating K(β′ + iγ′, χ1) we examine
+∑
+|1+iγ′−ρ|≤δ
+ℜ(F ((ρ′ − ρ)L).
+There will certainly be a term forρ = ρ′, whereas ρ = ρ1 may or may not be
+present. However, if|1 +iγ′ − ρ1| > δ,then
+F ((ρ′ − ρ1)L) ≪ L −1,
+by (5.3) and (5.4), suitably modiﬁed to allowℜ(z) ≤ 0. Since each term in the
+sum is non-negative it follows that
+∑
+|1+iγ′−ρ|≤δ
+ℜ(F ((ρ′ − ρ)L) ≥ F (0) +ℜ(F (ρ′ − ρ1)L) +O(L−1), (6.14)
+whether ρ1 is present or not. We conclude that
+K(β′ + iγ′, χ1) ≤ −LF (0) − Lℜ(F (λ1 − λ′ + iµ′)) +f (0)( 12 φ(χ1) + 2ε), (6.15)
+for large enoughq. We also have
+K(β′, χ0) =LF (−λ′) +o(1) (6.16)
+and
+K(β′ + iγ′, χ0) =Lℜ(F (−λ′ + iµ′)) +o(1), (6.17)
+by Lemma 5.3. Combining the estimates (6.11),(6.13),(6.15),(6.16) and (6.17)
+yields
+F (−λ′) − F (λ1 − λ′) − F (0) +ℜ{F (−λ′ + iµ′)}
+−ℜ{F (λ1 − λ′ + iµ′)} + f (0)(φ(χ1) + 4ε) ≥ 0. (6.18)
+29
+PAGE 30
+However
+ℜ{F (−λ′ + iµ′) − F (λ1 − λ′ + iµ′)} =
+∫ x0
+0
+f (t)eλ′t(1 − e−λ1t) cosµ′t dt
+≤
+∫ x0
+0
+f (t)eλ′t(1 − e−λ1t)dt
+= F (−λ′) − F (λ1 − λ′).
+We therefore have:
+Lemma 6.3 Let χ1 and ρ1 be real. Then
+2F (−λ′) − 2F (λ1 − λ′) − F (0) +f (0)( 14 + ε) ≥ 0
+for any ε >0, providing thatq is suﬃciently large.
+To get a more precise version of this result we may observe that (6.13) may
+be sharpened by including the contribution of the termρ = ρ′ to (6.12), in the
+same way as we established (6.15). This yields
+K(β′, χ1) ≤ −LF (λ1 − λ′) − Lℜ(F (iµ′)) +f (0)( 12 φ(χ1) + 2ε),
+so that (6.18) may be modiﬁed by including−Lℜ(F (iµ′)) on the left. We
+therefore deﬁne
+F ∗(λ1, λ′) = maxµ′∈R ℜ{F (−λ′ + iµ′) − F (λ1 − λ′ + iµ′) − F (iµ′)}.
+and conclude as follows.
+Lemma 6.4 Let χ1 and ρ1 be real.Then
+F (−λ′) − F (λ1 − λ′) − F (0) +F ∗(λ1, λ′) +f (0)( 14 + ε) ≥ 0
+for any ε >0, providing thatq is suﬃciently large.
+30
+PAGE 31
+7 An Exercise in the Calculus of Variations
+The purpose of this section is to show how, for certain problems, one can choose
+the function f, used in the previous section, optimally. In Lemma 6.2, for
+example, one has
+F (−λ1) − F (λ2 − λ1) =
+∫ ∞
+0
+exp(λ1t){1 − exp(−λ2t)}f (t) dt,
+which is increasing with respect toλ1. One then concludes, under the hypotheses
+of Lemma 6.2, that
+F (−λ2) − 2F (0) +f (0)(ψ + ε) ≥ 0. (7.1)
+We shall begin therefore by addresing the general problem of minimizingF (−λ)
+for ﬁxed values ofλ > 0, F(0) (=A, say) and f (0) (=B, say). We shall not
+pursue our argument with complete rigour, since it is merely our intention to
+motivate our choice off, rather than to prove that it is indeed optimal.
+We writef (λ, A, B; t) for the optimal function andm(λ, A, B) for the cor-
+responding minimum ofF (−λ). One readily sees that
+f (1, A, B; λt) =f (λ, λ−1A, B; t)
+and
+m(1, A, B) =λm(λ, λ−1A, B),
+so that it suﬃces to consider the caseλ = 1. In order to achieve Conditions 1
+and 2 we shall take a continuous, non-negative, even functiong : R → R,
+supported in an interval (−γ, γ), and we putf = g ∗ g. We shall not impose any
+diﬀerentiability conditions ong, but it will turn out that our optimal function
+f does indeed satisfy Condition 1. As far as Condition 2 is concerned,f will
+automatically be non-negative, sinceg is. In order to show thatℜ(F ) ≥ 0 for
+ℜ(z) ≥ 0 we may use Lemma 4.1, takingF1 = F and F2 = 0. We know, from
+(5.3) and (5.4), thatF (z) tends to zero as|z| → ∞ on H. Moreover
+ℜ(F (iy)) =
+∫ ∞
+0
+f (t) cos(ty)dt = 2(
+∫ ∞
+0
+g(t) cos(ty)dt)2 ≥ 0
+for realy. Hence ℜ(F ) ≥ 0 onH and Condition 2 holds.
+In terms ofg we have
+A = F (0) = 12 (∫ ∞−∞ g(t) dt)2, (7.2)
+B = f (0) =
+∫ ∞
+−∞
+g(t)2 dt (7.3)
+31
+PAGE 32
+and
+F (−1) =
+∫ ∞
+0
+ex
+∫ ∞
+−∞
+g(t)g(x − t)dt dx.
+We now replaceg by g + εh for a small positive constantε. We insist thath
+is a continuous, even, real-valued function with compact support, and thath
+is non-negative outside (−γ, γ). Then g + εh satisﬁes the same conditions asg
+(with a new value forγ), providing thath/g is bounded below on (−γ, γ), and
+that ε is small enough. If we assume that
+∫ ∞
+−∞
+h(t) dt = 0 and
+∫ ∞
+−∞
+h(t)g(t) dt = 0 (7.4)
+then the value ofA is unaltered, whileB changes byO(ε2) only. HoweverF (−1)
+will be increased by
+ε
+∫ ∞
+−∞
+e|x|
+∫ ∞
+−∞
+h(t)g(x − t) dt dx+ O(ε2).
+Since F (−1) is supposed to be minimal, we see that
+∫ ∞
+−∞
+h(t)g0(t) dt ≥ 0, (7.5)
+where
+g0(t) =
+∫ ∞
+−∞
+e|x|g(x − t) dx. (7.6)
+Note thatg0(t) is an even function oft. Since (7.5) must hold for all suitableh
+satisfying (7.4) we conclude that
+g0(t) =a + bg(t), t ∈ (−γ, γ), (7.7)
+and
+g0(t) ≥ a, t ⁄∈ (−γ, γ), (7.8)
+providing thatg is strictly positive on (−γ, γ). We then have
+F (−1) = 12 ∫ ∞−∞ g(t)g0(t) dt = a√A/2 +12 bB. (7.9)
+In view of (7.6) and (7.7) we haveg′′0 = g0 + 2g, and hence
+bg′′(t) = (b + 2)g(t) +a (t ∈ (−γ, γ)). (7.10)
+Moreover g is even, continuous, and vanishes at±γ. Thus, ifb = 0 theng(t) =
+−a/2, whence g vanishes identically, and ifb = −2, then
+g(t) = a4 (γ2 − t2) ( −γ ≤ t ≤ γ).
+32
+PAGE 33
+For other values ofb we ﬁnd
+g(t) =ab−1ρ−2sech(ργ){cosh ρt − cosh ργ} (−γ ≤ t ≤ γ), (7.11)
+where
+ρ =
+√
+(1 + 2/b), (7.12)
+which may be real or pure imaginary. We feed this information back into (7.6)
+and obtain
+g0(t) =ab−1ρ−2sech(ργ){2 coshργ + b cosh ρt + ρeγ( e−ργ1 − ρ − eργ1 +ρ ) cosht}
+for t ∈ (−γ, γ) andb ⁄= 0, −2. If we compare this with (7.7) we deduce that
+ρeγ( e−ργ
+1 − ρ − eργ1 +ρ ) = 0,
+and hence that
+tanh ργ = ρ. (7.13)
+Similarly, whenb = −2 one ﬁnds thatγ = 1. Since
+sinh ργ = ρ√
+1 − ρ2 , cosh ργ = 1√1 − ρ2
+we may now calculate, using (7.2),(7.3),(7.9) and (7.11) that
+F (0) = 2( ab + 2)2(1 − γ)2, (7.14)
+f (0) = ( ab + 2)2{3γ − 3 − ρ2γ}, (7.15)
+and
+F (−1) = ( ab + 2)2(1 − ρ2)−1{3 − 2ρ2 + 3γρ2 − 3γ}, (7.16)
+for b ⁄= 0, −2; and similarly
+F (0) = a2
+18 , f(0) = a215 , F(−1) = a210
+for b = −2.
+We now consider the conditions (7.12) and (7.13). If b < −2 then
+0 < 1 + 2/b <1, so that ρ is real and 0< ρ <1. The equation (7.13) therefore
+has a unique solution forγ. If −2 < b <0 then 1 + 2/b <0, so that ρ is pure
+imaginary. Putting ρ = iζ we have tanζγ = ζ, by (7.13), and since
+g(t) =ab−1ρ−2 sec(ζγ ){cos ζt − cos ζγ } (−γ ≤ t ≤ γ)
+33
+PAGE 34
+has to be non-negative, we conclude that 0< ζγ < π.Then tanζγ = ζ must
+be positive, so that 0< ζγ < π/2. Finally, if b > 0, then ρ would be real and
+greater than 1, whence (7.13) is insoluble.
+We now go back to (7.11),(7.14),(7.15) and (7.16) and substitutetλ for
+t, iζ/λ for ρ and γλ for γ. After removing a constant of proportionality we
+obtain the following.
+Lemma 7.1 Let 0 < θ < π/2, and let λ >0. Put ζ = λ tan θ, γ = θ/ζ and
+g(t) =λ(1 + tan2 θ)(cos ζt − cos θ) ( −γ ≤ t ≤ γ),
+and g(t) = 0for |t| ≥ γ. Then
+f (x) = λ(1 + tan2 θ)[λ(1 + tan2 θ)(γ − 12 x) cosζx + λ(2γ − x)
++ sin(2θ − ζx)sin 2θ − 2(1 +sin(θ − ζx)sin θ )]
+if 0 ≤ x ≤ 2γ, and f (x) = 0for x ≥ 2γ. Moreover
+f (0) = λ(1 + tan2 θ)[θ tan θ + 3θ cot θ − 3]
+F (0) = 2(1 + tan 2 θ)[1 − θ cot θ]2
+and
+F (−λ) = 2 tan2 θ + 3− 3θ tan θ − 3θ cot θ.
+Lemma 7.2 Put γ = λ−1 and
+g(t) =λ(1 − λ2t2) ( −γ ≤ t ≤ γ)
+and g(t) = 0for |t| ≥ γ. Then
+f (x) = λ30 (2 − λx)3[4 + 6λx + λ2x2] (0 ≤ x ≤ 2γ)
+and f (x) = 0for x ≥ 2γ. Moreover f (0) = 16λ/15, F(0) = 8/9 and F (−λ) =
+8/5.
+Lemma 7.3 Let θ >0, and take λ >0. Put ρ = λ tanh θ, γ = θ/ρ, and
+g(t) =λ(1 − tanh2 θ)(cosh θ − cosh ρt) ( −γ ≤ t ≤ γ),
+and g(t) = 0for |t| ≥ γ. Then
+f (x) = λ(1 − tanh2 θ)[λ(1 − tanh2 θ)(γ − 12 x) coshρx + λ(2γ − x)
++ sinh(2θ − ρx)sinh 2θ − 2(1 +sinh(θ − ρx)sinh θ )]
+34
+PAGE 35
+if 0 ≤ x ≤ 2γ, and f (x) = 0for x ≥ 2γ. Moreover
+f (0) = λ(1 − tanh2 θ)[3θ coth θ − θ tanh θ − 3]
+F (0) = 2(1 − tanh2 θ)[1 − θ coth θ]2
+and
+F (−λ) = 3− 2 tanh2 θ + 3θ tanh θ − 3θ coth θ.
+Lemma 7.2 can be viewed as the limiting caseθ → 0 of Lemmas 7.1 and 7.3.
+Of course we expect that the functionsf are extremal in an appropriate sense,
+but we do not claim this formally.
+We may consider the problem of maximizingF (λ) similarly. The argument
+is closely analogous, and leads to:-
+Lemma 7.4 Let π/2 < θ < πand take λ >0. Put ζ = −λ tan θ, γ = θ/ζ and
+g(t) =λ(1 + tan2 θ)(cos ζt − cos θ) ( −γ ≤ t ≤ γ),
+and g(t) = 0for |t| ≥ γ. Then
+f (x) = λ(1 + tan2 θ)[λ(1 + tan2 θ)(γ − 12 x) cosζx + λ(2γ − x)
+− sin(2θ − ζx)sin 2θ + 2(1 +sin(θ − ζx)sin θ )]
+if 0 ≤ x ≤ 2γ, and f (x) = 0for x ≥ 2γ. Moreover
+f (0) = λ(1 + tan2 θ)[3 − θ tan θ − 3θ cot θ]
+F (0) = 2(1 + tan 2 θ)[1 − θ cot θ]2
+and
+F (λ) = 2 tan2 θ + 3− 3θ tan θ − 3θ cot θ.
+It should be noted thatf (x) does indeed satisfy Condition 1 in every case.
+In view of (7.1) we now examine the problem of minimizing
+{F (−λ) − kF (0)}/f (0)
+where k is a positive constant. If we substitute from Lemma 7.1, for example
+we can check that the derivative with respect toθ vanishes when
+sin2 θ = k(1 − θ cot θ).
+This requires 0< k <3, and gives
+F (−λ) − kF (0) =−λ−1f (0) cos2 θ.
+Here θ → 0 ask → 3, giving the case considered in Lemma 7.2. For Lemma 7.3
+a similar argument applies. This leads to:-
+35
+PAGE 36
+Lemma 7.5 If 0 < k <3 and sin2 θ = k(1 − θ cot θ) with 0 < θ < π/2, then
+the function of Lemma 7.1 has
+F (−λ) − kF (0) =−λ−1f (0) cos2 θ.
+Similarly, for k > 3 and sinh2 θ = k(θ coth θ − 1), the function of Lemma 7.3
+has
+F (−λ) − kF (0) =−λ−1f (0) cosh2 θ.
+Finally, when k = 3, the function of Lemma 7.2 has
+F (−λ) − kF (0) =−λ−1f (0).
+36
+PAGE 37
+8 The Deuring-Heilbronn Phenomenon
+We now use the work of the preceding sections to give lower bounds forλ′ and
+λ2 in terms ofλ1, under the assumption thatχ1 and ρ1 are real. We shall use
+three alternative methods, depending on the size ofλ1.
+Firstly we investigate the case in whichλ1 is very small. Here we apply
+Lemma 6.3, together with the observation that
+F (−λ′) − F (λ1 − λ′) =
+∫ ∞
+0
+f (t)eλ′t(1 − e−λ1t)dt
+≤ λ1
+∫ ∞
+0
+tf (t)eλ′tdt.
+We content ourselves with the simplest choice off (t), namely
+f (t) =
+{
+x0 − t, 0 ≤ t ≤ x0,
+0, t ≥ 0,
+for which Conditions 1 and 2 are easily veriﬁed. Then
+∫ x0
+0
+t(x0 − t)eλ′tdt = λ′−3(x0λ′ex0λ′ − 2ex0λ′ + x0λ′ + 2)
+≤ λ′−3(x0λ′ex0λ′),
+so that
+2F (−λ′) − 2F (λ1 − λ′) ≤ 2x0λ1λ′−2ex0λ′.
+Moreover
+F (0) =
+∫ x0
+0
+(x0 − t)dt = 12 x20,
+and f (0) =x0. Lemma 6.3 then yields
+2x0λ1λ′−2ex0λ′ − 12 x20 + x0( 14 + ε) ≥ 0. (8.1)
+We choose x0 = 12 + λ′−1 + 2ε, so that the dependence onf implied by the
+condition “q suﬃciently large” will be uniform forλ′ ≥ 1, say. Now (8.1) leads
+to
+λ1 ≥ λ′4e exp(−( 12 + 2ε)λ′) ≥ exp(−( 12 + 2ε)λ′)
+for λ′ ≥ 4e and q ≥ q(ε). We therefore conclude:-
+Lemma 8.1 Under the conditions of Lemma 6.3, eitherλ′ < 4e or, for any
+ε >0, we have
+λ′ ≥ (2 − ε) log(λ−11 ) (8.2)
+for q ≥ q(ε).
+37
+PAGE 38
+We turn now to the middle range forλ1. Here we again apply Lemma 6.3,
+but this time we use the function of Lemmas 7.1 and 7.5 corresponding tok = 32 .
+Numerical experiment suggests that this function, which is, of course, optimal
+when λ1 = λ′, is a good choice throughout the relevant range forλ1. In order
+to specifyf we must also selectλ, and we make a variety of choices, depending
+on the size ofλ1. If λ1 lies in an interval 0≤ λ1 ≤ b, and λ = λ(b) is speciﬁed,
+then the function
+F (−λ′) − F (λ1 − λ′) =
+∫ ∞
+0
+f (t)eλ′t(1 − e−λ1t)dt
+is increasing with respect to bothλ1 and λ′. If we chooseλ′b to give
+2F (−λ′b) − 2F (b − λ′b) − F (0) +14 f (0) = 0
+it then follows thatλ′ ≥ λ′b − ε for q ≥ q(ε, b), whenever 0 ≤ λ1 ≤ b. Table 2
+gives values forb (as “λ1”), forλ(b) (as “λ”) and calculated values a little below
+λ′b (as “λ′”), together with 2 log(1/b) (as “ 2 log 1/λ1”). Similarly for Table 3.
+In particular one sees thatλ′ ≥ 4e for λ1 ≤ 0.006, and that (8.2) holds for
+0.006 ≤ λ1 ≤ 0.2. Moreover the weaker bound
+λ′ ≥ 32 log λ−11 (8.3)
+holds for 0.2 ≤ λ1 ≤ 0.4.
+Lemma 6.3 is ineﬃcient for larger values ofλ1, and instead we use our third
+method. However we must ﬁrst dispose of the case in whichµ′ = 0. Here
+Lemma 6.4 reduces to
+2[F (−λ′) − F (λ1 − λ′) − F (0)] +f (0)( 14 + ε) ≥ 0,
+whence
+F (−λ′) − 2F (0) +f (0)( 18 + ε) ≥ 0.
+We apply this using the function from Lemmas 7.1 and 7.5 corresponding to
+k = 2. Thus
+λ′−1 cos2 θ ≤ 18 + ε.
+For k = 2 we haveθ = 0.9873 . . . ,whence λ′ ≥ 2.427 . . . .
+Lemma 8.2 Let χ1, ρ1 and ρ′ be real. Thenλ′ ≥ 2.427 . . . .
+When µ′ ⁄= 0 we use the inequality
+0 ≤ χ0(n)(1 +χ1(n))(K + ℜ{χ1(n)n−iγ′})2
+= ( K 2 + 12 ){χ0(n) +χ1(n)} + 2K{ℜ(χ0(n)n−iγ′ ) +ℜ(χ1(n)n−iγ′)}
++ 12 {ℜ(χ0(n)n−2iγ′) +ℜ(χ1(n)n−2iγ′)},
+38
+PAGE 39
+λ1 λ λ ′ 2 log 1/λ1
+0.006 1.10 11.34 10.23
+0.008 1.09 10.71 9.65
+0.010 1.08 10.21 9.21
+0.015 1.07 9.31 8.39
+0.020 1.06 8.66 7.82
+0.025 1.05 8.15 7.37
+0.030 1.04 7.73 7.01
+0.035 1.03 7.37 6.70
+0.040 1.025 7.06 6.43
+0.045 1.015 6.79 6.20
+0.05 1.010 6.54 5.99
+0.06 1.000 6.11 5.62
+0.07 0.895 5.75 5.31
+0.08 0.975 5.43 5.05
+0.09 0.970 5.16 4.81
+0.10 0.965 4.96 4.60
+0.11 0.960 4.74 4.41
+0.12 0.952 4.53 4.24
+0.13 0.945 4.35 4.08
+0.14 0.939 4.18 3.93
+0.15 0.932 4.02 3.79
+0.16 0.952 3.87 3.66
+0.17 0.919 3.73 3.54
+0.18 0.912 3.59 3.42
+0.19 0.905 3.47 3.32
+0.20 0.899 3.35 3.21
+Table 2: λ′ for realχ1 and ρ1
+λ1 λ λ ′ 32 log 1/λ1
+0.20 0.899 3.35 2.41
+0.25 0.873 2.84 2.77
+0.30 0.847 2.43 1.80
+0.35 0.824 2.09 1.57
+0.40 0.807 1.80 1.37
+Table 3: λ′ for realχ1 and ρ1
+39
+PAGE 40
+together with the ideas of§4. Thus if
+p(X) =
+∑
+akX k
+is one of the polynomials (4.12), we consider
+L−1 ∑
+k
+ak
+(a + λ1)k
+(k − 1)!
+∞∑
+n=1
+Λ(n)ℜ( χ(n)ns )(L−1 log n)k−1 = Σ(s, χ), (8.4)
+say. Then
+0 ≤ (K 2 + 12 ){Σ(σ, χ0) + Σ(σ, χ1)} + 2K{Σ(σ + iγ′, χ0) + Σ(σ + iγ′, χ1)}
++ 12 {Σ(σ + 2iγ′, χ0) + Σ(σ + 2iγ′, χ1)}. (8.5)
+However, takings = σ + it, σ= 1 +L−1a, we have
+Σ(s, χ) =ℜ{
+∑
+k
+ak
+(−1)k
+(k − 1)! ( a + λ1L )k dk−1dsk−1 ( L′L (s, χ))}.
+For χ = χ0 this is merely
+p( a + λ1
+(s − 1)L ) +o(1).
+When χ ⁄= χ0 and k ≥ 2 we have
+(−1)k
+(k − 1)! L−k dk−1dsk−1 ( L′L (s, χ)) = −L−k ∑ρ ( 1s − ρ )k + o(1)
+= −L−k ∑
+|1+it−ρ|≤δ
+( 1s − ρ )k + o(1)
+for any ﬁxedδ >0, since
+∑
+|1+it−ρ|>δ
+|s − ρ|−k ≪ ∑
+|1+it−ρ|>δ
+|s − ρ|−2 ≪ ∑
+ρ
+1
+1 +|s − ρ|2 ≪ L.
+Finally, forχ ⁄= χ0, k= 1, we may use Lemma 3.1. We conclude that
+Σ(s, χ) ≤ −
+∑
+|1+it−ρ|≤δ
+ℜ(p( a + λ1
+(s − ρ)L )) +a1(a + λ1)( φ2 + ε)
+for χ ⁄= χ0 and suﬃciently largeq. We now observe that
+ℜ(p( a + λ1
+(s − ρ)L )) ≥ 0
+40
+PAGE 41
+for all relevant zerosρ, by virtue of (4.11). Moreover, if|1 +it − ρ| ≥ δ, then
+ℜ(p( a + λ1
+(s − ρ)L )) =O(L−1).
+Hence
+Σ(σ, χ1) ≤ −ℜ(p( a + λ1(σ − ρ1)L )) − ℜ(p( a + λ1(σ − ρ′)L )) +a1(a + λ1)( φ2 + 2ε),
+whether |1 − ρ′| ≤ δ or not. By this argument we ﬁnd that
+Σ(σ, χ1) ≤ − p(1) − ℜ(p( a + λ1a + λ′ + iµ′ )) +a1(a + λ1)( φ2 + 2ε),
+Σ(σ + iγ′, χ1) ≤ − p( a + λ1a + λ′ ) − ℜ(p( a + λ1a + λ1 + iµ′ )) − ℜ(p( a + λ1a + λ′ + 2iµ′ ))
++a1(a + λ1)( φ2 + 2ε),
+if µ′ ⁄= 0, and
+Σ(σ + 2iγ′, χ1) ≤ −ℜ (p( a + λ1a + λ′ + iµ′ )) − ℜ(p( a + λ1a + λ1 + 2iµ′ ))
++a1(a + λ1)( φ2 + 2ε).
+The inequality (8.5) now yields
+0 ≤ (K 2 + 12 )(p( a + λ1a ) − p(1)) − 2Kp( a + λ1a + λ′ ) − A − B
++a1(a + λ1)(K + 1)2( φ2 + 3ε),
+where
+A = ℜ{(K 2 + 1)p( a + λ1
+a + λ′ + iµ′ ) + 2Kp( a + λ1a + λ1 + iµ′ ) − 2Kp( a + λ1a + iµ′ )}
+≥ 2Kℜ{p( a + λ1
+a + λ′ + iµ′ ) +p( a + λ1a + λ1 + iµ′ ) − p( a + λ1a + iµ′ )}
+and
+B = ℜ{2Kp( a + λ1
+a + λ′ + 2iµ′ ) +12 p( a + λ1a + λ1 + 2iµ′ ) − 12 p( a + λ1a + 2iµ′ )}
+≥ 12 ℜ{p( a + λ1a + λ′ + 2iµ′ ) +p( a + λ1a + λ1 + 2iµ′ ) − p( a + λ1a + 2iµ′ )}
+41
+PAGE 42
+providing thatK ≥ 14 . In order to check whether or notA, B≥ 0 we shall focus
+on the third of the polynomials (4.12),P3(X), say. This turns out to give the
+best estimates. We have
+ℜ(P3( αβ + it )) =
+8
+3 ( αββ2 + t2 )3 + α{β3(β + 2α) +β(β + α)t2 + t4}(β2 + t2)3 (β − α),
+whence
+ℜ(P3( αβ + it )) { ≥≤ } 83 ( αββ2 + t2 )3 { β ≥ α,β ≤ α,
+so that
+ℜ(P3( a + λ1a + λ′ + iµ′ )) ≥ 83 (a + λ1)3( a + λ′(a + λ′)2 + µ′2 )3,
+ℜ(P3( a + λ1a + λ1 + iµ′ )) = 83 (a + λ1)3( a + λ1(a + λ1)2 + µ′2 )3
+and
+ℜ(P3( a + λ1a + iµ′ )) ≤ 83 (a + λ1)3( aa2 + µ′2 )3.
+It follows that
+A ≥ 2K 83 (a + λ1)3( 1a2 + µ′2 )3A1,
+with
+A1 = (a + λ′)3( a2 + µ′2(a + λ′)2 + µ′2 )3 + (a + λ1)3( a2 + µ′2(a + λ1)2 + µ′2 )3 − a3.
+Here A1 is increasing with respect toµ′ ≥ 0, so that
+A1 ≥ (a + λ′)3( a2(a + λ′)2 )3 + (a + λ1)3( a2(a + λ1)2 )3 − a3
+= a6{(a + λ′)−3 + (a + λ1)−3 − a−3}.
+Thus A ≥ 0 providing that
+(a + λ′)−3 + (a + λ1)−3 ≥ a−3. (8.6)
+Similarly we ﬁnd thatB ≥ 0 providing that (8.6) holds. We may now conclude
+as follows.
+42
+PAGE 43
+Lemma 8.3 Let χ1 and ρ1 be real. Then
+(K 2 + 12 )(P3( a + λ1a ) − P3(1)) − 2KP 3( a + λ1a + λ′ ) + (K + 1)2(a + λ1)( 18 + ε)
+≥ 0 (8.7)
+for any constants a > 0, K ≥ 14 for which (8.6) holds, providing thatρ1 is
+complex andq ≥ q(a, K, ε).
+The left hand side of (8.7) is clearly increasing withλ′. The derivative with
+respect to λ1 is
+K 2 + 12
+a P ′3( a + λ1a ) − 2Ka + λ′ P ′3( a + λ1a + λ′ ) + (K + 1)2( 18 + ε)
+≥ K 2 + 12
+a {1 + 2(a + λ1a ) + 2(a + λ1a )2} − 2Ka + λ1 P ′3(1) +(K + 1)28 .
+Hence the left hand side of (8.7) increases withλ1 if
+K 2 + 12
+a {1 + 2(a + λ1a ) + 2(a + λ1a )2} + (K + 1)28 ≥ 10Ka + λ1 . (8.8)
+Thus if we consider an intervalA ≤ λ1 ≤ B, and choosea, Koptimally atλ1 =
+B, the resulting value forλ′ will be valid throughout [A, B], providing that (8.8)
+holds at λ1 = A. Similarly, to check (8.6) over [A, B] we useλ1 = B together
+with the value ofλ′ corresponding to λ1 = A. A table of valuesλ1, λ′, a, K
+obtained in this way is given as Table 4. Thus the entry 0.7, 1.724, 4.5, 0.85
+indicates thatλ′ ≥ 1.724 wheneverλ1 ≤ 0.7. One sees that Lemma 8.3 is sharper
+than Lemma 8.1 for values ofλ1 from around 0.35 onwards, and that Lemma 8.3
+is eﬀective up toλ1 = 1.294, so that λ′ ≥ 1.294 in all cases. Moreover we can
+check that (8.3) holds forλ1 ≥ 0.4, since λ′ ≥ λ1 by deﬁnition. We summarize
+these conclusions as follows.
+Lemma 8.4 Let χ1 and ρ1 be real, and letε >0. Then
+λ′ ≥ (2 − ε) log(λ−11 )
+providing thatλ1 ≤ 0.2, and q is suﬃciently large. Moreover
+λ′ ≥ max( 32 log(λ−11 ), 1.294)
+for all suﬃciently largeq and any λ1.
+We turn now toλ2, and we suppose thatλ2 ≤ λ′, for otherwise information
+about λ2 can be read oﬀ from Lemma 8.4 and from Tables 2,3 and 4. Again
+we consider three ranges forλ1, using methods analogous to the ones applied
+43
+PAGE 44
+λ1 λ′ a K 32 log 1/λ1
+0.3 2.293 3.9 0.89 1.80
+0.35 2.195 4.0 0.88 1.57
+0.4 2.108 4.1 0.88 1.37
+0.45 2.030 4.2 0.87 1.19
+0.5 1.958 4.3 0.87 1.03
+0.55 1.893 4.4 0.86 0.89
+0.6 1.832 4.4 0.86 0.76
+0.65 1.776 4.5 0.85 0.64
+0.7 1.724 4.5 0.85
+0.75 1.676 4.6 0.84
+0.8 1.630 4.6 0.84
+0.85 1.587 4.7 0.84
+0.9 1.547 4.7 0.84
+0.95 1.509 4.8 0.83
+1.0 1.473 4.8 0.83
+1.05 1.439 4.8 0.83
+1.1 1.406 4.9 0.83
+1.15 1.375 4.9 0.83
+1.175 1.360 4.9 0.83
+1.2 1.346 4.95 0.83
+1.225 1.331 5.0 0.83
+1.25 1.318 5.0 0.83
+1.275 1.304 5.0 0.83
+1.294 1.294 5.0 0.83
+Table 4: λ′ for realχ1 and ρ1
+44
+PAGE 45
+in estimating λ′. We begin by modifying the proof of Lemma 6.2 by replacing
+β1 in (6.4) byβ2. The only relevant zero which can be to the right ofℜ(s) =β2
+is ρ1 itself, since λ′ ≥ λ2, and ρ1 occurs for none of the charactersχ2, χ1χ2 or
+χ1χ2. Moreover (6.10) may be replaced byψ ≤ 1124 , since φ(χ1) = 14 . We now
+have
+Lemma 8.5 Let χ1 and ρ1 be real, and suppose thatλ2 ≤ λ′. Then
+F (−λ2) − F (λ1 − λ2) − F (0) +f (0)( 1124 + ε) ≥ 0
+for any ε >0, providing thatq is suﬃciently large.
+We can now argue exactly as in the proof of Lemma 8.1 to obtain
+λ1 ≥ λ22e exp(−( 1112 + 2ε)λ2) ≥ exp(−( 1112 + 2ε)λ2)
+for λ2 ≥ 2e and q ≥ q(ε). Hence we have:
+Lemma 8.6 Let χ1 and ρ1 be real, and suppose thatλ2 ≤ λ′. If ε > 0 then
+either λ2 < 2e or
+λ2 ≥ ( 1211 − ε) log(λ−11 ), (8.9)
+providing thatq is suﬃciently large.
+For the second range ofλ1 we again apply Lemma 8.5, but this time we use
+the function of Lemmas 7.1 and 7.5 corresponding tok = 2. We then compute
+the values in Table 5 in the same way as we did for Tables 1 and 2. We may
+observe in Table 5 that the conditionλ2 ≤ λ′ is redundant, as a comparison
+with Table 2 shows.
+For λ1 ≥ 0.16 we shall use our third method. However this will require
+χ42 ⁄= χ0. For thoseχ2 for which χ42 = χ0 we shall merely use Lemma 8.5, but
+with (6.10) replaced byψ ≤ 38 . This gives us Table 6.
+We turn now to our third method, in which we assume thatλ2 ≤ λ′ and
+χ42 ⁄= χ0. We mimic the argument leading to Lemma 8.2, but starting with the
+inequality
+0 ≤ χ0(n)(1 +χ1(n))(k + ℜ{χ2(n)n−iγ2})2,
+and using Lemmas 5.2 and 5.3. For any constantk we ﬁnd that
+0 ≤ (k2 + 12 ){K(β2, χ0) +K(β2, χ1)}
++2k{K(β2 + iγ2, χ2) +K(β2 + iγ2, χ1χ2)}
++ 12 {K(β2 + 2iγ2, χ22) +K(β2 + 2iγ2, χ1χ22)},
+45
+PAGE 46
+λ1 λ λ 2 1211 log 1/λ1
+0.010 1.00 5.68 5.023
+0.015 0.98 5.18 4.581
+0.020 0.97 4.83 4.267
+0.03 0.96 4.33 3.825
+0.04 0.94 3.96 3.511
+0.05 0.93 3.67 3.268
+0.06 0.92 3.44 3.069
+0.08 0.90 3.08 2.755
+0.10 0.89 2.83 2.511
+0.12 0.88 2.612 2.313
+0.14 0.86 2.421 2.144
+0.16 0.85 2.257 1.999
+0.18 0.84 2.111 1.870
+0.20 0.83 1.985 1.755
+Table 5: λ2 for realχ1 and ρ1
+λ1 λ λ 2
+0.2 1.04 2.73
+0.3 1.00 2.13
+0.4 0.95 1.72
+0.5 0.91 1.41
+0.6 0.88 1.17
+0.7 0.84 0.98
+0.8 0.81 0.82
+0.809 0.809 0.809
+Table 6: λ2 for realχ1 and ρ1
+46
+PAGE 47
+and we conclude in the usual way that
+(k2 + 12 ){F (−λ2) − F (λ1 − λ2)} − 2kF (0) +f (0)(ψ + ε) ≥ 0
+where
+ψ = ( k2 + 12 ) φ(χ1)2 + 2k( φ(χ2)2 + φ(χ1χ2)2 ) +12 ( φ(χ22)2 + φ(χ1χ22)2 )
+≤ 18 (k2 + 12 ) +16 (4k + 1). (8.10)
+It is here that we use our assumptions thatλ2 ≤ λ′ and χ42 ⁄= χ0. The latter
+shows that none of the charactersχ2, χ1χ2, χ22 or χ1χ22 can be equal toχ0 or
+χ1. We may therefore state:
+Lemma 8.7 Let χ1 and ρ1 be real. Assumeχ42 ⁄= χ0, and that λ2 ≤ λ′. Then
+for any constantk ≥ 0, and any ε >0, we have
+(k2 + 12 ){F (−λ2) − F (λ1 − λ2)} − 2kF (0) +f (0)(ψ + ε) ≥ 0 (8.11)
+with
+ψ = 18 (k2 + 12 ) +16 (4k + 1),
+providing thatq ≥ q(k, ε).
+Since the left hand side of (8.11) is increasing with respect to bothλ1 and λ2
+we may tabulate bounds forλ2 in the usual way. That is to say, ifλ1 lies in an
+interval A ≤ λ1 ≤ B, we choosek and the parametersθ, λdeﬁning f and F in
+Lemma 7.1, so as to be optimal atλ1 = B. We may then compute a bound for
+λ2 for A ≤ λ1 ≤ B, by using the valueλ1 = B in (8.11). It turns out that the
+values
+k = 0.98 − 0.15λ1
+and θ = 1 are close to optimal for the relevant range ofλ1, and with these
+choices we obtain Table 7. We remark that, whenλ1 = λ2, the analysis of§7
+applies, so thatλ and λ2 should be equal, andθ should be chosen appropriately.
+None the less the values we have used in practice give results surprisingly close
+to those arising from this theoretically optimal choice. Such remarks will also
+apply in the next section in connection with Table 9.
+The conditionλ2 ≤ λ′, required for Table 7, is in fact redundant, as one sees
+on comparing with Tables 2,3 and 4. We also observe that ifχ42 = χ0 we get
+superior bounds forλ2, as detailed in Table 6, than those listed in Table 7. Thus
+the values in Table 7 apply whetherχ42 ⁄= χ0 or not. We note that (8.9) holds
+in all cases, sinceλ2 ≥ λ1, by deﬁnition. Finally we always haveλ2 ≥ 0.745.
+We summarize as follows.
+47
+PAGE 48
+λ1 λ λ 2 1211 log 1/λ1
+0.10 0.79 2.76 2.511
+0.12 0.79 2.56 2.313
+0.14 0.77 2.39 2.144
+0.16 0.77 2.25 1.999
+0.18 0.75 2.12 1.870
+0.20 0.75 2.01 1.755
+0.25 0.73 1.77 1.512
+0.30 0.71 1.58 1.313
+0.35 0.69 1.42 1.145
+0.40 0.68 1.29 0.999
+0.45 0.66 1.18 0.871
+0.50 0.65 1.08 0.756
+0.55 0.64 1.00 0.652
+0.60 0.63 0.92 0.557
+0.65 0.61 0.85
+0.70 0.61 0.79
+0.745 0.59 0.745
+Table 7: λ2 for realχ1 and ρ1
+Lemma 8.8 Let χ1 and ρ1 be real, and letε >0. Then
+λ2 ≥ ( 1211 − ε) log(λ−11 ),
+if q ≥ q(ε). Moreover λ2 ≥ 0.745 for all suﬃciently largeq.
+Lastly, we point out that the estimates of this section have not been proved
+for extremely small values ofλ1, since we are only concerned with zerosρ′, ρ2
+in the rectangle (6.1).
+48
+PAGE 49
+9 Further Bounds for λ1, λ′ and λ2
+In this section we establish bounds forλ′ and λ2 in terms ofλ1, in the case in
+which eitherχ1 or ρ1 is complex. We then use this information to give a lower
+bound for λ1.
+We begin by consideringλ′. We base our estimates on the inequality
+0 ≤ χ0(n)(1 +ℜ{ χ1(n)niγ′ })(K + ℜ{ χ1(n)niγ1 })2
+= ( K 2 + 12 )(χ0(n) +ℜ{ χ1(n)niγ′ })
++K(ℜ{ χ0(n)ni(γ1−γ′) } + 2ℜ{ χ1(n)niγ1 } + ℜ{ χ1(n)2ni(γ1+γ′) })
++ 14 (ℜ{ χ1(n)ni(2γ1−γ′) } + 2ℜ{ χ1(n)2n2iγ1 } + ℜ{ χ1(n)3ni(2γ1+γ′) }),
+where K ≥ 0 is a constant to be chosen. In the notation (8.4), withσ = 1+L−1a,
+we then have
+0 ≤ (K 2 + 12 ){Σ(σ, χ0) + Σ(σ + iγ′, χ1)}
++KΣ(σ + i(γ1 − γ′), χ0) + 2KΣ(σ + iγ1, χ1)
++KΣ(σ + i(γ1 + γ′), χ21) +14 Σ(σ + i(2γ1 − γ′), χ1)
++ 12 Σ(σ + 2iγ1, χ21) +14 Σ(σ + i(2γ1 + γ′), χ31). (9.1)
+We shall take the polynomialp(X) to be P3(X). We proceed to consider the
+above terms individually. We begin by assuming thatχ1 does not have order 2
+or 3. On writing ∆ =µ1 − µ′, we ﬁnd, in the usual way, that
+Σ(σ, χ0) ≤ P3( a + λ1a ) +ε,
+Σ(σ + iγ′, χ1) ≤ − P3( a + λ1a + λ′ ) − ℜ{P3( a + λ1a + λ1 + i∆ )}
++(a + λ1)( φ2 + ε), (9.2)
+Σ(σ + i(γ1 − γ′), χ0) ≤ ℜ{ P3( a + λ1a + i∆ )} + ε,
+Σ(σ + iγ1, χ1) ≤ − P3(1) − ℜ{P3( a + λ1a + λ′ + i∆ )}
++(a + λ1)( φ2 + ε), (9.3)
+Σ(σ + i(γ1 + γ′), χ21) ≤ (a + λ1)( φ2 + ε), (9.4)
+49
+PAGE 50
+Σ(σ + i(2γ1 − γ′), χ1) ≤ −ℜ{ P3( a + λ1a + λ1 + i∆ )} + (a + λ1)( φ2 + ε),(9.5)
+Σ(σ + 2iγ1, χ21) ≤ (a + λ1)( φ2 + ε), (9.6)
+and
+Σ(σ + i(2γ1 + γ′), χ31) ≤ (a + λ1)( φ2 + ε). (9.7)
+On feeding these bounds into (9.1) we obtain
+0 ≤ (K 2 + 12 ){P3( a + λ1a ) − P3( a + λ1a + λ′ )} −2KP 3(1) − A + (a + λ1)(ψ + ε), (9.8)
+where
+A = ℜ{(K 2 + 34 )P3( a + λ1a + λ1 + i∆ ) + 2KP 3( a + λ1a + λ′ + i∆ ) − KP 3( a + λ1a + i∆ )}
+and
+ψ = (K 2 + 3K + 32 ) φ2 .
+We handleA just as in the proof of Lemma 8.3, and we ﬁnd thatA ≥ 0 providing
+that
+K 2 + 34
+(a + λ1)3 + 2K(a + λ′)3 ≥ Ka3 . (9.9)
+We now turn to the case in whichχ31 = χ0. Here we replace (9.7) by
+Σ(σ + i(2γ1 + γ′), χ31) ≤ ℜ{P3( a + λ1a + iα )} + ε,
+where α = 2µ1 + µ′. By way of compensation, the bounds (9.4) and (9.6) may
+be sharpened to
+Σ(σ + i(γ1 + γ′), χ21) ≤ −ℜ{P3( a + λ1a + λ1 + iα )} + (a + λ1)( φ2 + ε),
+and
+Σ(σ + 2iγ1, χ21) ≤ −ℜ{P3( a + λ1a + λ′ + iα )} + (a + λ1)( φ2 + ε),
+respectively. The overall eﬀect is to replaceA in (9.8) byA + B, where
+B = ℜ{KP 3( a + λ1a + λ1 + iα ) +12 ℜ{P3( a + λ1a + λ′ + iα )} − 14 ℜ{P3( a + λ1a + iα )},
+and to reduceψ to
+ψ = (K 2 + 3K + 54 ) φ2 .
+50
+PAGE 51
+In order to ensure thatB ≥ 0 it merely suﬃces that
+K
+(a + λ1)3 + 1/2(a + λ′)3 ≥ 1/4a3 , (9.10)
+by an argument analogous to that used for the proof of Lemma 8.3.
+Finally we consider the case in whichχ21 = χ0. Here we may use three distinct
+zeros ρ1, ρ1 and ρ′ of L(s, χ1). However we shall not assume thatρ′ is complex.
+In the present case (9.4) and (9.6) must be replaced by
+Σ(σ + i(γ1 + γ′), χ21) ≤ ℜ{P3( a + λ1a + iβ )} + ε,
+and
+Σ(σ + 2iγ1, χ21) ≤ ℜ{P3( a + λ1a + iγ )} + ε,
+respectively, where β = µ1 + µ′, and γ = 2µ1. On the other hand we may
+improve (9.2),(9.5) and (9.7) to
+Σ(σ + iγ′, χ1) ≤ − P3( a + λ1a + λ′ ) − ℜ{P3( a + λ1a + λ1 + i∆ )}
+−ℜ{P3( a + λ1a + λ1 + iβ )} + (a + λ1)( φ2 + ε),
+Σ(σ + i(2γ1 − γ′), χ1) ≤ −ℜ{ P3( a + λ1a + λ1 + i∆ )} − ℜ{P3( a + λ1a + λ′ + iγ )}
++(a + λ1)( φ2 + ε),
+and
+Σ(σ + i(2γ1 + γ′), χ31) ≤ −ℜ{ P3( a + λ1a + λ1 + iβ )} − ℜ{P3( a + λ1a + λ′ + iγ )}
++(a + λ1)( φ2 + ε),
+The estimate (9.3) requires a little more care. Ifγ′ ⁄= 0 we ﬁnd
+Σ(σ + iγ1, χ1) ≤ − P3(1) − ℜ{P3( a + λ1a + λ′ + i∆ )} − ℜ{P3( a + λ1a + λ′ + iβ )}
+−ℜ{P3( a + λ1a + λ1 + iγ )} + (a + λ1)( φ2 + ε).
+However ifγ′ = 0 we obtain only the weaker bound
+51
+PAGE 52
+Σ(σ + iγ1, χ1)
+≤ − P3(1) − ℜ{P3( a + λ1a + λ′ + iµ1 )} − ℜ{P3( a + λ1a + λ1 + iγ )}
++(a + λ1)( φ2 + ε).
+= −P3(1) − 12 ℜ{P3( a + λ1a + λ′ + i∆ )} − 12 ℜ{P3( a + λ1a + λ′ + iβ )}
+−ℜ{P3( a + λ1a + λ1 + iγ )} + (a + λ1)( φ2 + ε).
+The overall eﬀect of these results is to replaceA in (9.8) byA′ + C + D, where
+A′ = ℜ{(K 2 + 34 )P3( a + λ1a + λ1 + i∆ ) +KP 3( a + λ1a + λ′ + i∆ ) − KP 3( a + λ1a + i∆ )},
+C = ℜ{(K 2 + 34 )P3( a + λ1a + λ1 + iβ ) +KP 3( a + λ1a + λ′ + iβ ) − KP 3( a + λ1a + iβ )},
+and
+D = ℜ{2KP 3( a + λ1a + λ1 + iγ ) +12 P3( a + λ1a + λ′ + iγ ) − 12 P3( a + λ1a + iγ )},
+and to reduceψ to
+ψ = (K 2 + 2K + 1)φ2 .
+As before, we see thatA′, C, D≥ 0, providing that
+K 2 + 34
+(a + λ1)3 + K(a + λ′)3 ≥ Ka3 (9.11)
+and
+2K
+(a + λ1)3 + 1/2(a + λ′)3 ≥ 1/2a3 . (9.12)
+If we examine the conditions (9.9),(9.10),(9.11) and (9.12) we ﬁnd that the
+last two are the most stringent. We may therefore summarize as follows.
+Lemma 9.1 Let χ1 or ρ1 (or both) be complex. Let a, K and ε be positive
+constants. Then
+(K 2 + 12 ){P3( a + λ1a ) − P3( a + λ1a + λ′ )} − 2KP 3(1) + (a + λ1)(ψ + ε)
+≥ 0, (9.13)
+where
+ψ = (K 2 + 3K + 32 ) φ2 ,
+52
+PAGE 53
+for suﬃciently largeq, providing that
+K0(a + λ1)−3 + (a + λ′)−3 ≥ a−3,
+with
+K0 = min(K + 34K , 4K).
+Of course we may improve the value ofψ when χ1 has order 2 or 3, but the
+result quoted will suﬃce for our purposes. Since the right hand side of (9.13) is
+increasing with respect to bothλ1 and λ′, we may tabulate values in the usual
+way. The choice
+K = 0.775 + 0.15λ1
+is roughly optimal, and with this we produce Table 8.
+We are now ready to consider estimates forλ2. The methods we shall use
+are related to those of§8 We start with an analogue of Lemma 8.7, which will
+indeed be of interest forλ3 also. Takingj = 2 or 3, we begin with the inequality
+0 ≤ χ0(n)(1 +ℜ{ χj(n)niγj })(k + ℜ{ χ1(n)niγ1 })2
+= ( k2 + 12 )[χ0(n) +ℜ{ χj(n)niγj }] +kℜ{ χ1χj(n)ni(γ1+γj ) }
++2kℜ{ χ1(n)niγ1 } + kℜ{ χ1χj(n)ni(−γ1+γj ) } + 14 ℜ{ χ21χj(n)ni(2γ1+γj ) }
++ 12 ℜ{ χ21(n)n2iγ1 } + +14 ℜ{ χ12χj(n)ni(−2γ1+γj ) },
+whence
+0 ≤ (k2 + 12 ){K(β1, χ0) +K(β1 + iγj, χj)} + kK (β1 + i(γ1 + γj), χ1χj)
++2kK (β1 + iγ1, χ1) +kK (β1 + i(−γ1 + γj), χ1χj)
++ 14 K(β1 + i(2γ1 + γj), χ21χj) +12 K(β1 + 2iγ1, χ21)
++ 14 K(β1 + i(−2γ1 + γj), χ12χj).
+Thus, if none of the charactersχ1χj, χ1χj, χ21χj, χ21 or χ12χj is principal, we
+deduce that
+(k2 + 12 ){F (−λ1) − F (λj − λ1)} − 2kF (0) +f (0){ψ + ε} ≥ 0,
+with
+ψ ≤ (k2 + 4k + 32 ) φ2 .
+53
+PAGE 54
+λ1 λ′ a
+0.30 1.526 2.18
+0.32 1.446 2.23
+0.34 1.374 2.28
+0.36 1.309 2.32
+0.38 1.250 2.36
+0.40 1.196 2.40
+0.42 1.145 2.43
+0.44 1.099 2.46
+0.46 1.055 2.49
+0.48 1.015 2.51
+0.50 0.977 2.53
+0.52 0.941 2.55
+0.54 0.907 2.57
+0.56 0.875 2.59
+0.58 0.845 2.61
+0.60 0.816 2.63
+0.62 0.789 2.64
+0.64 0.763 2.65
+0.66 0.783 2.66
+0.68 0.714 2.68
+0.696 0.696 2.69
+Table 8: λ′ in the complex case
+54
+PAGE 55
+λ1 λj λ
+0.34 1.283 0.44
+0.36 1.230 0.45
+0.38 1.181 0.46
+0.40 1.135 0.47
+0.42 1.094 0.48
+0.44 1.055 0.48
+0.46 1.018 0.49
+0.48 0.984 0.50
+0.50 0.952 0.51
+0.52 0.922 0.51
+0.54 0.893 0.52
+0.56 0.866 0.52
+0.58 0.840 0.53
+0.60 0.816 0.53
+0.62 0.792 0.54
+0.64 0.770 0.54
+0.66 0.748 0.55
+0.68 0.728 0.55
+0.70 0.708 0.56
+0.704 0.704 0.56
+Table 9: λj in the complex case,χj ⁄= χ21, χ12
+We therefore obtain:
+Lemma 9.2 Let ε > 0 be given, and suppose thatj = 2 or 3. Then if χ21 ⁄=
+χ0, χj, χj, we have
+(k2 + 12 ){F (−λ1) − F (λj − λ1)} − 2kF (0) +f (0)6 (k2 + 4k + 32 + ε) ≥ 0
+for any constantk ≥ 0, and any suﬃciently largeq.
+Of course the lemma will apply to at least one ofχ2 or χ3, unless χ1 is real.
+Thus for complexχ1, we obtain bounds forλ3, and often forλ2. The optimal
+values for the parameterθ in Lemma 7.1 and for the constantk in Lemma 7.5
+are approximatelyθ = 1 and
+k = 0.78 + 0.1λ1.
+With these choices a table of values arising from the lemma is given as Table 9.
+When χ2 = χ21 or χ12 an alternative method is required. We merely reverse
+the rˆ oles ofχ1 and χj in the proof of Lemma 9.2 to obtain the following.
+55
+PAGE 56
+Lemma 9.3 Let positive constantsk and ε be given, and suppose thatχ22 ⁄=
+χ0, χ1, χ1. then
+(k2 + 12 ){F (−λ1) − F (0)} − 2kF (λ2 − λ1) +f (0)6 (k2 + 4k + 32 + ε) ≥ 0 (9.14)
+for suﬃciently largeq.
+The optimal choices here are roughlyθ = 1 and
+k = 0.94 − 0.1λ1.
+The function on the left of (9.14) is obviously increasing withλ2. However its
+behaviour with respect toλ1 is not so clear. In order to tabulate values ofλ1 and
+λ2 we therefore observe that if the left hand side is negative at (λ1, λ2) = (a−δ, b)
+and at (a, b), then it will also be negative at (a′, b− δ) fora − δ ≤ a′ ≤ a. Hence
+a − δ ≤ λ1 ≤ a will imply λ2 ≥ b − δ. We use this principle, withδ = 0.002, to
+construct Table 10. Thus for example, the lineλ1 = 0.4, λ2 = 0.871, λ= 0.49,
+means that λ2 ≥ 0.871 whenever λ1 ≤ 0.4. The veriﬁcation of this involved
+checking that (9.14) fails for
+(λ1, λ2) = (0.4, 0.873), (0.398, 0.873), (0.396, 0.873), . . . ,(0.38, 0.873).
+Comparison of Tables 9 and 10 shows that the latter gives weaker results.
+Table 10 therefore applies unless both
+χ22 = χ0, χ1 or χ1
+and
+χ21 = χ0, χ2 or χ2.
+This will happen only when χ1 and χ2 have order 5 or less. To cover this
+situation we therefore use Lemma 6.2, withψ ≤ 38 . This readily produces Ta-
+ble 11. The bounds for this case are sharper than those in Table 10. Moreover
+the bounds in Table 7 are sharper than those in Table 10. We may therfore
+summarize as follows.
+Lemma 9.4 The bounds given in Table 10 apply in all cases. In particular we
+have λ2 ≥ 0.702 for all suﬃciently largeq.
+We now have the necessary material for the estimation ofλ1. We shall use
+the inequality
+0 ≤ (3 + 10 cosθ)2(9 + 10 cosθ)2
+= 14379 + 24480 cosθ + 14900 cos 2θ + 6000 cos 3θ + 1250 cos 4θ. (9.15)
+This is close to that employed by Chen [6]. It turns out that the above inequality
+is close to optimal in our situation too. In the usual way we ﬁnd that
+0 ≤ 14379K(β, χ0) + 24480K(β + iγ1, χ1) + 14900K(β + 2iγ1, χ21)
++6000K(β + 3iγ1, χ31) + 1250K(β + 4iγ1, χ41). (9.16)
+56
+PAGE 57
+λ1 λ2 λ
+0.34 0.929 0.47
+0.36 0.903 0.48
+0.38 0.887 0.48
+0.40 0.871 0.49
+0.42 0.856 0.50
+0.44 0.842 0.50
+0.46 0.829 0.50
+0.48 0.816 0.51
+0.50 0.803 0.52
+0.52 0.791 0.52
+0.54 0.780 0.53
+0.56 0.769 0.53
+0.58 0.759 0.54
+0.60 0.749 0.55
+0.62 0.739 0.55
+0.64 0.730 0.55
+0.66 0.721 0.55
+0.68 0.712 0.55
+0.70 0.704 0.56
+0.702 0.702 0.56
+Table 10: λ2 in the complex case
+λ1 λ2 λ
+0.34 1.28 0.65
+0.36 1.25 0.66
+0.38 1.22 0.67
+0.40 1.20 0.68
+0.50 1.07 0.72
+0.60 0.97 0.75
+0.70 0.89 0.77
+0.808 0.808 0.81
+Table 11: λ2 in the complex case,φ = 14
+57
+PAGE 58
+We shall takeβ = 1− λ∗/L, with a constantλ∗ ≤ λ′, λ2. If χ1 has order 6 or
+more, then Lemma 5.2 gives us
+K(β + niγ1, χn1 ) ≤ f (0)( 16 + ε)L (n = 2, 3, 4),
+since β ≥ β2, and χn1 ⁄= χ0, χ1, χ1. On the other hand
+K(β + iγ1, χ1) ≤ −LF (λ1 − λ∗) +f (0)( 16 + ε)L,
+since β ≥ β′. Moreover Lemma 5.3 yields
+K(β, χ0) ≤ LF (−λ∗) +f (0)εL.
+We deduce that
+14379F (−λ∗) − 24480F (λ1 − λ∗) +466306 f (0) +ε ≥ 0
+with a new ε. We shall apply this with the function from Lemma 7.1 corre-
+sponding to θ = 1 andλ = 0.5. We argue by contradiction. Ifλ1 ≤ 0.38 then
+Tables 8 and 10 yieldλ′, λ2 ≥ 0.887. Taking λ∗ = 0.887 we would deduce that
+14379F (−0.887) − 24480F (λ1 − 0.887) +466306 f (0) +ε ≥ 0
+for large enoughq, whence λ1 ≥ 0.364. Thus λ1 ≥ 0.364 whether λ1 ≤ 0.38 or
+not.
+When χ1 has order 2, 3, 4 or 5 we may takeφ = 14 instead ofφ = 13 . However
+there are complications arising from termsχn1 = χ0, χ1 or χ1. When χ1 has
+order 5 we use (9.16) withβ = β1, giving
+14379F (−λ1) − 24480F (0) +466308 f (0) +ε ≥ 0.
+The optimisation problem here is exactly that addressed in§7, with
+k = 24480/14379.
+Choosing θ as in Lemma 7.5 yieldsθ = 1.1580 . . .and
+λ−11 cos2 θ ≤ 18 · 4663014379 + ε,
+whence λ1 ≥ 0.397. When χ1 has orderh = 2, 3 or 4 we again use the inequality
+(9.16), but now in conjunction with the function (8.4) corresponding to the
+polynomial P3(X). On choosings = 1 +aL−1 as before, this leads to
+14379P3( a + λ1a ) − 24480P3(1) +ℜ{Th(hγ1)} + Nh(a + λ1)( φ2 + ε) ≥ 0,
+58
+PAGE 59
+where
+T2(t) = −24480P3( a + λ1a + λ1 + it ) + 14900P3( a + λ1a + it ) − 6000P3( a + λ1a + λ1 + it )
+−6000P3( a + λ1a + λ1 + 2it ) + 1250P3( a + λ1a + 2it ),
+T3(t) = −14900P3( a + λ1a + λ1 + it ) + 6000P3( a + λ1a + it ) − 1250P3( a + λ1a + λ1 + it ),
+T4(t) = −6000P3( a + λ1a + λ1 + it ) + 1250P3( a + λ1a + it ),
+and
+N2 = 30480, N 3 = 40630, N 4 = 45380.
+Since ℜ(P3(α/α + it)) ≥ 0 we see thatℜTh(t) ≤ 0 providing that
+30480P3( a + λ1a + λ1 + it ) ≥ 14900P3( a + λ1a + it ).
+The argument leading to Lemma 8.3 then shows that it suﬃces to have
+30480
+(a + λ1)3 ≥ 14900a3 . (9.17)
+We conclude that
+14379P3( a + λ1a ) − 24480P3(1) +18 Nh(a + λ1) +ε ≥ 0
+providing that (9.17) holds. We apply this witha = 3.4 for h = 2;a = 2.6 for
+h = 3; anda = 2.3 forh = 4. We then deduce thatλ1 ≥ 0.518, λ1 ≥ 0.389, and
+λ1 ≥ 0.348 in the three cases.
+In summary we now have:
+Lemma 9.5 Suppose that eitherχ1 or ρ1 is complex, or both, and letχ1 have
+order h. There is an absolute constantq0 such that forq ≥ q0 we have
+λ1 ≥ 0.518, (h = 2),
+λ1 ≥ 0.389, (h = 3),
+λ1 ≥ 0.348, (h = 4),
+λ1 ≥ 0.397, (h = 5),
+and
+λ1 ≥ 0.364, (h ≥ 6).
+59
+PAGE 60
+10 Bounds for λ3
+In this section we shall estimateλ3 from below. We shall argue by contradiction,
+assuming throughout thatλ3 ≤ 6/7. Our starting point is the inequality
+3∏
+j=1
+{1 +ℜ(χj(n)n−iγj )} ≥ 0, (10.1)
+whence
+K(β1, χ0) +
+3∑
+j=1
+K(β1 + iγj) +12 Σ2 + 14 Σ3 ≥ 0, (10.2)
+with
+Σ2 =
+∑
+1≤j<k≤3
+{K(β1 + iγj + iγk, χjχk) +K(β1 + iγj − iγk, χjχk)},
+and
+Σ3 = K(β1 + iγ1 + iγ2 + iγ3, χ1χ2χ3) +K(β1 + iγ1 + iγ2 − iγ3, χ1χ2χ3)
++K(β1 + iγ1 − iγ2 + iγ3, χ1χ2χ3)
++K(β1 + iγ1 − iγ2 − iγ3, χ1χ2χ3). (10.3)
+Since χj, χjχk and χjχk are automatically non-principal, it follows in the usual
+way that
+3∑
+j=1
+K(β1 + iγj) ≤ −L{F (0) +F (λ2 − λ1) +F (λ1 − λ3)} + f (0)( 3φ2 + ε)L
+and
+Σ2 ≤ f (0)( 6φ2 + ε)L. (10.4)
+If moreover none of the characters involved in Σ3 are principal we will have
+Σ3 ≤ f (0)( 4φ2 + ε)L, (10.5)
+and hence
+F (−λ1) − F (0) − F (λ2 − λ1) − F (λ3 − λ1) +f (0)( 76 + 2ε) ≥ 0. (10.6)
+We therefore use the function from Lemma 7.2, and we chooseλ = (76 + 2ε)−1.
+Then Lemma 7.5 yields
+λ−1f (0) = 3F (0) − F (−λ),
+60
+PAGE 61
+so that eitherλ3 > λor
+2(F (0) − F (λ − λ1)) ≥ F (−λ) − F (−λ1), (10.7)
+from (10.6).
+One may show numerically that this cannot happen. For 0≤ λ1 ≤ λ we
+have
+2(F (0) − F (λ − λ1)) ≤ 2(λ − λ1)|F ′(0)| = 32(λ − λ1)35λ ,
+since
+|F ′(µ)| = −F ′(µ) =
+∫ 2λ−1
+0
+xe−µxf (x)dx
+is a decreasing function ofµ, and
+|F ′(0)| =
+∫ 2λ−1
+0
+x λ30 (2 − λx)3[4 + 6λx + λ2x2]dx = 1635λ .
+On the other hand
+F (−λ) − F (−λ1)
+≥ (λ − λ1)|F ′(−λ1)|
+= ( λ − λ1)
+∫ 2λ−1
+0
+xeλ1xf (x)dx
+≥ (λ − λ1)e(λ1−λ)2λ−1
+∫ 2λ−1
+0
+xeλxf (x)dx
+= ( λ − λ1)e2λ1λ−1−2
+∫ 2λ−1
+0
+xeλx λ30 (2 − λx)3[4 + 6λx + λ2x2]dx
+= 16(λ − λ1)15λ e2λ1λ−1−2.
+Thus (10.7) implies
+exp(2λ1λ−1 − 2) ≤ 67 ,
+so that λ1 ≤ 0.792. Finally, the falsity of (10.7) forλ1 ≤ 0.792 may be veriﬁed
+by evaluating the functionF explicitly, via numerical integration. For example,
+F (− 67 ) − F (−0.792) ≥ 0.078
+while
+2(F (0) − F ( 67 − 0.783)) ≤ 0.077
+so that (10.7) is false for 0.792 ≥ λ1 ≥ 0.783.
+We deduce as follows.
+61
+PAGE 62
+Lemma 10.1 Suppose that neitherχ3 nor χ3 is equal toχ1χ2 or χ1χ2. Then
+λ3 ≥ 67 − ε for suﬃciently largeq.
+We turn now to the case in whichχ1χ2χ3 = χ0, but the charactersχj are
+all complex. Here we have
+K(β1 + iγ2 + iγ3, χ2χ3) = K(β1 − iγ1 + i(γ1 + γ2 + γ3), χ1)
+≤ −Lℜ{ F (iµ)} + f (0)( φ2 + ε)L,
+where µ = µ1 + µ2 + µ3 with µj as in (6.2). Hence (10.4) may be sharpened to
+Σ2 ≤ −Lℜ{F (iµ)} + f (0)(3φ + ε)L,
+on re-deﬁning ε. Since none of the χj are real, only the ﬁrst term of (10.3)
+involves χ0, and so (10.5) is replaced by
+Σ3 ≤ Lℜ{F (−λ1 + iµ)} + f (0)( 3φ2 + ε)L.
+We therefore deduce that (10.6) holds as before, providing that
+max
+µ∈R
+ℜ{F (−λ1 + iµ) − 2F (iµ)} ≤ f (0)6 , (10.8)
+for 0≤ λ1 ≤ λ.
+If χ1χ2χ3 = χ0, and exactly one characterχj is real, we obtain
+Σ3 ≤ L[ℜ{F (−λ1 + iµ)} + ℜ{F (−λ1 + iµ(j))}] +f (0)( 2φ2 + ε)L,
+where µ(j) = µ − 2µj. If j = 3, say, then
+K(β1 + iγ2 − iγ3, χ2χ3) = K(β1 − iγ1 + i(γ1 + γ2 − 2γ3), χ1)
+≤ −Lℜ{ F (iµ(3))} + f (0)( φ2 + ε)L,
+and similarly forj = 2. If, on the other handj = 1 andµ1 ⁄= 0, then
+K(β1 + iγ2 + iγ3, χ2χ3) = K(β1 − iγ1 + i(γ1 + γ2 + γ3), χ1)
+≤ −L [ℜ{F (iµ)} + ℜ{F (iµ(j))}] +f (0)( φ2 + ε)L.
+In each case we ﬁnd that
+Σ2 ≤ −L[ℜ{F (iµ)} + ℜ{F (iµ(j))}] +f (0)(3φ + ε)L,
+62
+PAGE 63
+with a newε, and hence (10.8) still suﬃces for (10.6). Indeed there is a little to
+spare, sinceφ(χj) = 14 < 13 . When χ1χ2χ3 = χ0 and all theχj are real, we ﬁnd
+in the same way that
+Σ3 ≤ L[ℜ{F (−λ1 + iµ)} +
+3∑
+j=1
+ℜ{F (−λ1 + iµ(j))}] +f (0)εL
+and
+Σ2 ≤ −L[ℜ{F (iµ)} +
+3∑
+j=1
+ℜ{F (iµ(j))}] +f (0)(3φ + ε)L,
+providing thatµ1 ⁄= 0. In this case too, therefore (10.8) suﬃces for (10.6).
+We therefore have the task of verifying the inequality (10.8). We begin by
+disposing of largeµ. We write
+F (s) =
+∫ 2λ−1
+0
+e−sxf (x)dx,
+where
+f (x) = λ30 (32 − 40λ2x2 + 20λ3x3 − λ5x5),
+and integrate by parts to give
+F (s) = 16λ15 s−1 − 8λ33 s−3 + (4λ4 + 4λ4e−2s/λ)s−4
+−4λ6s−4
+∫ 2λ−1
+0
+xe−sxdx.
+When s = −λ1 + iµ we haveℜ(s−1) ≤ 0, and ℜ(s−3) ≥ 0, for µ ≥ λ1, so that
+ℜ(F (s)) ≤ 4λ4(e2 + 1)|s|−4 + 4λ6|s|−4
+∫ 2λ−1
+0
+xeλxdx
+= 8 λ4(e2 + 1)|s|−4. (10.9)
+On the other handℜ(F (iµ)) ≥ 0 and 16 f (0) = 8λ45 . It therefore follows that
+(10.8) holds ifµ ≥ λ1 and
+8λ4(e2 + 1)µ−4 ≤ 8λ45 ,
+whence µ ≥ 4 suﬃces.
+For the remaining range ofµ we observe that
+|F ′(s)| = |
+∫ 2λ−1
+0
+xe−sxf (x)dx|
+63
+PAGE 64
+≤
+∫ 2λ−1
+0
+xeλxf (x)dx
+= 1615λ (10.10)
+for −λ ≤ ℜ(s) ≤ 0, and
+|F ′(iµ)| ≤
+∫ 2λ−1
+0
+xf (x)dx = 1635λ , (10.11)
+as a calculation based on Lemma 7.2 shows. Consequently, if we evaluate
+M = max{ℜ[F (−λ1 + iµ) − 2F (iµ)] : (λ1, µ) ∈ G},
+where G is the grid
+G = {( mλN , nλN ) : 0≤ m ≤ N, 0 ≤ n ≤ 1 +4Nλ }
+we will have
+max
+0≤λ1≤λ, 0≤µ≤4
+ℜ{F (−λ1 + iµ) − 2F (iµ)} ≤ M + 1615 ·
+√
+2
+2N + 21635 · 12N
+≤ M + 54N .
+We takeN = 10 and computeM by performing numerical integrations at each
+of the grid points. The result is thatM ≤ 0, and since
+5
+40 < 16λ90 = 16 f (0),
+we see that the inequality (10.8) does indeed hold. We therefore deduce as
+follows.
+Lemma 10.2 Suppose that χ1χ2χ3 = χ0 and that eitherχ1 is complex orρ1
+is complex. Thenλ3 ≥ 67 − ε providing thatq is suﬃciently large.
+We turn now to the case in whichχ1χ2χ3 = χ0, and χ1 and ρ1 are real. We
+use an argument analogous to the above, but incorporating the fact thatφ = 14
+for real characters. We now ﬁnd that the condition
+ℜ{F (−λ1 + iµ) − F (iµ)} ≤ 724 f (0) (µ = µ2 + µ3) (10.12)
+suﬃces for (10.6), providing thatχ2 and χ3 are complex. This time the estimate
+(10.9) shows that (10.12) holds forµ ≥ 3.5. Using
+M = max{ℜ[F (−λ1 + iµ) − F (iµ)] : (λ1, µ) ∈ G},
+64
+PAGE 65
+where
+G = {( mλN , nλN ) : 0≤ m ≤ N, αNλ ≤ n ≤ 1 +3.5Nλ },
+we ﬁnd that
+ℜ{F (−λ1 + iµ) − F (iµ)} ≤ M + 1615 ·
+√
+2
+2N + 1635 · 12N
+≤ M + 1N
+by (10.10) and (10.11). Takingα = 1.25 and N = 20 we then calculate that
+M ≤ 0.199, so that (10.12) holds forµ ≥ 1.25.
+To handle smaller values ofµ, for which (10.12) may be false, we return to
+(10.3), and replaceβ1 by β2. Since λ′ ≥ 1.294 > 67 , by Lemma 8.4, only the zero
+ρ1 need be considered forχ1. We now ﬁnd that
+F (−λ2) − F (λ1 − λ2) − F (0) − F (λ3 − λ2) +T + (76 + ε)f (0) ≥ 0,
+where
+T = ℜ{−F (iµ) − 12 F (λ1 − λ2 + iµ) +12 F (−λ2 + iµ) − 748 f (0)},
+with µ = µ2 + µ3. However (10.8) shows that
+ℜ{−F (iµ) +12 F (−λ2 + iµ)} ≤ 112 f (0),
+while, in the usual way, we ﬁnd
+ℜ{F (λ1 − λ2 + iµ)} ≥ M − 56N (0 ≤ µ ≤ 1.25)
+for
+M = min{ℜ[F (−t + iµ)] : (t, µ) ∈ G},
+where
+G = {( mλN , nλN ) : 0≤ m ≤ N, 0 ≤ n ≤ 1 +1.25Nλ }.
+Taking N = 20 we obtainM ≥ 0.57 and hence
+ℜ{F (λ1 − λ2 + iµ)} ≥ 0.52 ≥ − 18 f (0) (0 ≤ µ ≤ 1.25).
+Thus T ≤ 0, so that
+F (−λ2) − F (λ1 − λ2) − F (0) − F (λ3 − λ2) +λ−1f (0) ≥ 0.
+65
+PAGE 66
+Since F (λ1 − λ2) ≥ F (0) and
+F (−λ2) − F (λ3 − λ2) =
+∫ 2λ−1
+0
+eλ2x(1 − e−λ3x)f (x)dx
+≤
+∫ 2λ−1
+0
+eλ3x(1 − e−λ3x)f (x)dx
+= F (−λ3) − F (0),
+we deduce that
+F (−λ3) − 3F (0) +λ−1f (0) ≥ 0.
+Now Lemma 7.5 yieldsF (−λ3) ≥ F (−λ), so thatλ3 ≥ λ in this case too.
+There remains the case in whichχ1χ2χ3 = χ0 with real charactersχj, and
+ρ1 real. Here we use the inequality (10.1) in conjunction with the Dirichlet
+series (8.4) corresponding to the polynomialP3(X). We takes = 1 +aL−1, and
+ﬁnd that
+P3( a + λ1a ) − P3(1) − P3( a + λ1a + λ2 ) − P3( a + λ1a + λ3 )
++ 12 {P ∗(µ2 + µ3) +P ∗(µ2 − µ3)} + (a + λ1)( 6φ2 + ε) ≥ 0, (10.13)
+with φ = 14 and
+P ∗(t) =ℜ{P3( a + λ1a + it ) − P3( a + λ1a + λ1 + it ) − P3( a + λ1a + λ2 + it ) − P3( a + λ1a + λ3 + it )}.
+here, for example, we have used the fact that
+χ1(n)χ2(n)n−iγ2 = χ3(n)n−iγ2
+produces terms
+ℜ{P3( a + λ1(s + iγ2 − ρ3)L ) +P3( a + λ1(s + iγ2 − ρ3)L )}
+≤ 12 ℜ{P3( a + λ1(s + iγ2 − ρ3)L ) +P3( a + λ1(s + iγ2 − ρ3)L )}
+if ρ3 ⁄= ρ3, and
+ℜ{P3( a + λ1(s + iγ2 − ρ3)L )} = 12 ℜ{P3( a + λ1(s + iγ2 − ρ3)L ) +P3( a + λ1(s + iγ2 − ρ3)L )}
+if ρ3 is real. This yields a contribution
+− 12 ℜ{P3( a + λ1a + λ3 + i(µ2 − µ3) )} − 12 ℜ{P3( a + λ1a + λ3 + i(µ2 + µ3) )}
+66
+PAGE 67
+to (10.13). The analysis leading to Lemma 8.3 shows thatP ∗(t) ≤ 0 providing
+that
+a−3 ≤ (a + λ1)−3 + (a + λ2)−3 + (a + λ3)−3.
+In this case we will have
+P3( a + λ1a ) − P3(1) − P3( a + λ1a + λ2 ) − P3( a + λ1a + λ3 ) + (a + λ1)( 34 + ε) ≥ 0. (10.14)
+Assuming that λ3 ≤ λ = 67 , we takea = 3λ, so that
+(a + λ1)−3 + (a + λ2)−3 + (a + λ3)−3 ≥ 3(4λ)−3 ≥ (3λ)−3.
+Thus (10.14) holds, whence
+P3( a + λ1a ) − P3(1) − 2P3( a + λ1a + λ ) + (a + λ1)( 34 + ε) ≥ 0.
+We write, temporarily,λ1 = δλ, so that 0≤ δ ≤ 1, and
+P3( 3 +δ3 ) − 83 − 2P3( 3 +δ4 ) + (3 +δ)( 914 + ε) ≥ 0.
+This may be re-written as
+A(3 +δ) +B(3 +δ)2 + C(3 +δ)3 ≥ 83
+with
+A = 13 − 2 · 14 + 914 + ε > 0,
+B = 19 − 2 · 116 < 0,
+C = 23 ( 127 − 2 · 164 ) > 0.
+Since 0≤ δ ≤ 1, we have
+A(3 +δ) +B(3 +δ)2 + C(3 +δ)3 ≤ 4A + 9B + 64C
+= 91934536 + 4ε
+< 83 .
+This contradiction shows ﬁnally thatλ3 ≥ 67 in the present case too.
+We have now covered all possible cases, and we conclude as follows.
+Lemma 10.3 Let ε >0. Then if q is suﬃciently large we haveλ3 ≥ 67 − ε.
+67
+PAGE 68
+11 The Old Zero Density Estimate
+The zero density estimate used by Graham [11;(24)] takes the form
+N (λ) ≤ (1 +ε) 16718 e7λ/2 (q ≥ q(ε)), (11.1)
+where N (λ) is the number of distinct non-principal characters moduloq for
+which L(s, χ) has a zero in the regionσ ≥ 1 − L−1λ, |t| ≤ 1. We number the
+characters χ(1), χ(2), . . . , χ(N ), where N = N (λ), and for eachχ(k) we choose a
+corresponding zero ρ(k), and write
+ρ(k) = β(k) + iγ(k), β (k) = 1− L−1λ(k), γ (k) = L−1µ(k),
+in analogy to (6.2).
+At the time of Graham’s work only a weaker form of Burgess’s bound was
+available, corresponding toφ = 38 in Lemma 2.5. However it is a trivial matter
+to use φ = 13 instead, and hence to reduce the exponent72 in (11.1) to289 . We
+shall make a second minor change in Graham’s argument, producing a bound
+corresponding to
+N (λ) ≤ (1 +ε) 22544λ (e7λ/2 − e163λ/100) ( q ≥ q(ε)). (11.2)
+This is of comparable strength to (11.1).
+We shall also describe a more signiﬁcant modiﬁcation to Graham’s approach,
+which shows, in eﬀect that
+∑
+k≤N
+λ(k)/{exp( 7λ(k)
+2 ) − exp( 163λ(k)100 )} ≤ (1 +ε) 22544 (q ≥ q(ε)).
+Since the functionλ/{eAλ − eBλ} is decreasing withλ when A > B >0, our
+new bound obviously includes (11.2). Moreover we can takeN = N (λ) for any
+λ ≤ 13 log logL, and still have the same bound on the right.
+In fact there are two parameters at our disposal. Our result is as follows.
+Lemma 11.1 Let constantsε, c1, c2 > 0 be given, and deﬁne
+φ = max
+χ(mod q)
+φ(χ).
+Then if λ0 = 13 log logL, we have
+∑
+k≤N (λ0)
+λ(k)/{exp((4φ + 6c1 + 2c2)λ(k)) − exp((2φ + 4c1)λ(k))}
+≤ 2φ + 2c1 + c2
+4c1c2
++ ε, (11.3)
+68
+PAGE 69
+for q ≥ q(ε, c1, c2). In particular, takingφ ≤ 13 , and c1 = 110 , c2 = 14 , we have
+∑
+k≤N (λ0)
+λ(k)/{exp( 73λ(k)
+30 ) − exp( 16λ(k)15 )} ≤ 676 + ε, (11.4)
+and hence
+N (λ) ≤ (1 +ε) 676λ (e73λ/30 − e16λ/15), (11.5)
+for any λ ≤ 13 log logL, and q ≥ q(ε).
+The above choices forc1 and c2 are roughly optimal for our applications. A
+table of bounds forN (λ), derived from(11.5), is given as Table 12.
+For the proof we take parametersU = qu, V = qv, W = qw, and X = qx,
+with constant exponents 0< u < v,and w, x >0, to be speciﬁed later, and we
+deﬁne
+ψd =
+
+
+
+µ(d), 1 ≤ d ≤ U,
+µ(d) log V /dlog V /U, U ≤ d ≤ V,
+0, d ≥ V,
+(11.6)
+and
+θd =
+{
+µ(d) log W/dlog W , 1 ≤ d ≤ W,
+0, d ≥ W.
+(11.7)
+We takeχ = χ(k), ρ= ρ(k) and consider
+∞∑
+n=1
+(
+∑
+d|n
+ψd)(
+∑
+d|n
+θd)χ(n)n−ρe−n/X
+= 12πi ∫ 1+i∞1−i∞ L(s + ρ, χ)Γ(s)X sF (s + ρ)ds, (11.8)
+where
+F (s) =
+∑
+v≤V, w≤W
+ψvθwχ([v, w])[v, w]−s.
+(Here [v, w] denotes the least common multiple ofv and w.) We move the line
+of integration toℜs = 1 − β − 1k , where β = ℜρ, and k is a positive integer
+constant which we shall specify in due course. According to Lemma 2.5 we have
+L(s + ρ, χ) ≪k qφ/k+1/k2 (1 +|t|).
+Here we have chosenε = (2k2)−1. Moreover we have Γ(s) ≪ e−|t| and
+F (s + ρ) ≪
+∑
+v,w
+[v, w]−1+1/k ≪ ∑
+n≤V W
+n−1+1/kd(n)2 ≪ (V W)1/kL2.
+69
+PAGE 70
+λ N (λ) λ N (λ)
+0.800 65 1.425 215
+0.825 68 1.450 226
+0.850 71 1.475 237
+0.875 74 1.500 249
+0.900 78 1.525 262
+0.925 82 1.550 275
+0.950 86 1.575 289
+0.975 90 1.600 304
+1.000 94 1.625 319
+1.025 99 1.650 335
+1.050 104 1.675 352
+1.075 109 1.700 370
+1.100 114 1.725 389
+1.125 120 1.750 409
+1.150 126 1.775 430
+1.175 132 1.800 452
+1.200 139 1.825 476
+1.225 145 1.850 500
+1.250 153 1.875 526
+1.275 160 1.900 553
+1.300 168 1.925 582
+1.325 177 1.950 612
+1.350 186 1.975 644
+1.375 195 2.000 678
+1.400 205
+Table 12: The Old Zero Density Bound
+70
+PAGE 71
+It follows that
+1
+2πi
+∫ 1−β−1/k+i∞
+1−β−1/k−i∞
+L(s + ρ, χ)Γ(s)X sF (s + ρ)ds
+≪ (qφV W X−1)1/kq1/k2 L2X 1−β
+≪ (qφV W X−1)1/kq2/k2 ,
+since X = qx and 1− β ≪ L −1 log logL. On choosing
+2
+k < x− v − w − φ
+we deduce that
+∞∑
+n=1
+(
+∑
+d|n
+ψd)(
+∑
+d|n
+θd)χ(n)n−ρe−n/X = O(L−1) (11.9)
+providing that
+x > v+ w + φ. (11.10)
+According to (11.6) we have
+∑
+d|n
+ψd = 0 (2 ≤ n ≤ U ),
+whence
+∞∑
+n=1
+(
+∑
+d|n
+ψd)(
+∑
+d|n
+θd)χ(n)n−ρe−n/X
+= e−L2/U + ∞∑
+n=1
+(
+∑
+d|n
+ψd)(
+∑
+d|n
+θd)χ(n)n−ρ(e−n/X − e−nL2/U )
++O(
+∑
+n>U
+d2(n)e−nL2/U )
+= 1 +
+∞∑
+n=1
+(
+∑
+d|n
+ψd)(
+∑
+d|n
+θd)χ(n)n−ρ(e−n/X − e−nL2/U ) +O(L−1).
+In view of (11.9) we conclude that
+1 ≤ {1 +O(L−1)}|
+∞∑
+n=1
+(
+∑
+d|n
+ψd)(
+∑
+d|n
+θd)χ(n)n−ρ(e−n/X − e−nL2/U )|2.
+We now multiply by non-negative weightswχ for the various charactersχ(k),
+and sum to give
+∑
+χ
+wχ ≤ {1 +O(L−1)} ∑
+χ
+|
+∑
+n
+anχbn|2,
+71
+PAGE 72
+where
+anχ = w1/2χ (∑
+d|n
+θd)χ(n)n
+1
+2 −ρ(e−n/X − e−nL2/U )1/2, (11.11)
+and
+bn = (
+∑
+d|n
+ψd)n− 12 (e−n/X − e−nL2/U )1/2. (11.12)
+At this point we use the duality principle: if
+∑
+n
+|
+∑
+χ
+AnχCχ|2 ≤ B ∑
+χ
+|Cχ|2
+for all choices of the coeﬃcientsCχ, then
+∑
+χ
+|
+∑
+n
+AnχBn|2 ≤ B ∑
+n
+|Bn|2
+for all choices of theBn’s. In our case we will obtain
+∑
+χ
+wχ ≤ {1 +O(L−1)}B
+∞∑
+n=1
+(
+∑
+d|n
+ψd)2n−1(e−n/X − e−nL2/U ).
+Here we use Graham’s estimate [10; page 84], namely
+∑
+n≤N
+(
+∑
+d|n
+ψd)2 =
+
+
+
+1, 1 ≤ N ≤ U,
+N log(N/U )
+(log V /U)2 + O( N(log V /U)2 ), U ≤ N ≤ V,
+N
+log V /U+ O( N(log V /U)2 ), N ≥ V.
+(11.13)
+Now an easy summation by parts yields
+∞∑
+n=1
+(
+∑
+d|n
+ψd)2n−1(e−n/X − e−nL2/U ) = (1 +O(L−1)) 2x − u − v2(v − u) , (11.14)
+since, according to (11.10), we havex > v.
+It remains therefore to ﬁnd a boundB such that
+∑
+n
+|
+∑
+χ
+anχCχ|2 ≤ B ∑
+χ
+|Cχ|2. (11.15)
+If we expand the right hand side, the non-diagonal terms are of the form
+CχCχ′(wχwχ′ )1/2
+∞∑
+n=1
+(
+∑
+d|n
+θd)2χ(n)χ′(n)n1−ρ−ρ′(e−n/X − e−nL2/U ).
+72
+PAGE 73
+In analogy to our treatment of (11.8) we will have
+∞∑
+n=1
+(
+∑
+d|n
+θd)2χ(n)χ′(n)n1−ρ−ρ′(e−n/X − e−nL2/U )
+≪ (qφW 2U −1)1/kq2/k2
+for a suitable positive integer constantk. This will beO(L−1), providing that
+u >2w + φ (11.16)
+and k is chosen large enough. The non-diagonal terms therefore contribute
+≪ L −1(∑
+χ
+|Cχ|w1/2χ )2 ≪ L −1(∑
+χ
+|Cχ|2)(∑
+χ
+wχ)
+to (11.15)
+The typical diagonal term on the left of (11.15) is
+|Cχ|2wχ
+∞∑
+n=1
+(
+∑
+d|n
+θd)2χ0(n)n1−2β(e−n/X − e−nL2/U ).
+We now observe thatθd is the special case ofψd in which U = 1 andV = W.
+Hence Graham’s estimate (11.13) yields
+∑
+n≤N
+(
+∑
+d|n
+θd)2 =
+
+
+
+N log N
+(log W )2 + O( N(log W )2 ), 1 ≤ N ≤ W,
+N
+log W + O( N(log W )2 ), N ≥ W,
+so that
+∞∑
+n=1
+(
+∑
+d|n
+θd)2n1−2β(e−n/X − e−nL2/U )
+= {1 +O(L−1)} Γ(2 − 2β)log W (X 2−2β − ( UL2 )2−2β). (11.17)
+Here we have used the conditionu > w(see (11.16)). Since
+U 2−2β(1 − β)L ≪ X 2−2β − U 2−2β
+we ﬁnd that
+X 2−2β − ( UL2 )2−2β = X 2−2β − U 2−2β(1 +O((1 − β) logL))
+= {1 +O(L−1 log L)}(X 2−2β − U 2−2β).
+73
+PAGE 74
+Moreover we have
+Γ(2 − 2β) ={1 +O(L−1 log logL)} 12 − 2β ,
+since β = 1 +O(L−1 log logL). It follows that (11.17) is
+{1 +O(L−1 log L)} X 2−2β − U 2−2β
+(2 − 2β)Lw .
+We therefore take
+wχ = (2 − 2β)LwX 2−2β − U 2−2β
+and conclude that
+B = 1 +O(L−1 ∑ wχ) +O(L−1 log L)
+is an admissable choice.
+We now deduce that
+∑
+wχ ≤ { 1 +O(L−1 log L)}{1 +O(L−1 ∑ wχ)} 2x − u − v2(v − u)
+= {1 +O(L−1 log L)} 2x − u − v2(v − u) + O(L−1 ∑ wχ),
+and hence ∑
+wχ ≤ {1 +O(L−1 log L)} 2x − u − v2(v − u) . (11.18)
+It remains therefore to choose the constantsu, v, w, x,subject to the conditions
+0 < u < v; w, x >0; x > v+ w + φ and u >2w + φ. We wish to maximize
+w(v − u)
+2x − u − v {X 2−2β − U 2−2β}−1 (11.19)
+subject to these constraints. We writeu = φ + 2c1, v= u + c2 with c1, c2 > 0.
+The expression (11.19) is decreasing with respect tox, and we therefore choose
+x = v + w + φ + ε. Then (11.19) becomes
+wc2
+c2 + 2w + 2φ + 2ε U 2β−2{exp[(2 − 2β)(c2 + w + φ + ε)] − 1}−1,
+which is decreasing with respect toc1. We therefore takec1 = w + ε. Feeding
+the values v = φ + 2c1 + c2, u = φ + 2c1, w = c1 − ε, x = 2φ + 3c1 + c2 into
+(11.18) then produces (11.3), with a new value forε.
+We remark in conclusion that the choicec1 = c2 = ε in Lemma 11.1 yields
+a bound
+N (λ) ≪ q(4φ+8ε)λ (λ ≤ 13 log logL), (11.20)
+74
+PAGE 75
+which is distinctly sharper than the estimateO(q(2+ε)λ) which follows from
+Jutila’s zero-density theorem [21; Theorem 1]
+∑
+χ(mod q)
+N (σ, T, χ) ≪ (qT )(2+ε)(1−σ) (T ≥ 1, 45 ≤ σ ≤ 1).
+However (11.20) holds for a very restricted range ofλ.
+We also remark that the conditionλ ≤ λ0 in (11.5) may be dropped, in
+view of the bound (1.4). This impliesN (λ) ≪ q(72/30+ε)λ, so that (11.5) holds
+automatically for λ ≥ λ0. Similarly, in (11.4), the contribution from zeros with
+λ(k) ≥ λ0 is o(1). We state this formally.
+Lemma 11.2 The estimate (11.4) holds when summed over all non-principal
+characters moduloq.
+75
+PAGE 76
+12 A New Zero Density Estimate
+In this section we give a new type of zero density estimate, which is non-trivial
+only forσ = 1 +O(L−1), but is sharper than Lemma 11.1 whenσ is close to 1.
+The argument is more closely related to that of§§6–10 than to that of§11.
+We adopt the notation of§11, but we restrictλ to the range 0≤ λ ≤ 2. It
+follows from the conventions of§6 that all zerosρ, of any L-function to modulus
+q, satisfy either |γ| ≥ 10 orβ ≤ 1 − L−1λ1. We therefore have
+K(β1 + iγ(j), χ(j)) ≤ −L F (λ(j) − λ1) +f (0)( φ2 + ε)L
+≤ −L F (λ − λ1) +f (0)( φ2 + ε)L,
+whence
+LN {F (λ − λ1) − f (0)( φ2 + ε)}
+≤ −
+∑
+j≤N
+K(β1 + iγ(j), χ(j))
+= −
+∞∑
+n=1
+Λ(n)n−β1 f (L−1 log n)ℜ{ ∑
+j≤N
+χ(j)n−iγ(j)}
+≤
+∞∑
+n=1
+Λ(n)n−β1f (L−1 log n)| ∑
+j≤N
+χ(j)n−iγ(j)|.
+We shall suppose that
+F (λ − λ1) ≥ f (0)( φ2 + ε).
+Then, on applying Cauchy’s inequality, we ﬁnd that
+L2N 2{F (λ − λ1) − f (0)( φ2 + ε)}2 ≤ Σ1Σ2,
+with
+Σ1 =
+∞∑
+n=1
+Λ(n)n−β1 f (L−1 log n) =K(β1, χ0)
+and
+Σ2 =
+∞∑
+n=1
+Λ(n)n−β1f (L−1 log n)| ∑
+j≤N
+χ(j)n−iγ(j)|2
+=
+∑
+j,k≤N
+K(β1 + iγ(j) − iγ(k), χ(j)χ(k)).
+76
+PAGE 77
+The terms in Σ2 with j = k are just
+K(β1, χ0) ≤ LF (−λ1) +f (0)εL,
+by Lemma 5.3, while the remaining terms have
+K(β1 + iγ(j) − iγ(k), χ(j)χ(k)) ≤ f (0)( φ2 + ε)L.
+On choosing a new value forε, we conclude that
+N 2{F (λ − λ1) − φ2 f (0)}2 ≤ F (−λ1){N F(−λ1) + (N 2 − N ) φ2 f (0)} + ε,
+and hence that
+N {[F (λ − λ1) − φ2 f (0)]2 − F (−λ1) φ2 f (0)}
+≤ F (−λ1)[F (−λ1) − φ2 f (0)] +ε,
+for suﬃciently largeq. We therefore have the following.
+Lemma 12.1 Let ε >0 and 0 ≤ λ ≤ 2. Suppose that
+F (λ − λ1) > f(0)/6
+and
+(F (λ − λ1) − f (0)/6)2 > F(−λ1)f (0)/6.
+Then
+N (λ) ≤ F (−λ1)[F (−λ1) − f (0)/6][F (λ − λ1) − f (0)/6]2 − F (−λ1)f (0)/6 + ε (12.1)
+for q ≥ q(f, ε).
+We shall apply this using the functions from Lemma 7.1, given in terms of
+θ and ˆλ, say. The optimal choices are very close to
+θ = 12 λ − 16 λ1 + 1.7, ˆλ = λ.
+A table of bounds forN (λ) obtained from these values is given as Table 13. One
+sees that the bound is worse than that produced by Lemma 11.1 (see Table 12)
+as soon asλ ≥ 1.1 in general, and forλ ≥ 1.225 when λ1 ≥ 0.348. However for
+smaller values ofλ the new estimate is substantially better. Indeed the results
+compare reasonably well with the boundN (λ) ≤ 4 for λ ≤ 0.857 implicit in
+Lemma 10.3.
+77
+PAGE 78
+λ1 = 0 λ1 = 0.348 λ1 = 0.4 λ1 = 0.44 λ1 = 0.5 λ1 = 0.58
+λ N (λ) N (λ) N (λ) N (λ) N (λ) N (λ)
+0.800 11 8 8 8 7 7
+0.825 12 9 9 8 8 8
+0.850 14 10 9 9 9 8
+0.875 16 11 10 10 9 9
+0.900 18 12 11 11 10 10
+0.925 21 13 12 12 11 11
+0.950 25 15 14 13 12 12
+0.975 30 16 15 15 14 13
+1.000 38 18 17 16 15 14
+1.025 49 21 19 18 17 15
+1.050 69 24 22 21 19 17
+1.075 113 28 26 24 22 19
+1.100 283 34 30 28 25 22
+1.125 ∞ 42 36 33 29 25
+1.150 54 45 40 35 29
+1.175 73 58 51 42 35
+1.200 111 81 67 54 42
+1.225 218 127 97 71 53
+1.250 2583 279 166 104 70
+1.275 ∞ ∞ 520 184 100
+1.300 ∞ 667 167
+1.325 ∞ 460
+1.350 ∞
+Table 13: The New Zero Density Estimate
+78
+PAGE 79
+13 A Weighted Sum Over Primesp ≡ a(mod q).
+In this section we takea and q coprime and investigate the sum
+Σ =
+∑
+p≡a(mod q)
+log p
+p f (L−1 log p),
+where the weightf (x) is deﬁned as
+f (x) =
+
+
+
+0, x ≤ L − 2K,
+x − (L − 2K), L − 2K ≤ x ≤ L − K,
+L − x, L − K ≤ x ≤ L,
+0, x ≥ L,
+and L, Kare constants, satisfying 0< 2K < L,which will be speciﬁed later.
+We modify Σ so as to include prime powers. Since
+∑
+n≥N
+′ 1
+n ≪ N −1/2(log N )−1,
+where ∑′ denotes restriction ton = pe (e ≥ 2), we ﬁnd that
+Σ =
+∑
+n≡a(mod q)
+Λ(n)
+n f (L−1 log n) +O(q−(L−2K)/2)
+= 1φ(q) ∑χ(mod q) χ(a) ∞∑n=1 Λ(n)n χ(n)f (L−1 log n) +O(q−(L−2K)/2).
+In the inner sum we replaceχ by the primitive characterχ∗ which induces it.
+The error in so doing is
+≪
+∑
+p|q
+∑
+pe≥qL−2K
+log p
+pe
+≪
+∑
+p|q
+log p
+qL−2K
+≪ L q−(L−2K).
+For χ ⁄= χ0 we have
+L−1
+∞∑
+n=1
+Λ(n)
+n χ∗(n)f (L−1 log n) = 12πi ∫ 2+i∞2−i∞ (− L′L (s, χ∗))F ((1 − s)L)ds,
+where
+F (z) =e−(L−2K)z( 1 − e−Kz
+z )2.
+79
+PAGE 80
+We shift the line of integration toℜs = − 12 , and use the bounds
+L′
+L (s, χ∗) ≪ log(q(1 +|s|)), F ((1 − s)L) ≪ q−3(L−2K)/2L−2|s|−2,
+whence
+1
+2πi
+∫ − 12 +i∞
+− 12 −i∞
+(− L′
+L (s, χ∗))F ((1 − s)L)ds ≪ L −1q−3(L−2K)/2.
+It follows that
+L−1
+∞∑
+n=1
+Λ(n)
+n χ∗(n)f (L−1 log n) =− ∑ρ F ((1 − ρ)L) +O(L−1q−3(L−2K)/2),
+the sum on the right being over non-trivial zeros ofL(s, χ∗). When χ = χ0, the
+character χ∗ is identically 1, and
+L−1
+∞∑
+n=1
+Λ(n)
+n f (L−1 log n) =F (0) +O(L−1),
+by partial summation. On comparing our various estimates we obtain
+L−1Σ = 1φ(q) {F (0) − ∑χ⁄=χ0 χ(a) ∑ρ F ((1 − ρ)L)}
++O(L−1q−(L−2K)/2) +O(q−(L−2K)) +O(L−1q−3(L−2K)/2)
++O(L−1φ(q)−1).
+We therefore conclude as follows.
+Lemma 13.1 Suppose thatL ≥ 2K + 2. Then, in the above notation, we have
+|L−1Σ − F (0)φ(q) | ≤ 1φ(q) { ∑χ⁄=χ0 ∑ρ |F ((1 − ρ)L)| + O(L−1)}.
+In order to estimate the sum over zeros, we shall begin by using the bound
+(1.4), which implies that
+∑
+χ(mod q)
+N (σ, T, χ) ≪ q3(1−σ)T 3/2 (T ≥ 1, 0 ≤ σ ≤ 1),
+since the zeros are symmetrically distributed aboutσ = 12 . Thus in any rectangle
+1 − m + 1L ≤ β ≤ 1 − mL , 12 nL−1 ≤ |γ| ≤ nL−1, (13.1)
+80
+PAGE 81
+(where n runs over powers of 2), there are
+≪ e3m(1 +nL−1)3/2
+zeros, each of which has
+F ((1 − ρ)L) ≪ e−(L−2K)mn−2.
+If we sum over all rectangles (13.1) for which max(m, n) ≥ R we obtain a total
+O(R−2), providing thatL >2K + 3 and 1≤ R ≤ L. We now have
+Lemma 13.2 Let ε > 0 be given, and suppose thatL > 2K + 3. Then there
+exists an R = R(ε), such that
+|L−1Σ − F (0)φ(q) | ≤ 1φ(q) {ε + ∑χ⁄=χ0 ∑ρ ′ |F ((1 − ρ)L)|}
+for suﬃciently largeq, where ∑′ counts zeros in the rectangle
+1 − L−1R ≤ β ≤ 1, |γ| ≤ L −1R.
+In order to handle the remaining zeros we shall employ Lemma 5.2 with the
+function
+f1(t) =
+{
+sinh(K − t)λ, 0 ≤ t ≤ K,
+0, t ≥ K,
+where 0< λ≤ R. This yields
+F1(z) =
+∫ ∞
+0
+e−ztf1(t)dt = 12 { eKλλ + z + e−Kλλ − z − 2λe−Kzλ2 − z2 }
+and
+ℜ{F1(it)} = λ2 eKλ
+⏐⏐⏐⏐ 1 − e−K(λ+it)λ + it ⏐⏐⏐⏐2 = λ2 eKλ |F2(λ + it)|.
+where
+F2(z) =e(L−2K)zF (z) = (1 − e−Kzz )2.
+Thus
+ℜ{F1(z)} ≥ λ2 eKλ |F2(λ + z)| (13.2)
+for ℜz = 0. Moreover F1(z) andF2(λ + z) tend uniformly to zero whenℜz ≥ 0
+and |z| → ∞ . It therefore follows from Lemma 4.1 that (13.2) holds forℜz ≥ 0.
+For a particular characterχ ⁄= χ0, suppose that L(s, χ) has no zeros in the
+rectangle 1− L−1λ < β≤ 1, |γ| ≤ 1. Then (13.2) yields
+∑
+ρ
+′ |F2((1 − ρ)L)| ≤ 2λ e−Kλ ∑ρ ′ ℜ{F1((s − ρ)L)},
+81
+PAGE 82
+with s = 1− L−1λ. Moreover, for anyη >0, Lemmas 5.2 and 5.3 imply that
+∑
+ρ
+′ ℜ{F1((s − ρ)L)} ≤ f1(0)( φ2 + η) − L−1
+∞∑
+n=1
+Λ(n)ℜ( χ(n)ns )f1(L−1 log n)
+≤ f1(0)( φ2 + η) +L−1
+∞∑
+n=1
+Λ(n) χ0(n)ns f1(L−1 log n)
+≤ f1(0)( φ2 + η) +F1((s − 1)L) +η
+for q ≥ q(η). We conclude as follows.
+Lemma 13.3 Let η >0 be given. Then
+∑
+ρ
+′ |F2((1 − ρ)L)| ≤ φ2 ( 1 − e−2Kλλ ) +2Kλ − 1 +e−2Kλ2λ2 + η (13.3)
+for q ≥ q(η). In particular, takingλ → 0, we obtain a boundφK + K 2 + η.
+When K = 1 we obtain a boundφ + 1 +η ≤ 1.333 . . . .This can be compared
+with the value 2.347 obtained by Chen [5; Lemma 6] for a certain subsum, using
+a quite diﬀerent method.
+82
+PAGE 83
+14 Proof of Theorem 6; Siegel Zeros
+We begin our proof of Theorem 6 by considering the case in whichλ1 < 0.348,
+so that, according to Lemma 9.5,ρ1 must be real and simple, andχ1 must be
+real. We remark at the outset that we may suppose thatλ1 ≫ 1, for otherwise
+our result follows from the work of Heath-Brown [14], as described in§1. We
+shall use Lemmas 13.2 and 13.3 withL = 4.9 andK = 0.25. Since Table 7 gives
+λ2 ≥ 1.42 when λ1 < 0.348 we may takeλ = 1.42 and φ = 13 for χ ⁄= χ1, and
+λ = 0 andφ = 14 for χ = χ1, giving bounds 0.10966 . . .and 0.125 respectively,
+in Lemma 13.3. We have to treatρ1 separately, and we therefore specify the
+numbering system in§11 so thatχ(1) = χ1,
+ℜ(ρ(1)) = max{ℜ(ρ) : L(ρ, χ1) = 0, |γ| ≤ 1, ρ⁄= ρ1},
+and
+ℜ(ρ(k)) = max{ℜ(ρ) : L(ρ, χ(k)) = 0, |γ| ≤ 1} (14.1)
+for all χ(k) ⁄= χ1. Now, if we know, from Lemmas 8.3 and 8.7, or from Tables
+2–7, thatλ(k) ≥ λ for allk, then
+∑
+χ⁄=χ0
+∑
+ρ⁄=ρ1
+′|F ((1 − ρ)L)| ≤ ∑
+χ(k)⁄=χ0
+e−(L−2K)λ(k) ∑
+ρ
+′|F2((1 − ρ)L)|
+≤ (0.10966 . . .)
+∑
+χ(k)⁄=χ0,χ1
+e−4.4λ(k) + (0.125)e−4.4λ(1)
+≤ (0.10966 . . .)
+∑
+k
+e−4.4λ(k) + (0.01533 . . .)e−4.4λ.
+We now observe that the function
+e−4.4t( e73t/30 − e16t/15
+t )
+is decreasing with respect tot, since 4.4 > 7330 > 1615 . Thus
+∑
+λ(k)≥λ
+e−4.4λ(k) ≤ e−4.4λ( e73λ/30 − e16λ/15
+λ )
+∑
+k
+λ(k)
+exp( 73λ(k)30 ) − exp( 16λ(k)15 )
+≤ 676 e−4.4λ( e73λ/30 − e16λ/15λ ) +ε,
+by Lemma 11.1. Since
+1 − e−t
+t ≤ 1
+for allt >0, we also have
+F ((1 − ρ1)L) = K 2( 1 − e−λ1Kλ1K )2e−(L−2K)λ1
+83
+PAGE 84
+≤ K 2e−(L−2K)λ1
+= 116 e−4.4λ1.
+Lemma 13.2 therefore implies the following.
+Lemma 14.1 Let λ1 < 0.348, and put λ = max(λ′, λ2). Suppose, in the nota-
+tion of §13, that L = 4.9 and K = 0.25. Then
+L−1Σ ≥ 1φ(q) { 116 (1 − e−4.4λ1) − (0.10966 . . .) 676 e−4.4λ( e73λ/30 − e16λ/15λ )
+−(0.01533 . . .)e−4.4λ − ε}
+for q ≥ q(ε).
+We wish to show that the expression on the right hand side above is positive
+for largeq. Since λ ≥ 1.42 we have
+(0.10966 . . .) 676 e−4.4λ( e73λ/30 − e16λ/15λ ) ≤ (0.10966 . . .) 676 · exp{( 7030 − 4.4)λ}1.42 ,
+and
+(0.01533 . . .)e−4.4λ ≤ (0.01533 . . .) exp{− 7330 1.42} exp{( 7330 − 4.4)λ}.
+Together these total at most
+(0.86291 . . .) exp{( 7330 − 4.4)λ} ≤ (0.86291 . . .)e−(1.966...)λ.
+However Lemmas 8.3 and 8.7 yield
+λ ≥ ( 1211 − ε) log 1λ1 ,
+and 1211 × 1.966 . . . >2, so that Lemma 14.1 implies
+L−1Σ ≥ 1φ(q) { 116 (1 − e−4.4λ1 ) − (0.86291 . . .)λ21}.
+Since
+1 − e−x ≥ x − x2
+2 , (x ≥ 0),
+we therefore obtain
+L−1Σ ≥ 1φ(q) { 4.416 λ1 − (4.4)232 λ21 − (0.86291 . . .)λ21}
+= (1.46791 . . .)φ(q) λ1{0.18734 . . .− λ1},
+84
+PAGE 85
+so that Σ> 0 wheneverλ1 ≤ 0.187, providing thatq is large enough.
+We break the remaining range into two subintervals [0 .187, 0.3] and
+[0.3, 0.348]. On the ﬁrst interval we haveλ ≥ 1.58, by Tables 3 and 7. Moreover,
+the lower bound in Lemma 14.1 is increasing with respect to bothλ1 and λ.
+Thus it suﬃces to check that one obtains a positive bound withλ1 = 0.187
+and λ = 1.58. Similarly to cover the range [0.3, 0.348] it suﬃces to check with
+λ1 = 0.3 andλ = 1.42. For each range a calculation shows that the lower bound
+obtained is indeed positive, and we conclude as follows.
+Lemma 14.2 When L = 4.9, K = 0.25 and λ1 < 0.348 we have Σ ≫ L /φ(q)
+for suﬃciently largeq.
+Thus Linnik’s constant may be taken as 4.9 in the ‘Siegel Zero’ case.
+85
+PAGE 86
+15 Proof of Theorem 6; Large Values ofλ1
+In this section we suppose thatλ1 ≥ 0.348. As before, the zeroρ1 will receive
+special treatment. However this time we number the characters using (14.1) for
+all k. For χ = χk with k ≥ 2, Lemma 13.3 yields
+K −2 ∑
+ρ
+′ |F ((1 − ρ)L)| ≤ e−(L−2K)λk K −2 ∑
+ρ
+′ |F2((1 − ρ)L)|
+≤ e−(L−2K)λk (B(λk) +η),
+where
+B(λ) = (1 − e−2Kλ
+6K 2λ ) +2Kλ − 1 +e−2Kλ2K 2λ2 .
+For χ = χ1 with χ1 complex, we obtain
+K −2 ∑
+ρ
+′ |F ((1 − ρ)L)|
+≤ K −2{e−(L−2K)λ1|F2((1 − ρ1)L)| + e−(L−2K)λ′ ∑
+ρ⁄=ρ1
+′ |F2((1 − ρ)L)|}
+= K −2{(e−(L−2K)λ1 − e−(L−2K)λ′)|F2((1 − ρ1)L)|
++e−(L−2K)λ′ ∑
+ρ
+′ |F2((1 − ρ)L)|}
+≤ K −2(e−(L−2K)λ1 − e−(L−2K)λ′ )F2(λ1) +e−(L−2K)λ′(B(λ1) +η)
+≤ e−(L−2K)λ1(B(λ1) +η)
+−(e−(L−2K)λ1 − e−(L−2K)λ′)(B(λ1) − K −2F2(λ1)).
+If χ1 is real andρ1 is also real we get the same result, but ifχ1 is real andρ1
+is complex we obtain
+e−(L−2K)λ1(B(λ1) +η) − (e−(L−2K)λ1 − e−(L−2K)λ′)(B(λ1) − 2K −2F2(λ1)).
+We therefore write
+A = A1 = (e−(L−2K)λ1 − e−(L−2K)λ′)(B(λ1) − K −2F2(λ1)),
+if χ1 is complex, orχ1 and ρ1 are real; and
+A = A2 = (e−(L−2K)λ1 − e−(L−2K)λ′)(B(λ1) − 2K −2F2(λ1)),
+if χ1 is real andρ1 is complex. If we now writen(χ) = 1 or 2 according asχ is
+real or complex, we obtain
+K −2 ∑
+χ⁄=χ0
+∑
+ρ
+′ |F ((1 − ρ)L)| ≤ ε + ∑
+k
+e−(L−2K)λ(k) B(λ(k)) − n(χ1)A. (15.1)
+86
+PAGE 87
+We shall compare the sum on the right with that occuring in Lemma 11.1.
+We put
+w(λ) =λ/{e73λ/30 − e16λ/15},
+so that ∑
+k
+w(λ(k)) ≤ 676 + ε. (15.2)
+For small values ofλ(k) the work of§12, and in particular the bounds given by
+Table 13, are more powerful than what is implied by Lemma 11.1. We therefore
+choose an appropriate constant Λ, and treat the casesλ(k) > Λ and λ(k) ≤ Λ
+separately. We begin by observing thate−(L−2K)λB(λ)/w(λ) is a decreasing
+function of λ when L − 2K > 7330 . To check this it suﬃces to show that each of
+the functions
+1 − e−x
+x , x − 1 +e−xx2 , and e−ax − e−bxx (0 < a < b)
+is decreasing. It follows that
+e−(L−2K)λ(k)B(λ(k)) ≤ e−(L−2K)ΛB(Λ)w(Λ)−1w(λ(k)) ( λ(k) > Λ),
+whence
+∑
+k
+e−(L−2K)λ(k)B(λ(k))
+≤ e−(L−2K)ΛB(Λ)w(Λ)−1 ∑
+λ(k)>Λ
+w(λ(k))
++
+∑
+λ(k)≤Λ
+e−(L−2K)λ(k)B(λ(k))
+= e−(L−2K)ΛB(Λ)w(Λ)−1 ∑
+k
+w(λ(k))
++
+∑
+λ(k)≤Λ
+{e−(L−2K)λ(k)B(λ(k)) − e−(L−2K)ΛB(Λ) w(λ(k))w(Λ) }.
+We now write
+C(λ) =e−(L−2K)λB(λ) − e−(L−2K)ΛB(Λ) w(λ)w(Λ) ,
+and we conclude from (15.1) and (15.2) that
+K −2 ∑
+χ⁄=χ0
+∑
+ρ
+′ |F ((1 − ρ)L)|
+≤ ε + 676 e−(L−2K)Λ B(Λ)w(Λ) + ∑
+λ(k)≤Λ
+C(λ(k)) − n(χ1)A, (15.3)
+87
+PAGE 88
+with a new value ofε. We may now observe that
+C(λ) =w(λ){e−(L−2K)λ B(λ)w(λ) − e−(L−2K)Λ B(Λ)w(Λ) },
+which is the product of two non-negative decreasing functions on [0, Λ], and so
+is itself non-negative and decreasing.
+To bound∑ C(λ(k)) we separate oﬀ the terms withλ(k) ≤ λ2, giving
+n(χ1)C(λ1) +n(χ2)C(λ2) +
+∑
+λ∗3 ≤λ(k)≤Λ
+C(λ(k)),
+where λ∗3 = min(λ3, Λ). To estimate the ﬁnal sum we shall use the bounds for
+N (λ) given by Table 13. We therefore write Λr = Λ− (0.025)r, and deﬁnes so
+that Λs+1 < λ∗3 ≤ Λs. Then
+∑
+λ∗3 ≤λ(k)≤Λ
+C(λ(k)) = ∑
+λ∗3 ≤λ(k)≤Λs
+C(λ(k)) +
+s−1∑
+r=0
+∑
+Λr+1<λ(k)≤Λr
+C(λ(k))
+≤ { N (Λs) − n(χ1) − n(χ2)}C(λ∗3)
++
+s−1∑
+r=0
+{N (Λr) − N (Λr+1)}C(Λr+1),
+since C(λ) is decreasing. Abel’s identity now shows that the above bound is
+−(n(χ1) +n(χ2))C(λ∗3) +N (Λs){C(λ∗3) − C(Λs)}
++
+s−1∑
+r=0
+N (Λr){C(Λr+1) − C(Λr)},
+on recalling thatC(Λ0) = 0. Here we may replaceN (λ) by its upper bound,
+N0(λ), say, in Table 13. In order to do this we must observe thatC(λ∗3) ≥ C(Λs)
+and C(Λr+1) ≥ C(Λr). We then have
+∑
+λ∗3 ≤λ(k)≤Λ
+C(λ(k)) ≤ − (n(χ1) +n(χ2))C(λ∗3) +N0(Λs){C(λ∗3) − C(Λs)}
++
+s−1∑
+r=0
+N0(Λr){C(Λr+1) − C(Λr)}
+= {N0(Λs) − n(χ1) − n(χ2)}C(λ∗3)
++
+s−1∑
+r=0
+{N0(Λr) − N0(Λr+1)}C(Λr+1).
+88
+PAGE 89
+It now follows that
+∑
+λ(k)≤Λ
+C(λ(k))
+≤ n(χ1)C(λ1) +n(χ2)C(λ2) +{N0(Λs) − n(χ1) − n(χ2)}C(λ∗3)
++
+s−1∑
+r=0
+{N0(Λr) − N0(Λr+1)}C(Λr+1)
+= n(χ1){C(λ1) − C(λ∗3)} + n(χ2){C(λ2) − C(λ∗3)} + N0(Λs)C(λ∗3)
++
+s−1∑
+r=0
+{N0(Λr) − N0(Λr+1)}C(Λr+1).
+On comparing this with (15.3) we see thatn(χ2) may be replaced by 2, since
+C(λ2) ≥ C(λ∗3). Moreover, whenχ1 is real, we may replace the terms
+n(χ1)(C(λ1) − C(λ∗3) − A)
+by
+2(C(λ1) − C(λ∗3) − A1),
+with a loss
+T =
+{
+C(λ∗3) − C(λ1) +A1, ρ 1 real,
+C(λ∗3) − C(λ1) + 2A1 − A2, ρ 1 complex, (15.4)
+For χ1 complex we shall takeT = 0. We conclude as follows.
+Lemma 15.1 Let λ1 ≥ 0.384. Then, in the above notation, we have
+K −2 ∑
+χ⁄=χ0
+∑
+ρ
+′ |F ((1 − ρ)L)|
+≤ ε + 676 e−(L−2K)Λ B(Λ)w(Λ) + 2(C(λ1) − A) + 2C(λ2)
++{N0(Λs) − 4}C(λ∗3) +
+s−1∑
+r=0
+{N0(Λr) − N0(Λr+1)}C(Λr+1) +T,
+where T is given by (15.4).
+We now calculate the right hand side above, takingL = 5.5 and K = 0.3.
+For the range 0.348 ≤ λ1 ≤ 0.4 we use the bounds forN0(Λr) given in the
+second column of Table 13. We take Λ = 1.2, since a comparison with Table
+12 shows that (12.1) is superior forλ ≥ 1.2. When 0.348 ≤ λ1 ≤ 0.36 we use
+the estimates λ′ ≥ 1.309, λ2 ≥ 0.903 and λ∗3 ≥ 1.2 given by Tables 8,10 and 9
+89
+PAGE 90
+respectively. To handle the termT we may observe that the caseχ1 real, ρ1
+complex, arises only forλ1 ≥ 0.5, by Lemma 9.5. We ﬁnd that
+2(C(λ1) − A) ≤ 0.2874 . . . (15.5)
+2C(λ2) ≤ 0.02504 . . . (15.6)
+{N0(Λs) − 4}C(λ∗3) +
+s−1∑
+r=0
+{N0(Λr) − N0(Λr+1)}C(Λr+1) = 0 (15.7)
+67
+6 e−(L−2K)Λ B(Λ)w(Λ) ≤ 0.6178 . . . (15.8)
+T ≤ − 0.1437 . . .(for χ1 real). (15.9)
+The ﬁrst four of these may be thought of as the contributions from, respectively:-
+χ1 (and χ1); χ2 (and χ2); χj (and χj) with j ≥ 3 and λj ≤ Λ; and the rest.
+Here the total is at most 0.9304 . . . <1, so that
+Σ ≫ Lφ(q) (15.10)
+in this case.
+When 0.36 ≤ λ1 ≤ 0.38 we use the boundsλ′ ≥ 1.25, λ2 ≥ 0.887, λ3 ≥ 1.181
+from Tables 8,10 and 9, and we obtain a total contribution of at most 0.9465 . . . .
+Similarly for 0.38 ≤ λ1 ≤ 0.4 we obtain a total of at most 0.9804 . . . .Over
+the range [0.4, 0.44] we use the third column of Table 13, taking Λ = 1.225,
+and considering the cases 0.4 ≤ λ1 ≤ 0.42 and 0.42 ≤ λ1 ≤ 0.44 sepa-
+rately. For the intervals 0.44 ≤ λ1 ≤ 0.5, 0.5 ≤ λ1 ≤ 0.58 and 0.58 ≤
+λ1 ≤ 0.6 we apply analogous arguments, taking Λ = 1.225, 1.25 and 1.3
+respectively, and splitting the ranges forλ1 into subintervals of length 0.02.
+(Note however that for 0.58 ≤ λ1 ≤ 0.6 we use the estimate λ3 ≥ 0.857
+given in Lemma 10.3, rather than the bound given in Table 9.) For exam-
+ple, when 0.48 ≤ λ1 ≤ 0.5, the ﬁgures corresponding to the bounds (15.5)–
+(15.9) are 0.1502 . . . ,0.0505 . . . ,0.2230 . . . ,0.5705 . . . ,and −0.0658 . . . ,with
+total 0.9943 . . .in the caseχ1 complex. For 0.58 ≤ λ1 ≤ 0.6 we ﬁnd thatT ≤ 0
+when χ1 is real, whether ρ1 is real or not. In fact T is largest (0.00757 . . .)
+on the interval [0.5, 0.52], while the remaining terms in Lemma 15.1 are largest
+(0.9908 . . .) on [0.56, 0.58]. Finally when λ1 ≥ 0.6, we may use the universal
+bounds λ′ ≥ 0.696, λ2 ≥ 0.702 and λ3 ≥ 0.857 of Table 8 and Lemmas 9.4 and
+10.3, to get ﬁgures 0.1336 . . . ,0.0975 . . . ,0.3111 . . .and 0.4493 . . .for (15.5)–
+(15.8), with total 0.9917 . . . .In this range too we haveT ≤ 0 in every case. We
+have now veriﬁed that (15.10) holds wheneverλ1 ≥ 0.348. This completes the
+proof of Theorem 6.
+90
+PAGE 91
+16 Small Improvements
+There are quite a number of places where the foregoing arguments could be
+subject to small improvements. The purpose of this ﬁnal section is to mention
+some of these.
+1) As has been observed, our description of the functionsf and F of §7 as
+“optimal” leaves something to be desired. It should in principle be possible to
+optimize, say
+(F (−λ1) − F (λ2 − λ1) − F (0))/f (0).
+One would be lead to a diﬀerential equation of order 4 in place of (7.10). The
+solution of this would lead to functionsf which should be optimal in this wider
+setting.
+2) It will be apparent from the work of§10, and in particular our treatment
+of (10.8) and (10.12), that similar arguments might be tried in each case where
+we have used the polynomialP3 in place of a functionf. For example, in the
+proof of Lemma 9.5 for the caseh = 4, one would consider the same functionF
+as one uses forh = 5, and investigate
+max
+t∈R
+ℜ{1250F (−λ1 + it) − 6000F (it)}.
+3) Another technique applicable at a number of points hinges on the fact that
+the functions f in Lemma 5.2 which occur in practice are positive on a range
+strictly larger than [0, 1]. Indeed, when one uses the “polynomial method” of
+§4, the corresponding functions are positive throughout [0, ∞). The signiﬁcance
+of the constant 1 is that we apply the Brun-Titchmarsh Theorem in the form
+π(x; q, a) ≪ xφ(q) log(x/q) (16.1)
+for x ≥ 2q. This is non-trivial over at least part of the range in whichf is strictly
+positive.
+We illustrate the method in connection with Lemma 6.2, and suppose for
+simplicity that γ1 = γ2 = 0. Moreover we shall prove only very weak bounds.
+However this should be enough to indicate that some improvement, albeit a
+small one, is possible.
+From (16.1), and from our hypothesis about the functionf, it follows that
+there are constantsc1 > c2 > 1 and c3, c4 > 0 such thatf (x) ≥ c3 on [c2, c1],
+and
+π(x; q, a) ≤ c4
+x
+φ(q) logx , for x ≥ qc2 .
+Since γ1 = γ2 = 0 the inequality (6.3) may be strengthened to yield
+{χ0(n) +ℜ(χ(n)n−iγ1)}{χ0(n) +ℜ(χ2(n)n−iγ2 )} ≥ (1 − cos θ)2χ0(n),
+91
+PAGE 92
+except when argχ1(n) or argχ2(n) lies in the interval [π−θ, π+θ]. Thus, instead
+of merely taking 0 on the right in (6.4), we may put
+c3(1 − cos θ)2{Σ(0) − Σ(1)}Λ(n)n−β1.
+Here Σ(0) runs over integersn in the range
+qc2 ≤ n ≤ qc1 ,
+subject to (q, n) = 1, whereas Σ(1) runs over the samen but restricted to those
+residue classes for which either argχ1(n) or argχ2(n) is in [π − θ, π+ θ].
+Our aim is to show that
+{Σ(0) − Σ(1)}Λ(n)n−β1 ≫ L, (16.2)
+if θ is chosen to be a suitably small constant. Such an inequality automatically
+leads to an improvement in any application of Lemma 6.2. We may of course
+assume thatβ1 = 1 +O(L−1), whence
+n−β1 ≫ n−1 (16.3)
+for the range ofn in question. Moreover we have
+Σ(0)Λ(n)n−1 ∼ (c1 − c2)L (16.4)
+independently of θ. It therefore remains to bound
+Σ(1)Λ(n)n−1.
+We shall assume for simplicity that bothχ1 and χ2 have large order. There
+are then at mostθφ(q) residue classes moduloq occuring in the sum Σ(1). For
+each such class (16.1) yields
+∑
+n≡a(mod q)
+(1) Λ(n)
+n = ( π(qc1 ; q, a) − π(qc2; q, a)) log qc1qc1
++
+∫ qc1
+qc2
+(π(x; q, a) − π(qc2; q, a)) log x − 1x2 dx + O(φ(q)−1)
+≤
+∫ qc1
+qc2
+π(x; q, a) log xx2 dx + O(φ(q)−1)
+≤ c4
+φ(q)
+∫ qc1
+qc2
+dx
+x + O(φ(q)−1)
+= c4(c1 − c2)Lφ(q) + O(φ(q)−1),
+92
+PAGE 93
+by partial summation. It now follows that
+Σ(1) Λ(n)n ≤ θc4(c1 − c2)L + O(1).
+We may therefore use (16.3) and (16.4) to deduce (16.2), on takingθ = 1/(2c4),
+say.
+4) An improvement can be made in§8, when one is estimatingλ2 in the case
+in whichφ(χ2) = 13 . This is done by sharpening the boundψ ≤ 1124 to ψ ≤ 97216 .
+Suppose that q = ∏ pe, and let
+q1 =
+∏
+p|q
+p, v =
+∏
+pe‖q, e≥3
+pe, q 2 = v3q.
+It is the apparent from the work of§2, and from Lemma 2.3 in particular, that
+the bound on the right of (2.5) may be replaced by
+q
+1
+4 (1−σ)(1+k−1)+ε
+1 (1 +|t|)
+for χ real, and either
+q
+1
+3 (1−σ)(1+k−1)+ε(1 +|t|)
+or
+q
+1
+4 (1−σ)(1+k−1)+ε
+2 (1 +|t|)
+in general. Thus we may estimateψ as
+1
+8 · log q1log q + min(13 , 14 · log q2log q ).
+If q2 ≥ q4/3 we use the inequality
+27 ≤
+{
+25e + 18e9 , e = 1, 2,
+25e + 18(e9 − e), e ≥ 3,
+whence
+q271 ≤ q25( q1/9v )18 = q25( q4/3q2 )6 ≤ q25.
+In this case we have
+ψ ≤ 18 · 2527 + 13 = 97216 .
+On the other hand, ifq2 ≤ q4/3, we use the inequalities
+27 ≤ 43e + 144(− e9 ), e = 1, 2,
+27(1 + 6e) ≤ 43e + 144(e − e9 ), e ≥ 3,
+93
+PAGE 94
+whence
+(q1q22)27 = (q1v6)27q54 ≤ q43( vq1/9 )144q54 = q97( q2q4/3 )48 ≤ q97.
+In this case therefore we also have
+ψ ≤ 18 · log q1q22log q ≤ 18 · 9727 = 97216 ,
+as required.
+5) We can improve on Lemmas 9.2 and 9.3 if we impose further restrictions
+on χj. Thus, in Lemma 9.2 for example, we may replaceK(β1 + it, χ) in the
+proof byK(β∗ + it, χ), where
+β∗ = 1− L−1 min(λ′, λ2).
+This requires that none ofχ1χj, χ1χj, χ21χj, χ21 or χ12χj should equal any of
+χ0, χ1 or χ1. If χ1 has order 4 or more this means that
+χj ⁄= χ21, χ12, χ31, or χ13.
+Thus at least one ofχ2, χ3 or χ4 is admissable, and we obtain a bound forλ4.
+6) It is possible to strengthen the argument of§11 by replacingbn in (11.12)
+by
+b′n =
+{ bn, if ∑d|n θd ⁄= 0,
+0, otherwise.
+This results in an improvement in (11.14) of
+∞∑
+n=1
+′(∑
+d|n
+ψd)2n−1(e−n/X − e−nL2/U ), (16.5)
+where Σ′ indicates the condition
+∑
+d|n
+θd = 0. (16.6)
+To demonstrate that a saving is indeed achieved, we restrict attention to
+integers n = p1p2p3 where thepi are primes in the ranges
+W 1/3 < p1 < W2/5 < p2 < W1/2, U W −1/3 < p3 < U W−1/4.
+Note that the choice of parameters made in practice ensures thatp3 > W and
+that p1p2p3 < V < X.We now ﬁnd from the deﬁnitions (11.6) and (11.7) that
+(16.6) holds and that
+∑
+d|n
+ψd = log U/p3log V /U ≫ 1.
+94
+PAGE 95
+Since
+e−n/X − e−nL2/U ≫ 1
+for our values ofn, the contribution to (16.5) is therefore
+≫
+∑
+(p1p2p3)−1 ≫ (∑ p−11 )(∑ p−12 )(∑ p−13 )
+≫ 1,
+as required.
+7) A second way of improving the argument of§11 uses a rather better
+choice of the coeﬃcientsanχ and bn in (11.11) and (11.12). We use a continuous
+monotonic function w(x) satisfying 1≪ w(x) ≪ 1, and we replaceanχ and bn
+by
+w(L−1 log n)anχ, w (L−1 log n)−1bn,
+respectively. Instead of (11.14) we now have
+∞∑
+n=1
+w(L−1 log n)−2(∑
+d|n
+ψd)2n−1(e−n/X − e−nL2/U )
+= 1 +O(L−1)(v − u)2 ∫ xu w(t)−2 min(t − u, v− u)dt.
+The non-diagonal terms still make a negligible contribution to (11.15), while
+the typical diagonal term is now
+|Cχ|2wχ
+∞∑
+n=1
+w(L−1 log n)2(∑
+d|n
+θd)2χ0(n)n1−2β(e−n/X − e−nL2/U )
+= 1 +O(L−1 log L)w ∫ xu w(t)2e2L(1−β)tdt.
+In order to make the optimal choice of the functionw(t) we shall consider only
+zeros with β ≥ 1 − L−1λ. Taking wχ = 1 for the corresponding characters, we
+obtain
+N (λ) ≤ 1 +o(1)(v − u)2w {∫ xu w(t)−2 min(t − u, v− u)dt} {∫ xu w(t)2e2λtdt} .
+The optimal choice is now
+w(t) =e−λt/2{min(t − u, v− u)}1/4 (u ≤ t ≤ x),
+whence
+N (λ) ≤ 1 +o(1)(v − u)2w (∫ xu eλt{min(t − u, v− u)}1/2dt)2 .
+95
+PAGE 96
+Clearly this is better than one obtains from Lemma 11.1, corresponding to the
+non-optimal choicew(t) = 1. However it is not clear how to proceed if one hopes
+for an improvement on (11.3).
+8) We may extend the useful range of the argument in§12 by applying it to
+a subsetS of the set
+{χ(j) : 1 ≤ j ≤ N } = T,
+say, chosen as follows. We deleteχ1 and χ1 from T, and put one of the re-
+maining characters, ψ1 say, into S, along with its conjugate. We then delete
+ψ1χ1, ψ1χ1, ψ1χ1 and ψ1χ1, if present, fromT. A further character,ψ2 say, to-
+gether with its conjugate, is now transferred fromT to S, and any ofψ2χ1, ψ2χ1,
+ψ2χ1 and ψ2χ1 which are present inT are deleted. The process is continued,
+and eventually results in a setS for which
+3#S + 2≥ N, (16.7)
+and such thatψψ ′ ⁄= χ1 or χ1 for ψ, ψ′ ∈ S. In analogy with Lemma 12.1 we
+then deduce that
+#S ≤ F (−λ2)[F (−λ2) − f (0)/6][F (λ − λ2) − f (0)/6]2 − F (−λ2)f (0)/6 + ε. (16.8)
+If we know thatλ2 > λ1 we can use (16.7) and (16.8) to obtain non-trivial
+bounds for N (λ), for values ofλ beyond those achievable in Lemma 12.1.
+9) It would be nice to have a weighted version of Lemma 12.1, in the way that
+(11.4) is a weighted version of (11.5). Unfortunately, no neat way of achieving
+this seems available. The following argument however demonstrates that a little
+more can be squeezed out from the argument of§12. The reasoning there leads
+to
+{
+∑
+j≤N
+F (λ(j) − λ1) − N φ2 f (0)}2 ≤ F (−λ1)[F (−λ1) − φ2 f (0)] +ε.
+Thus eitherN (1) ≤ 4, say, or
+{(N − 5)F (λ − λ1) + 5F (1 − λ1) − N φ2 f (0)}2
+≤ F (−λ1)[F (−λ1) − φ2 f (0)] +ε.
+The latter inequality yields improved bounds forN (λ) relative to Lemma 12.1,
+as soon asλ >1. Both the above possibilities would lead to reduced estimates
+for Linnik’s constant.
+96
+PAGE 97
+References
+[1] D.A. Burgess, ‘On character sums and L-series,II’,Proc. London Math. Soc.
+(3), 13 (1963), 524-536.
+[2] D.A. Burgess, ‘The character sum estimate withr = 3’, J. London Math.
+Soc. (2), 33 (1986), 524-536.
+[3] J.-R. Chen, ‘On the least prime in an arithmetical progression’,Sci. Sinica,
+14 (1965), 1868-1871.
+[4] J.-R. Chen, ‘On the least prime in an arithmetical progression and theorems
+concerning the zeros of Dirichlet’s L-functions’,Sci. Sinica, 20 (1977), 529-
+562.
+[5] J.-R. Chen, ‘On the least prime in an arithmetical progression and two
+theorems concerning the zeros of Dirichlet’s L-functions (II)’,Sci. Sinica,
+22 (1979), 859-889.
+[6] J.-R. Chen, ‘The exceptional set of Goldbach numbers (II)’,Sci. Sinica, 26
+(1983), 714-731.
+[7] J.-R. Chen, and J.-M. Liu, ‘On the least prime in an arithmetical progres-
+sion (III) & (IV)’,Science in China, Ser. A, 32 (1989), 654-673 & 792-807.
+[8] H. Davenport,Multiplicative number theory(Markham, Chicago, 1967).
+[9] S.W. Graham, ‘Applications of sieve methods’,Ph.D. Thesis, Univ. Michi-
+gan, 1977.
+[10] S.W. Graham, ‘An asymptotic estimate related to Selberg’s sieve’,J. Num-
+ber Theory, 10 (1978), 83-94.
+[11] S.W. Graham, ‘On Linnik’s constant’,Acta Arith., 34 (1981), 163-179.
+[12] A. Granville, and C. Pomerance, ‘On the least prime in certain arithmetic
+progressions’, J. London Math. Soc.(2), 41 (1990), 193-200.
+[13] T.H. Gronwall, ‘Sur les s´ eries de Dirichlet correspondant ` a des charact` eres
+complexes’, Rendiconti di Palermo, 35 (1913), 145-159.
+[14] D.R. Heath-Brown, ‘Siegel zeros and the least prime in an arithmetic pro-
+gression’, Quart. J. Math. Oxford Ser.(2), 41 (1990), 405-418.
+[15] H. Heilbronn, ‘¨Uber den Primzahlsatz von Herrn Hoheisel’,Math. Zeit., 36
+(1933), 394-423.
+[16] C. Hooley, ‘The distribution of sequences in arithmetic progressions’,Proc.
+Int. Cong. Math., Vancouver, 1974, Vol.I, 357-364.
+97
+PAGE 98
+[17] M.N. Huxley, ‘Large values of Dirichlet polynomials, III’,Acta Arith., 26
+(1974), 435-444.
+[18] H. Iwaniec, ‘On zeros of Dirichlet’s L-series’,Inventiones Math., 23 (1974),
+97-104.
+[19] M. Jutila, ‘On two theorems of Linnik concerning the zeros of Dirichlet’s
+L-functions’, Ann. Acad. Sci. Fenn. Ser. A, 458 (1969), 32pp.
+[20] M. Jutila, ‘A new estimate for Linnik’s constant’,Ann. Acad. Sci. Fenn.
+Ser. A, 471 (1970), 8pp.
+[21] M. Jutila, ‘On Linnik’s constant’,Math. Scand., 41 (1977), 45-62.
+[22] S. Knapowski, ‘On Linnik’s theorem concerning exceptional L-zeros’,Publ.
+Math. Debrecen, 9 (1962), 168-178.
+[23] E. Landau, ‘ ¨Uber die Klassenzahl imagin¨ ar-quadratischer Zahlk¨ orper’,
+G¨ ottinger Nachrichten, (1918), 285-295.
+[24] Yu.V. Linnik, ‘On the least prime in an arithmetic progression. I. The basic
+theorem’, Rec. Math. (Mat. Sbornik) N.S., 15(57) (1944), 139-178.
+[25] Yu.V. Linnik, ‘On the least prime in an arithmetic progression. II. The
+Deuring-Heilbronn phenomenon’, Rec. Math. (Mat. Sbornik) N.S., 15(57)
+(1944), 347-368.
+[26] K.S. McCurley ‘Explicit zero-free regions for Dirichlet L-functions’, J.
+Number Theory, 19 (1984), 7-32.
+[27] R.J. Miech, ‘A number-theoretic constant’,Acta Arith., 15 (1969), 119-137.
+[28] Y. Motohashi, ‘On a density theorem of Linnik’,Proc. Japan Acad.51
+(1977), 815-817.
+[29] Y. Motohashi, ‘Primes in arithmetic progressions’,Inventiones Math., 44
+(1978), 163-178.
+[30] C.-D. Pan, ‘On the least prime in an arithmetical progression’,Sci. Record
+(N.S.), 1 (1957), 311-313.
+[31] C.-D. Pan, ‘On the least prime in an arithmetical progression’,Acta Sci.
+Natur. Univ. Pekinensis, 4 (1958), 1-34.
+[32] J. Pintz, ‘Elementary methods in the theory of L-functions, V. The theo-
+rems of Landau and Page’,Acta Arith., 32 (1977) 163-171.
+[33] C. Pomerance, ‘A note on the least prime in an arithmetic progression’,J.
+Number Theory, 12 (1980), 218-223.
+98
+PAGE 99
+[34] S.B. Stechkin, ‘Zeros of the Riemann zeta-function’,Math. Notes, 8 (1970),
+706-711.
+[35] E.C. Titchmarsh, ‘A divisor problem’,Rendiconti Palermo, 54 (1930), 414-
+429.
+[36] E.C. Titchmarsh,The theory of functions(Clarendon Press, Oxford, 19??).
+[37] E.C. Titchmarsh, The theory of the Riemann Zeta-function(Clarendon
+Press, Oxford, 1951).
+[38] P. Tur´ an, ‘On a density theorem of Yu.V. Linnik’,Publ. Math. Inst. Hungar.
+Acad., 6 (1961), 165-179.
+[39] P. Tur´ an, ‘On some recent results in the analytic theory of numbers’,Num-
+ber Theory Institute, 1969: Proc. Symp. Pure Math. XX, 359-374 (Amer.
+Math. Soc., Providence, RI, 1971).
+[40] W. Wang, ‘On the least prime in an arithmetic progression’,Acta Math.
+Sinica, 29 (1986), 826-836.
+99
