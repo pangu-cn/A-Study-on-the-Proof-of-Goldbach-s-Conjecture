@@ -162,7 +162,7 @@ python -O -m unittest discover -s tests -v
   $$A^2+C(2A+B)\le .86671^2+.0715(2\cdot.86671+1.74516)=.9999046941<.99991<1.$$
   按这些数值作为向外舍入上界，距阈值 $1$ 至少约 $9.53\times10^{-5}$；但上游 $c_i^*$、$\widetilde c_\nu$ 的定义和舍入方向尚未认证，故这里只能标为“印刷小数算术核验”。Case 7 本身也不能推出全体异常集结论。
 
-- **Case 8 的 $\varepsilon$ 注意事项（官方 HTML §9 (9.31)–(9.37)）**：若 Theorem G 的参数确实带有固定正 $\varepsilon$，则 (9.33) 的指数应为 $\alpha=(19/21)(12/11-\varepsilon)=76/77-19\varepsilon/21$，不能无条件把它写成 $76/77$；(9.34) 相应指数也含 $\varepsilon$。因此原文打印的无 $\varepsilon$ 幂次存在“省略参数/需解释”的表述风险，仅复算 $76/77$ 与 $11/7$ 不足以认证原链。Theorem G 的陈述允许固定正 $\varepsilon$，但要求 $q>q_0(T,\varepsilon)$，且相关 Corollary 1 适用条件继承 Theorem C/D 的导体阈值和字符乘积限制。取 $\varepsilon=10^{-4}$ 时 $\alpha=2279791/2310000$、$\beta=(11/7)(12/11-\varepsilon)=119989/70000$；若将 $10.4$、$2.87$（故 $29.848=2.87\cdot10.4$）视为仍有效的上界，则 $10.4\lambda_1^\alpha<.435$ 与 $29.848\lambda_1^\beta<5\lambda_1$ 可化为整数幂比较，已有任意精度整数计算通过。但 Theorem C (4.3) 仍有 $1+C\varepsilon$ 型因子，文中未给足够信息证明该微小 $\varepsilon$ 下原印刷 $10.4$ 仍是外向上界；$q_0(T(\varepsilon),\varepsilon)$、导体高度条件和参数兼容也未被项目核实。因此这是条件性算术修补，不是原链的严格认证。
+- **Case 8 的 $\varepsilon$ 注意事项（官方 HTML §9 (9.31)–(9.37)）**：若 Heath–Brown 的参数确实带有固定正 $\varepsilon$，则 (9.33) 的指数应为 $\alpha=(19/21)(12/11-\varepsilon)=76/77-19\varepsilon/21$，不能无条件把它写成 $76/77$；(9.34) 相应指数也含 $\varepsilon$。因此原文打印的无 $\varepsilon$ 幂次存在“省略参数/需解释”的表述风险，仅复算 $76/77$ 与 $11/7$ 不足以认证原链。Heath–Brown 的陈述允许固定正 $\varepsilon$，但要求 $q>q_0(T,\varepsilon)$，且相关 Corollary 1 适用条件继承 Theorem C/D 的导体阈值和字符乘积限制。取 $\varepsilon=10^{-4}$ 时 $\alpha=2279791/2310000$、$\beta=(11/7)(12/11-\varepsilon)=119989/70000$；若将 $10.4$、$2.87$（故 $29.848=2.87\cdot10.4$）视为仍有效的上界，则 $10.4\lambda_1^\alpha<.435$ 与 $29.848\lambda_1^\beta<5\lambda_1$ 可化为整数幂比较，已有任意精度整数计算通过。但 Theorem C (4.3) 仍有 $1+C\varepsilon$ 型因子，文中未给足够信息证明该微小 $\varepsilon$ 下原印刷 $10.4$ 仍是外向上界；$q_0(T(\varepsilon),\varepsilon)$、导体高度条件和参数兼容也未被项目核实。因此这是条件性算术修补，不是原链的严格认证。
   在 $0<\lambda_1\le .04$ 下，解析部分可独立验证：$g(y)=(1-e^{-y})/y=\int_0^1e^{-ty}dt$ 递减，且 $e^{.28}>1.28>1.25$，故 $(1-e^{-7\lambda_1})/\lambda_1>5$；再结合 $e^{-50\lambda_1/7}\le e^{-7\lambda_1}$ 得 $e^{-7\lambda_1}+5\lambda_1<1$。所以 Case 8 的小数/指数算术可在保留正 $\varepsilon$ 后作条件性修补，但这不是对上游输入的区间认证。
 
 - **Cases 1–6 汇总**：按印刷值，基值为 $0.96802180$，两项修正分别为 $0.01465568$ 与 $0.00043558$，总和 $0.98311306<.9832<.9903$。该算术与原文汇总相容，但存在一个需回查的排印/下标问题：原文 (9.25) 的数值使用 $0.0751-0.0722$，而 Lemma 6 (9.5) 的 $c_i^*$ 列表下标似不完全一致。另需核对 Lemma 6/7、Theorem I 及表格是否确实给出所需异常类数量和外向上界；当前组合只是条件性印刷算术，不是独立区间认证。
@@ -177,9 +177,9 @@ python -O -m unittest discover -s tests -v
 
 2. **Theorem B/零自由区分支（标准输入可补足）**：II §2 (2.16)–(2.18) 字面没有展开 Landau–Page 论证。设实际 $P\le X^a$、$a=\vartheta+2\varepsilon\le.44$；用标准 Landau–Page 结论：对 primitive conductor $q\le P$，至多一个简单实异常零落在 $\beta>1-c_L/\log P$ 中。取 $0<c_0<\min(h,c_L/a)$，则闭区间 $[1-c_0/\log X,1]$ 严格落在该异常带内；非异常分支无实零，若异常零落入此闭区间则它满足 $\beta>1-h/\log X$，且 $q\le P\le X^{.44}<X^{4/9-10^{-3}}$，故由 Theorem B 处理。Imprimitive 特征的零继承其 primitive inducing character，故覆盖所有模数 $r\le P$。所以分支完备性可由引用 Landau–Page 补链，但需列为外部输入，并在 (2.22) 的实际上端点验证 $\vartheta+2\varepsilon\le.44$；本项目未审该定理证明，也未核实能支持此统一 $q\le P$ 形式的具体原始/教材页码。正式依赖应明列 Landau–Page 统一 conductor 版本并补确切来源；不要把未核的 Davenport Ch.14 / Iwaniec–Kowalski Ch.5 页码或定理号列为证据。Pintz II (2.18) 是其文内零自由区结论，不是 Landau–Page 的完整展开。
 
-3. **Case 8 正 $\varepsilon$（条件性数值修补，尚非完整认证）**：Theorem G 允许固定正 $\varepsilon$，但要求 $q>q_0(T,\varepsilon)$；Corollary 1 的 $E_2=10.4$ 继承 Theorem C/D 条件，包括随 $\varepsilon$ 变化的导体阈值和字符乘积限制。且 Theorem C 的误差形式有 $(1+C\varepsilon)$，文中未给足够的 $C$ 或原始舍入余量来证明 $\varepsilon=10^{-4}$ 时 $10.4$ 仍是外向上界。若暂以 $10.4$、$2.87$ 为有效上界，则 $29.848=2.87\cdot10.4$，上述整数幂比较和单调性证明 Case 8 解析尾部成立；但这仍是条件性算术验证，不认证从零密度定理到这些常数的推导。定向计算给出的两支严格阈值为 $E_2<\min\{(87/200)25^\alpha,(500/287)25^{\beta-1}\}$，其中 $\beta-1=49989/70000$；两支数值分别约为 $10.426720220274$ 与 $17.353896738981$，故共同上限由第一支决定。尤其 α 支路为 $E_2<.435\cdot25^\alpha\approx10.42672022$；若实际误差可写成 $E_2=10.4(1+C\varepsilon)+\delta$，则还需 $10.4C\cdot10^{-4}+\delta<.435\cdot25^\alpha-10.4\approx0.02672022$，目前 $C,\delta$ 均未核实；若仅作代数阈值说明，需 $\delta<0.02672022027405142$ 且 $C<(0.02672022027405142-\delta)/0.00104$，特别在 $\delta=0$ 时 $C<25.69251949$，但原文未提供足以认证该条件的数值 $C$ 或舍入余量。可复核的有向幂次证书为：$\alpha>9869/10000$ 且 $25^{9869}87^{10000}>2080^{10000}$；$\beta>5/3$ 且 $25^8-3731^3=100651023734>0$，从而 $25^{\beta-1}>3731/625=29.848/5$。另有一个需单列的原文接口问题：官方 HTML 原始 MathML 中 Theorem G (4.15) 的零自由阈值明确为 $\Lambda(\lambda)=\min\{A=(12/11-\varepsilon)\log(1/\lambda),B=(1/3)\log\log\log q\}$，而 Case 8 (9.31) 使用 $\Lambda^*=\max\{A,3.96\}$。令 $c=12/11-\varepsilon>0$、$u=\log\log q$（需 $q>e^e$），则该 min cap 不活跃的充要条件为 $A\le B\iff u\ge\lambda_1^{-3c}\iff \lambda_1\ge(\log\log q)^{-1/(3c)}$。由于 $A=c\log(1/\lambda_1)$ 随 $\lambda_1\downarrow0$ 增大，正文的 $\lambda_1\le0.04$ 并不推出 $A\le3.96$，也不自动令 Theorem G 的 $B$-cap 不活跃。比如只作代数示意取 $c=1,\lambda_1=1/25$，临界量为 $u=25^3=15625$；这不是原文参数认证。更精确地，若已知输入仅是 Theorem G 下界 $\min(A,B)$ 与 Table 5 下界 $L=3.96$，组合只能给 $\max(\min(A,B),L)$；它等于所需 $\max(A,L)$ 当且仅当 $A\le L$ 或 $B\ge A$。证明分两类：若 $A\le L$，则两边均为 $L$；若 $A>L$，右边为 $A$，因 $L<A$，左边等于 $A$ 当且仅当 $\min(A,B)=A$，即 $B\ge A$。这对所有实数成立，不依赖数值近似；对 Case 8，$A\le L$ 不能由 $\lambda_1\le0.04$ 推出，原始 Heath–Brown (1992) PDF 已从 Oxford ORA 下载并作文本抽取（来源及 SHA-256 记录于本地 source note）。其 §8 Table 5（印刷页 46）表头为 $\lambda_1,\lambda,\lambda_2,(12/11)\log(1/\lambda_1)$；$\lambda_1=.04$ 行列出跨特征次零参数 $\lambda_2=3.96$ 与未修正的 $A_0=(12/11)\log25\approx3.511$。§6 的构造先消去 $L(s,\chi_1)$ 及其共轭的全部矩形内零，再选 $\rho_2$，所以实特征时 Table 5 的 $\lambda_2$ 不是同一 $L(s,\chi_1)$ 的次零；同特征次零 $\lambda'$ 由 Table 2 控制，$\lambda_1=.04$ 行给出 $\lambda'=7.06$。紧邻文字称 Table 5 按 Tables 1、2 同法计算，并说条件 $\lambda_2\le\lambda'$ 冗余（与 Table 2 比较）。这澄清了两张表的对象，但不自动闭合 Pintz (9.31) 的全体零点量词。§8 末还明确提醒这些估计未证明适用于“极小” $\lambda_1$，因为只考虑 rectangle (6.1) 中的零点。Table 2 的方法段明确把 $b=.04$ 作为 $0\le\lambda_1\le b$ 的区间上端，并在该行给同特征 $\lambda'=7.06$；Table 5 声称同法计算，故将其 .04 行读作对应区间界是有原文方法依据的推断，但表旁未像 Table 2 段落那样重述量词。更重要的是，Heath–Brown §8 末警告其估计不适用于“extremely small” $\lambda_1$，且所有界只针对其 rectangle (6.1) 中的 $\rho',\rho_2$。所以不得把 Table 5 的跨特征 $\lambda_2$ 混作同特征界，也不得从表行单独推出在 Pintz 的 $T,q$、矩形和 $q_0(T,\varepsilon)$ 条件下覆盖 Case 8 全部零点；仍需逐项核对对象与范围。尺度方面进一步核对 PDF 字体资源：Heath–Brown 记 $\mathcal L=\log q$，§6.1 的辅助高度整数是罗马体 $L$；抽取文本把二者都压成 `L`，但第 26 页相应 font resource 分别为 CMMI10 与 CMSY10，第 27 页 (6.2) 分母与显式公式中的 $\mathcal L^{-1}$ 同为 CMSY10。因此 $\lambda_i=(1-\beta_i)\mathcal L=(1-\beta_i)\log q$，与 Pintz (4.14) 归一化完全相同。此字形核对消除了归一化符号歧义，但其零点矩形/高度与 Pintz §4 将 $|\gamma|\le1$ 延至 $|\gamma|\le T$ 的应用仍须满足 $q>q_0(T,\varepsilon)$；仅归一化相同不足以完成集合迁移。这里已把“Table 5 完全未核”修正为“表行与对象已核、区间读法有方法依据，极小 $\lambda_1$ 与参数/高度接口待核”，不据此判原文错误。另做有限端点算术核对：Table 5 的相邻打印行差为 .04 行 $3.96-A_0(.03)=3.96-3.825=.135$，.03 行 $4.33-A_0(.02)=4.33-4.267=.063$，.02 行 $4.83-A_0(.015)=4.83-4.581=.249$，.015 行 $5.18-A_0(.01)=5.18-5.023=.157$，均按显示十进制严格为正，最小显示余量 .063。故**若**这些行按同方法确是对应上端点区间的 uniform lower bounds，且共同满足各自 $q$、矩形/高度条件，则在相邻区间 $(.03,.04]$、$(.02,.03]$、$(.015,.02]$、$(.01,.015]$ 的端点比较足以给出 $\lambda_2\ge(12/11-\varepsilon)\log(1/\lambda_1)$（因 $c=12/11-\varepsilon<12/11$，而 $\log(1/\lambda_1)$ 在这些区间上由左端最大控制）。.01 行的 $5.68$ 最多按此简单端点比较控制 $\lambda_1\ge e^{-5.68/(12/11)}=e^{-781/150}$；以正 Taylor 部分和几何尾余项作有理夹逼，严格核得 $27/5000<e^{-781/150}<11/2000$，即阈值在 .0054 与 .0055 之间；更小范围需额外界。此段是对打印小数的条件性有限比较，不验证连续表区间量词、舍入误差或 Pintz 的引用接口，不宣称完成 Case 8。另一方面，Case 7 表列范围 $[0.04,0.14)$ 与 Case 8 表列范围 $(0,0.06)$ 有重叠 $[0.04,0.06)$；Case 8 正文的 $\lambda_1\le0.04$ 与 Case 7 的范围拼接覆盖所有 $0<\lambda_1<0.14$，两正文范围交集仅为 $\{0.04\}$。因此当前发现不是 Case 7/8 的区间漏缝，而是 Case 8 的 min/max 零自由估计接口仍待核。新增有理数回归验证表列/正文区间端点、cap-inactive 阈值及 $\max(\min(A,B),L)=\max(A,L)$ 的充要次序条件；不验证任何零点估计。相关源为官方 II §4 (4.8)–(4.15)、§9 (9.31)–(9.37)。
+3. **Case 8 正 $\varepsilon$（条件性数值修补，尚非完整认证）**：Heath–Brown 允许固定正 $\varepsilon$，但要求 $q>q_0(T,\varepsilon)$；Corollary 1 的 $E_2=10.4$ 继承 Theorem C/D 条件，包括随 $\varepsilon$ 变化的导体阈值和字符乘积限制。且 Theorem C 的误差形式有 $(1+C\varepsilon)$，文中未给足够的 $C$ 或原始舍入余量来证明 $\varepsilon=10^{-4}$ 时 $10.4$ 仍是外向上界。若暂以 $10.4$、$2.87$ 为有效上界，则 $29.848=2.87\cdot10.4$，上述整数幂比较和单调性证明 Case 8 解析尾部成立；但这仍是条件性算术验证，不认证从零密度定理到这些常数的推导。定向计算给出的两支严格阈值为 $E_2<\min\{(87/200)25^\alpha,(500/287)25^{\beta-1}\}$，其中 $\beta-1=49989/70000$；两支数值分别约为 $10.426720220274$ 与 $17.353896738981$，故共同上限由第一支决定。尤其 α 支路为 $E_2<.435\cdot25^\alpha\approx10.42672022$；若实际误差可写成 $E_2=10.4(1+C\varepsilon)+\delta$，则还需 $10.4C\cdot10^{-4}+\delta<.435\cdot25^\alpha-10.4\approx0.02672022$，目前 $C,\delta$ 均未核实；若仅作代数阈值说明，需 $\delta<0.02672022027405142$ 且 $C<(0.02672022027405142-\delta)/0.00104$，特别在 $\delta=0$ 时 $C<25.69251949$，但原文未提供足以认证该条件的数值 $C$ 或舍入余量。可复核的有向幂次证书为：$\alpha>9869/10000$ 且 $25^{9869}87^{10000}>2080^{10000}$；$\beta>5/3$ 且 $25^8-3731^3=100651023734>0$，从而 $25^{\beta-1}>3731/625=29.848/5$。另有一个需单列的原文接口问题：官方 HTML 原始 MathML 中 Heath–Brown (4.15) 的零自由阈值明确为 $\Lambda(\lambda)=\min\{A=(12/11-\varepsilon)\log(1/\lambda),B=(1/3)\log\log\log q\}$，而 Case 8 (9.31) 使用 $\Lambda^*=\max\{A,3.96\}$。令 $c=12/11-\varepsilon>0$、$u=\log\log q$（需 $q>e^e$），则该 min cap 不活跃的充要条件为 $A\le B\iff u\ge\lambda_1^{-3c}\iff \lambda_1\ge(\log\log q)^{-1/(3c)}$。由于 $A=c\log(1/\lambda_1)$ 随 $\lambda_1\downarrow0$ 增大，正文的 $\lambda_1\le0.04$ 并不推出 $A\le3.96$，也不自动令 Heath–Brown 的 $B$-cap 不活跃。比如只作代数示意取 $c=1,\lambda_1=1/25$，临界量为 $u=25^3=15625$；这不是原文参数认证。更精确地，若已知输入仅是 Heath–Brown 下界 $\min(A,B)$ 与 Table 5 下界 $L=3.96$，组合只能给 $\max(\min(A,B),L)$；它等于所需 $\max(A,L)$ 当且仅当 $A\le L$ 或 $B\ge A$。证明分两类：若 $A\le L$，则两边均为 $L$；若 $A>L$，右边为 $A$，因 $L<A$，左边等于 $A$ 当且仅当 $\min(A,B)=A$，即 $B\ge A$。这对所有实数成立，不依赖数值近似；对 Case 8，$A\le L$ 不能由 $\lambda_1\le0.04$ 推出，原始 Heath–Brown (1992) PDF 已从 Oxford ORA 下载并作文本抽取（来源及 SHA-256 记录于本地 source note）。其 §8 Table 5（印刷页 46）表头为 $\lambda_1,\lambda,\lambda_2,(12/11)\log(1/\lambda_1)$；$\lambda_1=.04$ 行列出跨特征次零参数 $\lambda_2=3.96$ 与未修正的 $A_0=(12/11)\log25\approx3.511$。§6 的构造先消去 $L(s,\chi_1)$ 及其共轭的全部矩形内零，再选 $\rho_2$，所以实特征时 Table 5 的 $\lambda_2$ 不是同一 $L(s,\chi_1)$ 的次零；同特征次零 $\lambda'$ 由 Table 2 控制，$\lambda_1=.04$ 行给出 $\lambda'=7.06$。紧邻文字称 Table 5 按 Tables 1、2 同法计算，并说条件 $\lambda_2\le\lambda'$ 冗余（与 Table 2 比较）。这澄清了两张表的对象，但不自动闭合 Pintz (9.31) 的全体零点量词。§8 末还明确提醒这些估计未证明适用于“极小” $\lambda_1$，因为只考虑 rectangle (6.1) 中的零点。Table 2 的方法段明确把 $b=.04$ 作为 $0\le\lambda_1\le b$ 的区间上端，并在该行给同特征 $\lambda'=7.06$；Table 5 声称同法计算，故将其 .04 行读作对应区间界是有原文方法依据的推断，但表旁未像 Table 2 段落那样重述量词。更重要的是，Heath–Brown §8 末警告其估计不适用于“extremely small” $\lambda_1$，且所有界只针对其 rectangle (6.1) 中的 $\rho',\rho_2$。所以不得把 Table 5 的跨特征 $\lambda_2$ 混作同特征界，也不得从表行单独推出在 Pintz 的 $T,q$、矩形和 $q_0(T,\varepsilon)$ 条件下覆盖 Case 8 全部零点；仍需逐项核对对象与范围。尺度方面进一步核对 PDF 字体资源：Heath–Brown 记 $\mathcal L=\log q$，§6.1 的辅助高度整数是罗马体 $L$；抽取文本把二者都压成 `L`，但第 26 页相应 font resource 分别为 CMMI10 与 CMSY10，第 27 页 (6.2) 分母与显式公式中的 $\mathcal L^{-1}$ 同为 CMSY10。因此 $\lambda_i=(1-\beta_i)\mathcal L=(1-\beta_i)\log q$，与 Pintz (4.14) 归一化完全相同。此字形核对消除了归一化符号歧义，但其零点矩形/高度与 Pintz §4 将 $|\gamma|\le1$ 延至 $|\gamma|\le T$ 的应用仍须满足 $q>q_0(T,\varepsilon)$；仅归一化相同不足以完成集合迁移。这里已把“Table 5 完全未核”修正为“表行与对象已核、区间读法有方法依据，极小 $\lambda_1$ 与参数/高度接口待核”，不据此判原文错误。另做有限端点算术核对：Table 5 的相邻打印行差为 .04 行 $3.96-A_0(.03)=3.96-3.825=.135$，.03 行 $4.33-A_0(.02)=4.33-4.267=.063$，.02 行 $4.83-A_0(.015)=4.83-4.581=.249$，.015 行 $5.18-A_0(.01)=5.18-5.023=.157$，均按显示十进制严格为正，最小显示余量 .063。故**若**这些行按同方法确是对应上端点区间的 uniform lower bounds，且共同满足各自 $q$、矩形/高度条件，则在相邻区间 $(.03,.04]$、$(.02,.03]$、$(.015,.02]$、$(.01,.015]$ 的端点比较足以给出 $\lambda_2\ge(12/11-\varepsilon)\log(1/\lambda_1)$（因 $c=12/11-\varepsilon<12/11$，而 $\log(1/\lambda_1)$ 在这些区间上由左端最大控制）。.01 行的 $5.68$ 最多按此简单端点比较控制 $\lambda_1\ge e^{-5.68/(12/11)}=e^{-781/150}$；以正 Taylor 部分和几何尾余项作有理夹逼，严格核得 $27/5000<e^{-781/150}<11/2000$，即阈值在 .0054 与 .0055 之间；更小范围需额外界。此段是对打印小数的条件性有限比较，不验证连续表区间量词、舍入误差或 Pintz 的引用接口，不宣称完成 Case 8。另一方面，Case 7 表列范围 $[0.04,0.14)$ 与 Case 8 表列范围 $(0,0.06)$ 有重叠 $[0.04,0.06)$；Case 8 正文的 $\lambda_1\le0.04$ 与 Case 7 的范围拼接覆盖所有 $0<\lambda_1<0.14$，两正文范围交集仅为 $\{0.04\}$。因此当前发现不是 Case 7/8 的区间漏缝，而是 Case 8 的 min/max 零自由估计接口仍待核。新增有理数回归验证表列/正文区间端点、cap-inactive 阈值及 $\max(\min(A,B),L)=\max(A,L)$ 的充要次序条件；不验证任何零点估计。相关源为官方 II §4 (4.8)–(4.15)、§9 (9.31)–(9.37)。
 
-   **Table 5 有限分类补记（条件性打印表审计）**：若把“same way as Tables 1 and 2”按 Table 2 的上端点惯例解释为每个 $b$ 行对 $0\le\lambda_1\le b$ 均匀有效，则 .01 行结合 $\lambda_2=5.68$ 给出简易充分条件 $\lambda_1\ge e^{-781/150}$；测试以有理 Taylor 部分和及正尾几何界将该阈值严格夹在 $(.0054,.0055)$。其余打印行按顺序覆盖 $(.01,.015]$、$(.015,.02]$、$(.02,.03]$、$(.03,.04]$；由于 $A_0(x)=(12/11)\log(1/x)$ 递减，端点打印比较余量依次是 .157、.249、.063、.135，最小为 .063。另以 $\log y=m\log2+\log s$（$1\le s<2$）及 $\log((1+z)/(1-z))=2\sum_{k\ge0}z^{2k+1}/(2k+1)$、$z=(s-1)/(s+1)\le1/3$，截至 $k=12$ 并用几何尾界，得到 $A_0(.01),A_0(.015),A_0(.02),A_0(.03)$ 的严格有理上界分别小于 5.023822021078、4.581496448597、4.267661460468、3.825335887986；故四个实际对数比较在把表列 $\lambda_2$ 小数视为精确有理输入时也严格成立，不再依赖 Table 5 末列的转录值；从这些有理上界相减，四个严格 margin 下界分别为 .156177978922、.248503551403、.062338539532、.134664112014，最小为 .062338539532。这个证书不认证 $\lambda_2$ 打印数的舍入方向/零点界来源，因此 margin 是对打印输入的有理算术结论，而非实际零点界的认证余量。还可得到一个有限条件性 min-cap 桥：第一带上 $A_0(\lambda_1)\le5.68$（cutoff 处取等），其余四带由上述严格对数比较有 $A_0(\lambda_1)<L_b$；对 $0<\lambda_1<1$ 及 $0<c=12/11-\varepsilon<12/11$，Theorem G 采用正 $\varepsilon$，故 $0<c<12/11$；对 $0<\lambda_1<1$ 有 $A=c\log(1/\lambda_1)<A_0$，故逐带有 $A<L_b$（包括 cutoff 处，因 $A_0=L_b$ 但 $\varepsilon>0$）。若 Theorem G 的 $\min(A,B)$ 下界和相应 Table 5 floor $L_b$ 对同一个零点、同一 $\lambda_1$ 及兼容的共同参数同时适用，则 $\max(\min(A,B),L_b)=L_b=\max(A,L_b)$，不需在这些有限带上另证 $B\ge A$。这是条件性组合桥，不认证表格量词/数值，也不解决 cutoff 以下、矩形高度与 $q,T$ 迁移；故在上述表格量词假设下，非严格端点比较的有限带区间为 $[e^{-781/150},.01]$、$(.01,.015]$、$(.015,.02]$、$(.02,.03]$、$(.03,.04]$，无内部空档；但 cutoff 处 $A_0$ 与打印 floor 的比较恰为等号；若要求 $L_b>A_0$ 则需排除该端点。正 $\varepsilon$ 时 $A<A_0=L_b$ 已给出相对于 $A$ 的严格间隙，不能把这两个比较混为一谈。新增误差稳定性引理及输入验收清单见 `notes/Case8-打印行误差预算.md`：四个相邻行可接受的充分误差预算闭端点为 .156177978922、.248503551403、.062338539532、.134664112014；首行 cutoff 相对于 $A$ 的损失预算却需严格小于 $\varepsilon(781/150)$ 才能保证严格分离。上述预算均未由原文认证。这不是解析性全区间证明。表中数值的舍入方向/误差未认证，且 Heath–Brown 的矩形 (6.1)、极小 $\lambda_1$ 警告及 Pintz 的 $q,T$ 延拓条件仍未桥接，故分类不能越过其明确范围或闭合 Case 8。
+   **Table 5 有限分类补记（条件性打印表审计；相邻行扩展至 .20）**：若把“same way as Tables 1 and 2”按 Table 2 的上端点惯例解释为每个 $b$ 行对 $0\le\lambda_1\le b$ 均匀有效，则 .01 行结合 $\lambda_2=5.68$ 给出简易充分条件 $\lambda_1\ge e^{-781/150}$；测试以有理 Taylor 部分和及正尾几何界将该阈值严格夹在 $(.0054,.0055)$。其余打印行按顺序覆盖 $(.01,.015]$、$(.015,.02]$、$(.02,.03]$、$(.03,.04]$；由于 $A_0(x)=(12/11)\log(1/x)$ 递减，最初四个端点打印比较余量依次是 .157、.249、.063、.135，最小为 .063；扩展到全表相邻行（至 .20）后，最紧为 .06→.08，证书 margin 严格大于 .01。另以 $\log y=m\log2+\log s$（$1\le s<2$）及 $\log((1+z)/(1-z))=2\sum_{k\ge0}z^{2k+1}/(2k+1)$、$z=(s-1)/(s+1)\le1/3$，截至 $k=12$ 并用几何尾界，得到 $A_0(.01),A_0(.015),A_0(.02),A_0(.03)$ 的严格有理上界分别小于 5.023822021078、4.581496448597、4.267661460468、3.825335887986；故四个实际对数比较在把表列 $\lambda_2$ 小数视为精确有理输入时也严格成立，不再依赖 Table 5 末列的转录值；从这些有理上界相减，四个严格 margin 下界分别为 .156177978922、.248503551403、.062338539532、.134664112014，最小为 .062338539532。这个证书不认证 $\lambda_2$ 打印数的舍入方向/零点界来源，因此 margin 是对打印输入的有理算术结论，而非实际零点界的认证余量。还可得到一个有限条件性 min-cap 桥：第一带上 $A_0(\lambda_1)\le5.68$（cutoff 处取等），其余四带由上述严格对数比较有 $A_0(\lambda_1)<L_b$；对 $0<\lambda_1<1$ 及 $0<c=12/11-\varepsilon<12/11$，Heath–Brown 采用正 $\varepsilon$，故 $0<c<12/11$；对 $0<\lambda_1<1$ 有 $A=c\log(1/\lambda_1)<A_0$，故逐带有 $A<L_b$（包括 cutoff 处，因 $A_0=L_b$ 但 $\varepsilon>0$）。若 Heath–Brown 的 $\min(A,B)$ 下界和相应 Table 5 floor $L_b$ 对同一个零点、同一 $\lambda_1$ 及兼容的共同参数同时适用，则 $\max(\min(A,B),L_b)=L_b=\max(A,L_b)$，不需在这些有限带上另证 $B\ge A$。这是条件性组合桥，不认证表格量词/数值，也不解决 cutoff 以下、矩形高度与 $q,T$ 迁移；故在上述表格量词假设下，非严格端点比较的有限带区间为 $[e^{-781/150},.01]$、$(.01,.015]$、$(.015,.02]$、$(.02,.03]$、$(.03,.04]$，无内部空档；但 cutoff 处 $A_0$ 与打印 floor 的比较恰为等号；若要求 $L_b>A_0$ 则需排除该端点。正 $\varepsilon$ 时 $A<A_0=L_b$ 已给出相对于 $A$ 的严格间隙，不能把这两个比较混为一谈。新增误差稳定性引理及输入验收清单见 `notes/Case8-打印行误差预算.md`：四个相邻行可接受的充分误差预算闭端点为 .156177978922、.248503551403、.062338539532、.134664112014；首行 cutoff 相对于 $A$ 的损失预算却需严格小于 $\varepsilon(781/150)$ 才能保证严格分离。上述预算均未由原文认证。这不是解析性全区间证明。表中数值的舍入方向/误差未认证，且 Heath–Brown 的矩形 (6.1)、极小 $\lambda_1$ 警告及 Pintz 的 $q,T$ 延拓条件仍未桥接，故分类不能越过其明确范围或闭合 Case 8。
 
 4. **严格 $0.72$（原文定理成立与项目独立推出须区分）**：II §1 Theorem 1 (1.9) 明确声称存在 ineffective $X_2$，当 $X>X_2$ 时 $E(X)<X^{.72}$。但 (2.26)–(2.30) 的删类计数以 $O_\varepsilon(X^{1-\vartheta})$ 逐类给出，乘有限类数后仍是 $O_\varepsilon(X^{1-\vartheta})$，不能凭隐常数推出严格系数 $1$。§9 的 $S_0<1$ 解决零和的正性，不会自动压低该计数常数；Case 7 的余量也不能不重算其余 Cases 和上游表格而推出 $\vartheta>7/25$。因此 $E(X)<X^{.72}$ 应作为 Pintz 引用定理；本项目尚未独立重建其严格系数/指数闭合。dyadic 对统一 $CY^{.72}$ 仍只给带常数的 $O(X^{.72})$。
 
@@ -338,18 +338,29 @@ P\ge P_0X^{-\epsilon_I}
 \]
 所以其共同 $P$ 落在 Part II (2.22) 需要的开区间内。以 $\vartheta_{II}=.281,\epsilon_{II}=.001$ 为例，可取任意固定 $0<\epsilon_I<.001$；$P_0$ 的指数约为 $.283$，且当 $X$ 充分大时满足 Part I Theorem 1 的 $P_0\le X^{4/9-\epsilon_I}$，并满足 minor 条件 $P\le X^{2/5}$。这只证明 $P$ 的外围指数/区间包含，不完成 cutoff 兼容。更具体地，Part I §10 (10.6) 为该共同选参取 $\epsilon_0=\epsilon_I/[10(M+1)^2]$。若把 II (2.22) 的窗口宽度记为 $\epsilon_{\rm out}$，完整嵌入要求 $\epsilon_I<\epsilon_{\rm out}$，于是此选参给 $\epsilon_0<\epsilon_{\rm out}$；而若再直接套 Part II Theorem A 并将其公式参数同设为 $\epsilon_{\rm out}$，Theorem A 要求 $\epsilon_{\rm out}<\epsilon_0$，二者冲突。这否定的是“同一 $\epsilon$、同一 cutoff、直接援引 Theorem A”的简单参数映射，不是否定共同 $P$ 本身或另行重证的可能。
 
+**外围窗口的显式充分条件（只属参数算术）**：记 $\theta=\vartheta_{II}$、$e=\epsilon_{II}$、$d=\epsilon_I$、$L=\log X$、$a=\theta+2e$。若
+\[
+0<d<e,\qquad a\le2/5,\qquad a+d\le4/9,
+\]
+则 $P_0=(1-1/L)X^a\le X^{2/5}$，且 $P_0\le X^{4/9-d}$（$X>e$ 时前因子严格小于 $1$）。另外，若 $L\ge2$ 且 $(e-d)L^2>2$，则
+\[
+\log\frac{P_0X^{-d}}{X^{\theta+e}}
+=\log(1-1/L)+(e-d)L> -2/L+(e-d)L>0,
+\]
+因而整个闭区间 $[P_0X^{-d},P_0]$ 都严格包含于目标开窗 $(X^{\theta+e},X^{\theta+2e})$。边界条件 $a=2/5$ 或 $a+d=4/9$ 仍可由 $1-1/L<1$ 满足对应上端不等式。该检查不处理定理中的其它参数、公式对象、素数 cutoff、有限高度零集或 Case 输入迁移。
+
 仍须逐项核验的实质点：
 
-1. Part I theorem 的 $X_1=X^{1-\epsilon_0}$、素数和、主弧/次弧划分与 Part II (2.6)/(2.10)/(2.21) 是否完全同约定，尤其端点和 $m$ 范围；若定理实际沿用 $m\ge\mathcal L X_1$，需检查固定 $\epsilon_0>0$ 时该下端最终低于 $X/2$；
-2. Part I §10 (10.25)–(10.27) 的直接截断式只保留 $|\gamma_\nu|,|\gamma_\mu|\le T_0$ 且 $[r_\nu,r_\mu]\le P$ 的零对，且尾项带 $\mathfrak S(m)X/\sqrt{T_0}$，所以不能直接等同 II 的全 $\mathcal E_T^2$ 和或绝对误差。但 §11.6 已从 Part I Theorem 1 的全 $\mathcal E^2$ 公式另行证明：直接删去高零对可得完整 $\mathcal E_T^2$ 的统一相对公式，无 LCM 限制，尾项 $O_H(\mathfrak S(m)X/\sqrt T)$ 经 $\mathfrak S(m)m$ 归一化后为 $O_H(T^{-1/2})$。故 LCM 集合差异不再是不可避免的障碍；剩余是将该相对公式接入后续正性/异常集估计。
-3. §11.6 已直接处理 Part I 全公式余项的相对主尺度归一化：偶数 $m$ 时 $\mathfrak S(m)\ge2C_2$，因此归一化误差为 $O(e^{-c_{\epsilon_I}H})+O_H(T^{-1/2})+O(X^{-\epsilon_0})$，不必把它逐项强行写成 Part II 印出的绝对误差。HTML 原始 MathML 已确认全高度公式原式是 $X^{1-\epsilon_0}$，而非线性转录易误读的 $X_1^{1-\epsilon_0}$。仍须验证该相对误差足以驱动后续同一零集上的 (2.21) 与坏类计数；若坚持原样引用 Part II Theorem A，则还会遇到其 $\varepsilon<\epsilon_0$ 与 Part I §10 选参之间的冲突。
-4. Part II §2 在 (2.10)–(2.13) 后明言该显式公式“follows from Theorem 1 and Main Lemma 1 in part I”；(2.10) 印刷误差为 $O(Xe^{-cH}+X/\sqrt T+X^{1-\varepsilon})$，(2.11) 给 $|\mathfrak S(\chi_i,\chi_j,m)|\le\mathfrak S(m)$，(2.12)–(2.13) 筛选小奇异级数和导体/字符乘积条件。§11.6 现在给出不经过 (10.27)、直接由 Part I 全公式推出全 $\mathcal E_T^2$ 共同相对公式的局部证明，故 $[r_i,r_j]>P$ 集合差已处理到相对误差层面。剩余关键核验转为：Part II 正常分支以 $\mathcal E_T\times\mathcal E_T$ 定义的星号零和及 (2.23)–(2.46)，以及 Case 1–8 的零密度界，能否在该共同 $P$ 与相对误差下成立，且不暗中要求对每个 $m$ 重新选 $P$。
+1. Part I theorem 的 $X_1=X^{1-\epsilon_0}$、素数和、主弧/次弧划分与 Part II (2.6)/(2.10)/(2.21) 是否完全同约定，尤其核对 Theorem 1 的精确 $m$ 范围。导言公式范围写作 $\mathcal L X_1\le m\le X$（[Part I 官方 HTML §1](https://arxiv.org/html/1804.05561v1#S1)）；若 Theorem 1 同样适用，则固定 $\epsilon_0>0$ 时 $\mathcal L X_1/X=(\log X)X^{-\epsilon_0}\to0$，所以对充分大 $X$，整个 block $[X/2,X]$ 落在该区间内。还可给出一个很粗的显式充分阈值：若 $\log X\ge4/\epsilon_0^2$，令 $u=\epsilon_0\log X\ge4/\epsilon_0$，由 $e^u\ge u^2/2$ 得 $(\log X)X^{-\epsilon_0}=(u/\epsilon_0)e^{-u}\le2/(\epsilon_0u)\le1/2$；故 $\mathcal L X_1\le X/2$。该端点包含结论依赖核实 Theorem 1 的确切量词/范围，不能仅由归一化代数推出；
+2. Part I §10 (10.25)–(10.27) 的直接截断式只保留 $|\gamma_\nu|,|\gamma_\mu|\le T_0$ 且 $[r_\nu,r_\mu]\le P$ 的零对，且尾项带 $\mathfrak S(m)X/\sqrt{T_0}$，所以不能直接等同 II 的全 $\mathcal E_T^2$ 和或绝对误差。§11.6 的全 $\mathcal E^2$ 删高零对估计需要记录零点系数；本轮取得 Part I 原始 TeX，核对 (1.26)–(1.27) 得主极点系数 $+1$、每个异常零系数 $-1$，故 $|A(\rho_i)A(\rho_j)|=1$，前一轮的系数统一界缺口已消除。剩余归一化仍只在 $m\ge cX$（目标 block 如 $[X/2,X]$）成立，且要核对原定理目标范围；LCM 不限的相对公式仍依赖 Part I 全公式和 (10.25) 的引用。
+3. §11.6 所列全高度公式误差含 $X$ 量级项，除以 $\mathfrak S(m)m$ 时一般出现 $X/m$；只在偶数目标 $m\ge cX$ 上可用 $\mathfrak S(m)\ge2C_2$ 得 $O_c(e^{-c_{\epsilon_I}H})+O_{H,c}(T^{-1/2})+O_{\epsilon_I,c,C_2}(X^{-\epsilon_0})$。原始 TeX 的 (1.26)–(1.27) 明确 $A(1)=1$、$A(\varrho)=-1$（零点），§6 (6.3) 再次沿用；故删高零项的 $A_iA_j$ 绝对值恰为 $1$，不另需系数上界。HTML 原始 MathML 已确认全高度公式原式是 $X^{1-\epsilon_0}$，而非线性转录易误读的 $X_1^{1-\epsilon_0}$。仍须验证相对误差足以驱动后续同一零集上的 (2.21) 与坏类计数；直接援引 Part II Theorem A 还会遇到其 $\varepsilon<\epsilon_0$ 与 Part I §10 选参冲突。
+4. Part II §2 在 (2.10)–(2.13) 后明言该显式公式“follows from Theorem 1 and Main Lemma 1 in part I”；(2.10) 印刷误差为 $O(Xe^{-cH}+X/\sqrt T+X^{1-\varepsilon})$，(2.11) 给 $|\mathfrak S(\chi_i,\chi_j,m)|\le\mathfrak S(m)$，(2.12)–(2.13) 筛选小奇异级数和导体/字符乘积条件。关键核验仍包括：全 $\mathcal E_T^2$ 公式所需系数界与 $m$ 范围、Part II 正常分支星号零和及 (2.23)–(2.46)，以及 Case 1–8 的零密度界能否在同一共同 $P$ 和相对误差下成立，而不暗中按 $m$ 重选 $P$。
 
 若上述转移成立，则可先由 Part I 选择一个对 block 所有 $m$ 通用的 $P$，再对同一弧集应用 Part II (2.6) 的固定参数 minor 坏集计数；Part II 自己指出 (2.10) 源自 Part I Theorem 1 与 Main Lemma 1，故这条转移路线并非纯猜测。但共同公式并不自动给出 Part II 所需的 $W_m(P)<1-2\varepsilon$ 零和正性，也不自动使误差/零集和参数对上。在逐项映射完成以前，只应标记为**有强原文候选、参数兼容待核**，不能宣告统一 $P$ 问题或正常分支主次弧并集已经解决。
 
-### 11.6 从 Part I 全公式截取无 LCM 限制的有限高度和
+### 11.6 Part I 同参数下的相对有限高度截尾局部推论
 
-**条件性局部引理 [已证明，依赖 Part I 明确引用输入]**。固定 Part I Theorem 1 所选的共同 $P$、$H$ 及其它参数。令 $\mathcal E$ 为 Part I (2.8) 的全异常零集合（$r\le P,\ 1-\beta\le H/\log X,\ |\gamma|\le\sqrt X$），令 $\mathcal E_T=\{\rho\in\mathcal E:|\gamma|\le T\}$，其中 $1\le T\le\sqrt X$。则 Part I Theorem 1 的公式可改写为对所有目标 $m$ 同时成立的有限高度式
+**引用定理下的局部推论 [系数、Gamma 商与计重接口已核；上游定理仍作引用输入]**。固定 Part I Theorem 1 所选的共同 $P$、$H$ 及其它参数，取 $1\le P\le X^{4/9}$，并令 $X$ 达到该定理阈值且 $X\ge\max(4,e^{5H})$。令 $\mathcal E$ 为 Part I (2.8) 的全异常奇点索引多重集：包含主极点 $(1,\chi_0\bmod1)$，以及满足 $r\le P,\ 1-\beta\le H/\log X,\ |\gamma|\le\sqrt X$ 的原始字符零点；同一字符的重零按重数列入，不同字符共享的复数零点不合并。令 $\mathcal E_T=\{\rho\in\mathcal E:|\gamma|\le T\}$，其中 $1\le T\le\sqrt X$。Theorem 1 全高度公式明列 $A(\varrho_i)A(\varrho_j)$；原始 TeX (1.26)–(1.27) 定义 $A(1)=1$、$A(\varrho_\nu)=-1$（异常零），§6 (6.3) 再确认同一约定。因此对每个有序零对 $|A(\varrho_i)A(\varrho_j)|=1$，删高零对不需要额外的残数上界。Part I Theorem 1 的**未归一化**公式按原文对所有 $m\le X$ 同时成立；再只对偶数目标 $m\ge cX$（固定 $c>0$，特别是目标 block $[X/2,X]$）作归一化，则得到
 \[
 R_1(m)=\sum_{(\rho_i,\chi_i)\in\mathcal E_T}\sum_{(\rho_j,\chi_j)\in\mathcal E_T}
 A(\rho_i)A(\rho_j)\mathfrak S(\chi_i,\chi_j,m)
@@ -359,27 +370,63 @@ A(\rho_i)A(\rho_j)\mathfrak S(\chi_i,\chi_j,m)
 \]
 这里 $\mathcal E_T^2$ **没有** $[r_i,r_j]\le P$ 附加条件；这与直接使用 Part I §10 (10.27) 不同。
 
-**证明**：Part I Theorem 1 全公式的双和本来遍历 $\mathcal E^2$。Part I §10 (10.3) 给异常零个数 $K_H\ll e^{3H}$（$H$ 固定时不依赖 $X,m$）；Main Lemma (1.20) 给 $|\mathfrak S(\chi_i,\chi_j,m)|\le\mathfrak S(m)$；(10.25) 给伽马商 $\ll(\max(|\gamma_i|,|\gamma_j|))^{-1/2}$。在删去至少一个高度 $>T$ 的零对上，该因子 $\ll T^{-1/2}$；又 $\beta_i,\beta_j\le1$，故 $m^{\beta_i+\beta_j-1}\le m\le X$。零对数至多 $K_H^2$，于是全删项绝对值总和 $\ll_{H,\epsilon_I,\eta_0}\mathfrak S(m)X/\sqrt T$，界对所有 $m$ 一致。再加 Theorem 1 原有误差即得。注意 (10.25)–(10.27) 直接截尾时出现 $[r_i,r_j]\le P$，本引理绕开它是因为从 Theorem 1 的**全 $\mathcal E^2$ 公式**删高零，而非把 (10.27) 的受限求和误当成全求和。\(\square\)
+**推导说明**：Part I Theorem 1 全公式的双和本来遍历 $\mathcal E^2$。Part I §10 (10.3) 给异常零条目个数 $\le Ce^{3H}$，主极点另加 $1$，故可取 $K_H=1+Ce^{3H}$ 作为 $|\mathcal E|$ 的上界（计重推导与充分阈值见下）；Main Lemma §7 (7.7) 对任意两个原始字符给 $|\mathfrak S(\chi_i,\chi_j,m)|\le\mathfrak S(m)$；(10.25) 给伽马商 $\ll(\max(|\gamma_i|,|\gamma_j|))^{-1/2}$。在删去至少一个高度 $>T$ 的零对上，该因子 $\ll T^{-1/2}$；又由 (1.26)–(1.27) 有 $|A_iA_j|=1$，连同 $\beta_i,\beta_j\le1$、$m^{\beta_i+\beta_j-1}\le m\le X$ 及至多 $K_H^2$ 个带重数零对，可得删项绝对值总和 $\ll K_H^2\mathfrak S(m)X/\sqrt T$。再加 Theorem 1 原有误差即得未归一化余项；对 $m\ge cX$ 除以 $\mathfrak S(m)m$ 后，$X/m\le1/c$，故归一化三项分别为 $O_c(e^{-c_{\epsilon_I}H})$、$O_{H,\epsilon_I,\eta_0,c}(T^{-1/2})$、$O_{\epsilon_I,c,C_2}(X^{-\epsilon_0})$。若仅知 $1\le m\le X$，不能去掉因子 $X/m$。注意 (10.25)–(10.27) 直接截尾时出现 $[r_i,r_j]\le P$；本候选桥绕开它，是从 Theorem 1 的**全 $\mathcal E^2$ 公式**删高零，而非把 (10.27) 的受限求和误当成全求和。\(\square\)
 
-若 $m$ 是偶数，则由 (2.9) 的 Euler 乘积
+**2026-12-22 第 15 轮接口核验（局部证明与引用边界）**
+
+1. **计重零数 [引用密度引理的推论]**。原始 TeX §10 明说 “We list multiple zeros according to their multiplicity”（源码第 1961 行）。不能仅凭 (4.18) 的 distinct-pair 措辞推出计重界；改用 §4 的 Jutila 密度引理 \(\texttt{l:4.17}\)（源码 924–930 行），其变量范围见 904–907 行，\(N^*\) 定义见 (3.2)–(3.3)。按标准计重零数约定，取固定密度参数 \(\epsilon_d=1/10\)、\(\alpha=1-H/\log X\)、\(Q=P\)、高度 \(\sqrt X\)。在 \(X\ge\max(4,e^{5H})\)、\(1\le P\le X^{4/9}\) 下，\(\alpha\ge4/5\)、\(\sqrt X\ge2\)，故
+   \[
+   N^*(1-H/\log X,\sqrt X,P)
+   \ll_{\epsilon_d}(P^2\sqrt X)^{(2+\epsilon_d)H/\log X}
+   \le e^{35H/12}\le e^{3H}.
+   \]
+   于是含主极点的条目数不超过 \(K_H=1+Ce^{3H}\)，\(C\) 固定后不依赖 \(X,m,P,T,H\)。这仅引用 Part I 所列密度引理，不声称已独立核验 Jutila 原论文的证明、计数约定或书目信息。固定 \(H\) 后可以写 \(O_H(1)\)，但不能把 \(K_H^2=O(e^{6H})\) 误写为对 \(H\) 一致的绝对常数。
+
+2. **Gamma 商 [标准 Stirling 公式下已证明]**。对 \(a,b\in[1/2,1]\)、\(t,u\in\mathbb R\)，设 \(M=\max(|t|,|u|)\ge1\)。由实部紧区间上的双侧 Stirling 估计（[NIST DLMF §5.11，(5.11.3)/(5.11.9)](https://dlmf.nist.gov/5.11#E9)，有界虚部处再用连续性及 Gamma 无零），有
+   \[
+   \left|\frac{\Gamma(a+it)\Gamma(b+iu)}{\Gamma(a+b+i(t+u))}\right|
+   \ll
+   (1+|t|)^{a-1/2}(1+|u|)^{b-1/2}
+   (1+|t+u|)^{1/2-a-b}
+   e^{-\pi(|t|+|u|-|t+u|)/2}.
+   \]
+   常数在分子实部 \([1/2,1]\)、分母实部 \([1,2]\) 上统一。若 \(tu\ge0\)，或 \(\min(|t|,|u|)\le M/2\)，则 \(|t+u|\ge M/2\)；由于分子幂非负、分母幂为负，右侧代数因子 \(\ll(1+M)^{-1/2}\)，指数因子不超过 \(1\)。其余情形为异号且两高度都大于 \(M/2\)，此时 \(|t|+|u|-|t+u|=2\min(|t|,|u|)>M\)，代数因子不超过 \(1+M\)，所以右侧 \(\ll(1+M)e^{-\pi M/2}\ll M^{-1/2}\)。这补出 (10.25) 所需的绝对均匀常数。固定 \(H\) 且 \(\log X\ge2H\) 时，所有异常奇点的实部均落在 \([1/2,1]\)。删去的零对满足 \(M>T\ge1\)，不会将 \(M=0\) 代入 (10.25)；实零或主极点与高零配对亦被覆盖。
+
+3. **LCM 范围 [原文范围核验]**。导言 (1.20) 的前文确实带 \([r_i,r_j]\le P\) 语境，故全双和删项应引用 §7 Main Lemma 1 的 (7.7)（源码 1128–1176 行）。该引理对任意两个原始字符及 \(q_0=[r_i,r_j]\) 陈述，不要求 \(q_0\le P\)。其绝对和 \(A(\chi_i,\chi_j,m)=0\) 时奇异级数也为零；否则 (7.7) 给 \(|\mathfrak S(\chi_i,\chi_j,m)|\le\mathfrak S(m)\)。这里的 \(A(\chi_i,\chi_j,m)\) 是奇异级数绝对和，不是零点符号 \(A(\rho)\)。
+
+因此，**以 Part I Theorem 1、Main Lemma 1 和所列计重密度引理为引用输入**，本节全双和删高项步骤可确认为局部推论；尾项有绝对上界
+\[
+C_\Gamma(1+Ce^{3H})^2\,\mathfrak S(m)X/\sqrt T.
+\]
+它没有 \([r_i,r_j]\le P\) 条件，且在 \(m\ge cX\) 的偶数目标上给出本节相对误差。该结论不转移 Part II 的 cutoff、弧划分或 Case 条件，也不证明实际星号零和与逐点 minor 界。
+
+若 $m$ 是偶数且 $m\ge cX$，则由 (2.9) 的 Euler 乘积
 \[
 \mathfrak S(m)=2C_2\prod_{\substack{p\mid m\\p>2}}\frac{p-1}{p-2}\ge2C_2>0,
 \]
 故将上式除以 $\mathfrak S(m)m$ 后，余项归一化为
 \[
-O_H(T^{-1/2})+O_{\epsilon_I}(e^{-c_{\epsilon_I}H})+O_{\epsilon_I,C_2}(X^{-\epsilon_0}).
+O_{H,\epsilon_I,\eta_0,c}(T^{-1/2})+O_{\epsilon_I,c}(e^{-c_{\epsilon_I}H})+O_{\epsilon_I,c,C_2}(X^{-\epsilon_0}).
 \]
-先取 $H$ 大，再取 $T$ 大（固定 $T$ 后令 $X$ 足够大使 $T\le\sqrt X$），可以把这些误差压到任意预先指定的小常数。此为相对主尺度的全 $\mathcal E_T^2$ 公式，故原则上可供应 Part II (2.21) 的零对求和入口，不要求误差逐字匹配 Part II 印出的无 $\mathfrak S(m)$ 绝对误差。
+利用 $|A(\rho)|=1$ 且固定 $c>0$，先取 $H$ 大，再取 $T$ 大（固定 $T$ 后令 $X$ 足够大使 $T\le\sqrt X$），可以把这些误差压到任意预先指定的小常数。此时得到对 $m\ge cX$ 的相对主尺度全 $\mathcal E_T^2$ 公式，原则上可供应 Part II (2.21) 的零对求和入口，不要求误差逐字匹配 Part II 印出的无 $\mathfrak S(m)$ 绝对误差。原文/目标引理的下端点条件仍须核实。
 
-**尚未闭合的接口**：此局部引理修复了 LCM>$P$ 项“无法截取”的集合障碍，但不等于 Part II 全链证明。还须确认 (i) Part II 的 $\mathcal E_T$、截断素数和、弧集及端点与这里一致；(ii) §3–§9 的坏类零密度界/Case 1–8 可用此共同 $P$ 和相对误差，并不使用 Theorem A 某个目标专属的额外条件；(iii) 若坚持直接应用 Part II Theorem A，Part I §10 的 $\epsilon_0=\epsilon_I/[10(M+1)^2]$ 与嵌入外层宽度 $\epsilon_{\rm out}$ 窗所需 $\epsilon_I<\epsilon_{\rm out}$，会和 Theorem A 的 $\epsilon_{\rm out}<\epsilon_0$ 冲突。§11.6 的相对公式可避开“误差必须有 II 指定绝对幂次”的要求，但不能自行解除该参数冲突；替代路线是不用 Theorem A 的该参数化，直接用相对误差重建 (2.21) 的零和正性和后续 Case 估计，并核定这些估计在共同 $P$ 与 Part I cutoff 下成立。故本引理只把 LCM 截断这一项从未解列表中移除，参数与正性全链仍未完成。
+**尚未闭合的接口**：系数界现已由原文精确定义消除；仍须核对 $m\ge cX$ 目标范围和 Part II 的 $\mathcal E_T$、截断素数和及弧端点一致。之后还须确认 (i) §3–§9 的坏类零密度界/Case 1–8 可用此共同 $P$ 和相对误差，并不使用 Theorem A 某个目标专属的额外条件；(ii) 若坚持直接应用 Part II Theorem A，Part I §10 的 $\epsilon_0=\epsilon_I/[10(M+1)^2]$ 与嵌入外层宽度 $\epsilon_{\rm out}$ 窗所需 $\epsilon_I<\epsilon_{\rm out}$，会和 Theorem A 的 $\epsilon_{\rm out}<\epsilon_0$ 冲突。相对误差方案不自动解除该参数冲突，也不证明 $W_m$ 或 $S_0$ 估计。本节可作为上述引用输入下的局部截断推论使用，但不能据此把 Part II 转移、主弧正性或 GC 主链登记为已闭合。
+
+### 11.6.1 与 Part II (2.10) 的对象映射及 cutoff 边界
+
+**原文逐项映射 [弧几何匹配，精确公式等同仍有端点与绝对误差条件]**。Part II 原文为 [Pintz, *A new explicit formula … II*, arXiv:1804.09084v2, §2](https://arxiv.org/html/1804.09084v2#S2)。Part I §1 (1.6)–(1.8) 与 Part II §2 (2.1)–(2.3) 使用相同指数和形式 $S(\alpha)=\sum_{X_1<p\le X}\log p\,e(p\alpha)$、$Q=X/P$，以及同一主弧并集 $\mathfrak M=\bigcup_{q\le P}\bigcup_{(a,q)=1}[a/q-1/(qQ),a/q+1/(qQ)]$；两边均令 $R_1(m)=\int_{\mathfrak M}S(\alpha)^2e(-m\alpha)\,d\alpha$。可匹配的 $P$ 必须位于两文约束的交集：Part I 定理所选共同窗口 $[P_0X^{-\epsilon_I},P_0]$ 中，还须满足 Part I 的 $P\le\sqrt X$、Part II 的 $(\log X)^C\le P\le X^{4/9-\epsilon_{II}}$，并在调用 (2.6) 时另满足 $P\le X^{2/5}$；外层窗口包含算术不是这些全部条件的证明。Part I §1 Theorem 1 对所有 $m\le X$ 给全高度 $\mathcal E(H,P,X)^2$ 公式；Part II §2 (2.7) 将零集限制为同一 conductor $r\le P$、同一实部阈值 $\beta\ge1-H/\log X$，另加 $|\gamma|\le T$，正是本节的 $\mathcal E_T$。Part II (2.7) 以 “$\exists\chi$” 写零集，未在该式单独声明重数；此处保留 $(\rho,\chi,\text{重数索引})$ 是继承 Part I §10 的重数枚举约定，不按复数值 $\rho$ 去重。故在**相同 $X,P,H,T$、同一字符—零点索引及重数约定、同一 $S,\mathfrak M$** 下，本节删高零对公式给出 Part II (2.10) 的零和对象和主弧积分对象，不需把不同 LCM 截尾式混同。Part II (2.21) 的星号和还须冻结相同的 $\eta,C(\eta)$ 并按 (2.13) 选择有序对；有限高度截断本身不推出该零和的数值上界。
+
+仍需保留三个精确边界。第一，Part I (1.9) 的 Goldbach 目标表示条件写 $p,p'>X_1$，Part II (2.4) 文字写 $p,p'\ge X_1$，但二者定义指数和的 (2.1) 均为严格 $X_1<p$；若 $X_1$ 非整数两种写法等价，若 $X_1$ 恰为素数，(2.4) 文字与其后 $S^2$ 积分不一致，每个 $m$ 至多有两个端点有序项、总修正至多 $2(\log X_1)(\log X)\le2\log^2X$。不判定其为排印错误；只需固定按 $S$ 的实际支撑解释，或显式扣除该端点修正。第二，Part I 截尾所得删项为 $O_H(\mathfrak S(m)X/\sqrt T)$，且原 Theorem 1 的 $H$-误差含 $\mathfrak S(m)Xe^{-c_{\epsilon_I}H}$；Part II (2.10) 印刷误差为 $O(Xe^{-cH}+X/\sqrt T+X^{1-\varepsilon})$，没有 $\mathfrak S(m)$ 因子。因此不能逐字把 Part I 两项吸收到 Part II 的无权绝对误差；目前没有 block 上统一 $\mathfrak S(m)=O(1)$。仅为删高尾重设 $T'\ge T\sup_m\mathfrak S(m)^2$ 也不消除全高度 $H$-误差中的该因子，且若 $T'$ 随 $X$ 增长须重查 $T'\le\sqrt X$、零数及 Case 依赖。若保留 $\mathfrak S(m)$ 因子的绝对误差形式，则在偶数 $m\ge cX$ 上相对主尺度归一化确实给 $O_{H,c}(T^{-1/2})$，可作单独的相对误差桥，但不得称作 Part II 印刷误差已复现。第三，参数名虽可对应，Part I 的 $P$ 窗、$\epsilon_0$ 选取及常数依赖并不自动满足 Part II Theorem A 的 $\epsilon<\epsilon_0$、(2.2) 的 $P$ 范围和 §2 其余后续 Case 假设；共同 $P$ 区间的外围指数包含只解决数值窗口，不解决 cutoff 参数的全套迁移。
+
+故目前准确结论是：**Part I 至 Part II 主弧的对象/弧几何映射已核清到上述端点约定；有限高度零集由截断桥得到，但截尾余项只得到相对主尺度的 $O_H(T^{-1/2})$，尚非 Part II 印刷的无 $\mathfrak S(m)$ 绝对误差。Part II 参数和后续估计的完整定理迁移仍待证。**
 
 ### 11.7 星号零和到统一主弧正下界的归一化引理
 
-给定一个 block $m\in[X/2,X]$ 内共同固定的 $P,H,T$ 和 $\mathcal E_T$，设 $K_*$ 是该共同异常集的统一零数上界，即 $K_*\ge|\mathcal E_T|$。定义 Part II (2.21) 的星号和
+给定一个 block $m\in[X/2,X]$ 内共同固定的 $P,H,T$ 和按 $(\rho,\chi,\text{重数索引})$ 计的 $\mathcal E_T$，设 $K_*$ 是该共同异常集的统一条目数上界，即 $K_*\ge|\mathcal E_T|$。固定 Part II (2.13) 所用的同一 $\eta,C(\eta)$；定义 Part II (2.21) 的星号和（排除 $(1,1)$ 极点对，且按相同 $\eta,C(\eta)$ 条件筛出的有序对）
 \[
 W_m=\sum_{\substack{(\rho_i,\rho_j)\in\mathcal E_T^2\setminus\{(1,1)\}\\(2.13)\text{ 成立}}}X^{-\delta_i-\delta_j}.
 \]
-设 Main Lemma 的系数界对所有该共同集合中的字符对成立：除去主极点对 $(1,1)$ 后的非星号对有 $|\mathfrak S(\chi_i,\chi_j,m)|\le\eta_*$，全部对有 $|\mathfrak S(\chi_i,\chi_j,m)|\le\mathfrak S(m)$。令 $s_*=2C_2$，并取 $0<\kappa<1/8$。如果统一于 block 全体 $m$ 有
+非星号有序对明确指 $\mathcal E_T^2\setminus(\{(1,1)\}\cup\mathrm{star})$。设对该共同集合中的所有字符对，绝对非星号界 $|\mathfrak S(\chi_i,\chi_j,m)|\le\eta_*$（不是相对界 $\eta_*\mathfrak S(m)$）及全体界 $|\mathfrak S(\chi_i,\chi_j,m)|\le\mathfrak S(m)$ 均成立。这里绝对非星号界对应 Part II (2.12) 的引用输入；Part I Main Lemma 的 (1.21)/(7.7) 本身给的是相对于 $\mathfrak S(m)$ 的界，不单独推出 (2.12) 中的 $C(\eta)$ 选取。令 $s_*=2C_2$，并取 $0<\kappa<1/8$。如果统一于 block 全体 $m$ 有
 \[
 W_m\le1-4\kappa,\qquad \frac{K_*^2\eta_*}{s_*}\le\frac{\kappa}{2},
 \]
@@ -398,9 +445,13 @@ W_m\le1-4\kappa,\qquad \frac{K_*^2\eta_*}{s_*}\le\frac{\kappa}{2},
 \sum_{\text{star}}X^{-\delta_i-\delta_j}
 =\left(1+O\!\left(\frac H{\log X}\right)\right)W_m.
 \]
-这里用 Beta 积分给 $|\Gamma(\rho_i)\Gamma(\rho_j)/\Gamma(\rho_i+\rho_j)|\le B(\beta_i,\beta_j)=1+O(H/\log X)$，以及 $m^{-D}\le(1+O(H/\log X))X^{-D}$，$D=\delta_i+\delta_j\le2H/\log X$。$X$ 大到使总因子至多 $1+\kappa$ 后，星号贡献至多 $(1+\kappa)(1-4\kappa)\le1-3\kappa$。非星号项至多 $K_T^2$ 个，归一化后每项不超过 $(1+O(H/\log X))\eta_*/s_*$；再取 $X$ 大，使其总和至多 $\kappa$。最后扣除公式余项 $\kappa$，得到下界 $1-(1-3\kappa)-\kappa-\kappa=\kappa$。全程常数与条件对 $m$ 一致。\(\square\)
+以下证明限于 block 内偶数 $m\in[X/2,X]$，并取 $\log X\ge2H$，使 $\beta_i,\beta_j\in[1/2,1]$；这里用 Beta 积分给 $|\Gamma(\rho_i)\Gamma(\rho_j)/\Gamma(\rho_i+\rho_j)|\le B(\beta_i,\beta_j)=1+O(H/\log X)$，以及 $m^{-D}\le(1+O(H/\log X))X^{-D}$，$D=\delta_i+\delta_j\le2H/\log X$。$X$ 大到使总因子至多 $1+\kappa$ 后，星号贡献至多 $(1+\kappa)(1-4\kappa)\le1-3\kappa$。非星号项至多 $K_*^2$ 个，归一化后每项不超过 $(1+O(H/\log X))\eta_*/s_*$；再取 $X$ 大，使其总和至多 $\kappa$。最后扣除公式余项 $\kappa$，得到下界 $1-(1-3\kappa)-\kappa-\kappa=\kappa$。全程常数与条件对 $m$ 一致。\(\square\)
 
-与 Part II 原文参数接轨时固定其选择 $\eta=\varepsilon/K^2$（$K$ 是该证明对同一共同零集使用的有效统一零数上界），并且 $W_m$ 必须按该同一 $\eta$ 定义和验证，不能事后改阈值。此时非星号归一化总和 $\nu\le K^2\eta/s_*=\varepsilon/s_*<\varepsilon$，因为 Euler 乘积 $C_2=\prod_{p>2}(1-(p-1)^{-2})>1/2$（它是 $\prod_{n=2}^\infty(1-n^{-2})=1/2$ 的子乘积），所以 $s_*=2C_2>1$。若同一星号和满足 $W_m\le1-2\varepsilon$，取 $X$ 大使 Beta 与 $m/X$ 的合并膨胀因子至多 $1+\varepsilon/4$，则全部次级项归一化不超过 $(1+\varepsilon/4)(1-\varepsilon)\le1-3\varepsilon/4$。若再使 §11.6 公式误差至多 $(\varepsilon/4)\mathfrak S(m)m$，主极点扣除这些误差后仍有 $\operatorname{Re}R_1(m)\ge(\varepsilon/2)\mathfrak S(m)m$。这给出与 II 标准阈值匹配的明确充分条件，而不改变 $\eta$。§11.6 的相对误差允许先固定 $H$ 大、再取固定 $T$ 足够大、最后令 $X$ 充分大以满足该余项前提。因此本引理给出一条**不必直接援引 Part II Theorem A 的 $\varepsilon<\epsilon_0$ 参数化**的条件性桥：若能够在该共同 $P$ 上证明 (2.21) 的星号和界及非星号系数界，就得到 block 统一主弧正性。但它不估计 $W_m$，不提供 (2.23)–(2.46) 的零密度/异常类预算，也不控制 minor 坏集；这些仍须独立核验和证明。新增 `tests/test_conditional_bridges.py` 仅用有理数检查此余量预算、有限 toy 零对截断的集合逻辑和 cutoff 参数冲突；这不是对 Gamma 界、零密度输入或 Goldbach 表示的验证。
+与 Part II 原文参数接轨时，把 $K$ 明确取为同一共同零集的有效上界 $K_*$，固定其绝对系数阈值 $\eta=\varepsilon/K_*^2$，并且 $W_m$ 必须按该同一 $\eta,C(\eta)$ 定义和验证，不能事后改阈值。此处依赖 Part II (2.12) 的绝对界 $|\mathfrak S(\chi_i,\chi_j,m)|\le\eta$；若只有相对界 $\eta\mathfrak S(m)$，归一化预算应改成 $K_*^2\eta$（不能除以 $s_*$）。按绝对界时非星号归一化总和 $\nu\le K_*^2\eta/s_*=\varepsilon/s_*<\varepsilon$，因为 Euler 乘积 $C_2=\prod_{p>2}(1-(p-1)^{-2})>1/2$（它是 $\prod_{n=2}^\infty(1-n^{-2})=1/2$ 的子乘积），所以 $s_*=2C_2>1$。若同一星号和满足 $W_m\le1-2\varepsilon$，取 $X$ 大使 Beta 与 $m/X$ 的合并膨胀因子至多 $1+\varepsilon/4$，则全部次级项归一化不超过 $(1+\varepsilon/4)(1-\varepsilon)\le1-3\varepsilon/4$。若再使 §11.6 公式误差至多 $(\varepsilon/4)\mathfrak S(m)m$，主极点扣除这些误差后仍有 $\operatorname{Re}R_1(m)\ge(\varepsilon/2)\mathfrak S(m)m$。这给出与 II 标准阈值匹配的明确充分条件，而不改变 $\eta$；但当前并未把 Part II (2.12) 的绝对系数界连同其 $C(\eta)$ 条件从 Part I 定理独立重证或完成共同参数迁移，故这里只能将它当作单独列明的引用输入/待核接口。
+
+**Part I 相对系数界的替代候选 [条件性、尚待核记号]**。Part I (1.21)/(1.22) 的量为
+$|\mathfrak S(\chi_i,\chi_j,m)|\le \mathfrak S(m)\Phi(U_{ij})$，其中
+$U_{ij}=\max\{r_i^2/(r_i,r_j)^2,r_j^2/(r_i,r_j)^2,r_i/(r_i,m),r_j/(r_j,m),\operatorname{cond}(\chi_i\chi_j)\}$，而原文把 $\Phi(U)$ 印作 $U^{-1/2}\log_2^2 U$。原文未定义 $\log_2$；在其任一常见解释（底 $2$ 对数或迭代对数）下均有 $\Phi(U)\to0$。因此对给定 $\eta>0$，按实际约定可选 $B_\eta$ 使 $\sup_{U\ge B_\eta}\Phi(U)\le\eta$，再令 $C_{\rm rel}(\eta)=\operatorname{lcm}(1,2,\dots,\lceil B_\eta\rceil)$ 及 $D_\eta=\max(B_\eta,\eta^{-3})$。以 $r_i\mid C_{\rm rel}m,r_j\mid C_{\rm rel}m,\operatorname{cond}(\chi_i\chi_j)<D_\eta$ 定义替代星号集合；若某对不在此集合，即 conductor $\ge D_\eta$ 或有 $r_i\nmid C_{\rm rel}m$（对 $j$ 同理），则 $U_{ij}\ge B_\eta$，故得到相对小系数界 $|\mathfrak S(\chi_i,\chi_j,m)|\le\eta\mathfrak S(m)$。在主弧正性归一化中，按其补集定义的非星号总贡献最多约 $K_*^2\eta$，而非 $K_*^2\eta/s_*$；故取 $\eta=\varepsilon/(4K_*^2)$ 后，充分大 $X$ 时非星号总贡献至多 $\varepsilon/2$；不必假装得到绝对 $\eta$。更精确地，若 $0<\varepsilon\le1/4$、对新星号集合统一有 $W_m^{\rm rel}\le1-2\varepsilon$，且公式误差统一满足 $|\mathrm{Err}(m)|\le(\varepsilon/4)\mathfrak S(m)m$，则取 $X$ 足够大使 Beta/尺度膨胀至多 $1+\varepsilon/4$ 后，次级项归一化不超过 $(1+\varepsilon/4)(1-3\varepsilon/2)\le1-5\varepsilon/4$；再扣公式误差，主弧仍有正余量。这个陈述是条件预算，不提供所需 $W_m^{\rm rel}$ 输入。\n\n但 $C_{\rm rel}$ 与 Part II 的 $C(\eta)$ 未证明有整除关系，且 conductor 阈值改为 $D_\eta$，故新旧星号集合未证明存在包含关系；新定义的全 block $W_m^{\rm rel}$ 必须独立重证，不能径称旧 $W_m$ 被扩大或受控。若后来核实旧 $C(\eta)$ 为正整数，可取 $C_{\rm new}=\operatorname{lcm}(C(\eta),C_{\rm rel}(\eta))$ 使 divisibility 条件单调扩大，并以 $D_\eta\ge\eta^{-3}$ 扩大 conductor 条件；但仍要重新证明相应 $W_m$ 上界。又因原文 $\log_2$ 记号与绝对常数尚待核，当前只记作条件性替代路线，不能称 Part II (2.12) 已推出。§11.6 的零点系数条件已经由 Part I 原始 TeX (1.26)–(1.27) 核实：主极点系数为 $+1$，异常零系数为 $-1$，故不存在另待证明的统一 $A_H$ 界。将目标限制在 $m\ge cX$ 的原公式适用范围后，其相对误差才允许先固定 $H$ 大、再取固定 $T$ 足够大、最后令 $X$ 充分大以满足该余项前提。因此本引理给出一条**不必直接援引 Part II Theorem A 的 $\varepsilon<\epsilon_0$ 参数化**的条件性桥：若能够在该共同 $P$ 上证明 (2.21) 的星号和界及非星号系数界，就得到 block 统一主弧正性。但它不估计 $W_m$，不提供 (2.23)–(2.46) 的零密度/异常类预算，也不控制 minor 坏集；这些仍须独立核验和证明。新增 `tests/test_conditional_bridges.py` 仅用有理数检查此余量预算、有限 toy 零对截断的集合逻辑和 cutoff 参数冲突；这不是对 Gamma 界、零密度输入或 Goldbach 表示的验证。
 
 ### 11.8 Part II 正常分支零集分组不重新择取 $P$
 
@@ -642,11 +693,28 @@ $\mathbf1_{q_A\mid m}\prod_{j\in A^c}(1-\mathbf1_{r_j\mid m})$。按有限容斥
 \[
  M_{L,U}(d)=\left\lfloor\frac Ud\right\rfloor-
  \left\lfloor\frac{L-1}{d}\right\rfloor,
- \qquad |M_{L,U}(d)-N/d|<1,
+ \qquad M_{L,U}(d)-N/d=\{(L-1)/d\}-\{U/d\}.
 \]
-最后一不等式由两项的小数部分之差直接得到。求和共有 $2^{|A^c|}=2^{K-|A|}$ 项，三角不等式给出严格误差界。$K=0$ 时仅一个空模式，结论化为普通倍数计数的误差 $<1$。\(\square\)
+两个小数部分均属于 $\{0,1/d,\ldots,(d-1)/d\}$，故更精确地有
+\[
+ |M_{L,U}(d)-N/d|\le 1-1/d<1.
+\]
+这对任意有符号整数端点 $L\le U$ 都成立。三角不等式遂给出精细界
+\[
+ |n_A-N\delta_A|\le\sum_{J\subseteq A^c}(1-1/d_J)
+ <2^{|A^c|}=2^{K-|A|}.
+\]
+第一个不等式可在不同容斥项间松弛；单项 $d$ 的常数 $1-1/d$ 在单点区间 $[d,d]$ 达到，因此单项常数最优，但不表示容斥求和界最优或各项误差能同时达到端点。$K=0$ 时唯一项 $d=1$，精细右端为 $0$，实际误差也恰为 $0$。\(\square\)
 
-该误差仅依赖被排除指标数 $K-|A|$，不依赖全局周期 $\ell=\operatorname{lcm}(r_1,\ldots,r_K)$；当 $2^{K-|A|}<\ell$ 时它比 §11.12 的 $O(\ell)$ 形式更强，否则只是另一种显式界，并非总是更小。若 $K=K(X)$ 无统一控制，$2^{K-|A|}$ 仍不能充当零密度估计。此为精确容斥加倍数计数的有限组合推论，不产生任何解析 Goldbach 输入。
+粗界 $2^{K-|A|}$ 不依赖全局周期 $\ell=\operatorname{lcm}(r_1,\ldots,r_K)$；精细预算 $\sum_J(1-1/d_J)$ 则依赖各容斥模数，其中每个 $d_J\mid\ell$，但无需枚举完整周期即可计算。由 $d_J\le\ell$ 另得统一界
+\[
+ |n_A-N\delta_A|\le\sum_J(1-1/d_J)\le2^{K-|A|}(1-1/\ell)<2^{K-|A|},
+\]
+对 $\ell=1$ 亦正确，右边精细化为 $0$。还可将 $J=\varnothing$ 的项单独保留，因为 $d_\varnothing=q_A$：
+\[
+ \sum_J(1-1/d_J)\le(2^{K-|A|}-1)(1-1/\ell)+(1-1/q_A).
+\]
+当 $\ell>1$ 时，中间预算 $\sum_J(1-1/d_J)\le2^{K-|A|}(1-1/\ell)$ 取等当且仅当 $q_A=\ell$（等价于所有 $d_J=\ell$）；$\ell=1$ 时两侧均为零且 $q_A=\ell$。这只谈预算界本身的等号，不代表实际 discrepancy $|n_A-N\delta_A|$ 也达到预算；例如 conductors $(3)$、$A=\{1\}$、区间 $[1,1]$ 的统一预算为 $2/3$，实际 discrepancy 仅 $1/3$。若 $q_A<\ell$，保留空项的式子严格优于统一替换每项的界。逐项实际求和界可能比两种统一式都强；这些都只用有限容斥和倍数取整。单项常数最优不代表容斥求和常数最优。当 $2^{K-|A|}<\ell$ 时，旧粗界本身比 §11.12 的 $O(\ell)$ 形式更强。若 $K=K(X)$ 无统一控制，这些量仍不能自动充当零密度估计。新增测试对有符号端点的小网格用直接整除枚举验证精细求和界、统一全周期界及保留空项界，并对每个 $d\le12$ 验证单模数常数 $1-1/d$ 可由单点区间达到。此为精确容斥加倍数计数的有限组合推论，不产生任何解析 Goldbach 输入。
 
 作为对 Pintz 高 LCM 删类的条件性精化，固定 $Q>0$，令
 $\mathcal H_Q=\{A:q_A>Q\}$、$\Delta_Q=\sum_{A\in\mathcal H_Q}\delta_A$，并令
@@ -657,8 +725,30 @@ $E_Q=\sum_{A\in\mathcal H_Q}2^{K-|A|}$。逐模式求和得到
  \qquad
  0\le\delta_A\le q_A^{-1},\quad
  \Delta_Q\le\sum_{A\in\mathcal H_Q}q_A^{-1}
- \le\frac{|\mathcal H_Q|}{Q}.
+\le\frac{|\mathcal H_Q|}{Q}.
 \]
+由 §11.16 的保留空项界还得到
+\[
+ \left|\#\{m\in[L,U]:q_{I(m)}>Q\}-N\Delta_Q\right|
+ \le E_Q^*:=\sum_{A\in\mathcal H_Q}
+ \left[(2^{K-|A|}-1)(1-1/\ell)+(1-1/q_A)\right].
+\]
+该式只由逐模式 discrepancy 求和与三角不等式推出，不假设模式误差独立或相消；$\mathcal H_Q=\varnothing$ 或 $\ell=1$ 时误差预算为 $0$。这是非严格的双侧误差界，结合 $n_H\in\mathbb Z$ 给出
+\[
+ \max\{0,\lceil N\Delta_Q-E_Q^*\rceil\}\le n_H\le
+ \min\{N,\lfloor N\Delta_Q+E_Q^*\rfloor\}.
+\]
+整数端点仍按非严格 ceil/floor 处理，不能把上界改写成严格式的 ceiling-minus-one。另由每个模式的严格误差 $|n_A-N\delta_A|<2^{K-|A|}$，有互补整数括号
+\[
+ \max\!\left\{0,\sum_{A\in\mathcal H_Q}
+  (\lfloor N\delta_A-2^{K-|A|}\rfloor+1)\right\}
+ \le n_H\le
+ \min\!\left\{N,\sum_{A\in\mathcal H_Q}
+  (\lceil N\delta_A+2^{K-|A|}\rceil-1)\right\}.
+\]
+空高模式集的两个和都约定为 $0$。聚合括号与逐模式括号都合法，故下界可取二者及 $0$ 的最大、上界可取二者与 $N$ 的最小。signed endpoint bracket 另给可计算的合法整数括号；可以再逐侧取最强已证界。当前未证明 signed bracket 与精细聚合括号之间的普遍支配关系，也未给出双向互不支配的证据，故不作该类断言。测试在小导体网格核验非严格聚合 ceil/floor、严格逐模式整数化以及与 signed bracket 取小后的覆盖，并对小导体列、严格阈值与含负端点区间独立直算高模式计数/密度差，核验空集与全单位导体边界。
+**比较审计的已证边界**：导体 $(2)$、$Q=1$、区间 $[1,1]$ 时，$\Delta_Q=1/2$、$E_Q^*=1/2$，聚合整数上界为 $1$，而 signed bracket 上界为真实值 $0$，故聚合界并非总不劣于 signed bracket。反向支配仍未解决；有限搜索没有找到反例并非证明。尤其不能用“每个 signed endpoint 原始预算都不超过 $\sum_d|c_d|(1-1/d)$”来证明支配：在同一导体的区间 $[2,2]$，正系数 $c_2=1$、$b=\{U/2\}=0$，右端预算 $1-b=1$ 已超过单模数绝对误差界 $1/2$。该 raw endpoint 预算搭配严格不等式使用，须再正确整数化，不能混同为真实 discrepancy。新增回归固定这两个例子，不将其外推为普遍比较定理。
+
 这可在实际固定导体列上比较 pattern-specific 密度与粗糙 $1/q_A$ 预算；若 $N\Delta_Q$ 与 $E_Q$ 都有目标尺度所需的小界，则对应高 LCM 类也有该界。没有一般无条件改进保证：$E_Q$ 汇总可高达 $3^K$，且 $\Delta_Q$ 仍可能只给 $2^K/Q$ 级粗界；$K$、导体列或共同 $P$ 随目标块变化时必须保持同一 block 的量词一致。此式不替代 Pintz (2.27)–(2.30) 的零密度估计。
 
 ### 11.17 有限目标块的异常预算空集准则
@@ -698,7 +788,7 @@ $M_A=\{m\in I:I(m)=A\}$。对每个模式 $A$，设 $H_A\subseteq M_A$ 是一个
 逐模式先利用整数性可 sharpen 为
 \[
  |H_Q|\le \sum_{q_A>Q}
- \min\left\{\lfloor b_A\rfloor,
+ \min\left\{N,\lfloor b_A\rfloor,
  \left\lceil N\delta_A+2^{K-|A|}\right\rceil-1\right\},
  \qquad N=U-L+1.
 \]
@@ -712,6 +802,14 @@ $N\delta_A+2^{K-|A|}<1$，则所有这些模式类本身为空。
 \]
 若模式类上有 $\nu_m\le\nu_A^{\max}$，可再以
 $\nu_A^{\max}(N\delta_A+2^{K-|A|})$ 控制其总权重。
+
+若另有模式内逐目标权重 $\nu_m\ge0$ 及该模式坏权预算 $B_A$，将 $\{\nu_m:m\in M_A\}$ 升序排列为 $\nu_{A,(1)}\le\cdots\le\nu_{A,(|M_A|)}$，并在 $0\le k\le|M_A|$ 中定义
+\[
+ k_A=\max\left\{k:\sum_{i=1}^k\nu_{A,(i)}\le B_A\right\}.
+\]
+则有 $|H_A|\le k_A$。由 §11.16 另知 $|M_A|<x_A:=N\delta_A+2^{K-|A|}$，故 $|M_A|\le\lceil x_A\rceil-1$；但当权重列枚举完整 $M_A$ 时，$k_A\le|M_A|$，所以 discrepancy 给出的 mode-size cap 对该排序界只是冗余校验。若所有目标权重皆为同一正数 $\nu_A$，定义本身给出 $k_A=\min\{|M_A|,\lfloor B_A/\nu_A\rfloor\}$；零权允许保留在最小前缀中，并不会破坏证明。注意这是一个**条件性有限组合桥**，需要实际逐点权重和逐模式坏权预算：若把单个全局坏权预算 $W$ 用作每个模式的局部上界并求和，所得 $\sum_A k_A(W)$ 仍是安全但可能很松的上界（每个真实模式坏权当然不超过全局 $W$），不能误称为尖锐或把 $W$ 分配多次。若只有全局 $W$，对全部目标权重统一排序给出安全但可能较松的基数上界。若另有真正作用于坏子集的整数容量 $c_A$，则容量约束下的精确最大坏数可这样求：每模式先保留其 $c_A$ 个最小权重候选，再将所有候选合并升序，取预算 $W$ 内最长前缀；任取某模式 $k$ 个目标都不如其最轻 $k$ 个便宜，故该算法最优。测试以小模式权重列穷举全部子集作 oracle，并用两个各有一个单位权目标、共享 $W=1$ 的例子展示：给每模式分别使用 $W$ 后求和得到安全但较松的 2，而全局容量约束排序精确给 1。现有 §11.18 discrepancy 界只控制 mode size，不提供 $B_A$ 或目标权重来源，因此本式尚未接入任何解析输入。
+
+**容量语义校正**：上段容量池化算法的 $c_A$ 必须是坏子集 $H_A$ 的上界，而非完整模式总大小 $|M_A|$ 的另一个估计。当权重候选列完整枚举 $M_A$ 时，单独用模式大小 cap 再池化不会进一步收紧全局权重排序；先前把三个目标权重与“模式总大小至多一”并置的 toy 测试前提不一致，现已改写为独立的坏子集基数 cap。
 
 这是有限模式和集合计数的条件性精化；没有逐模式预算 $b_A$ 时，它退化为 §11.16 的聚合界，不提供无条件解析增益。它不能替代 Pintz 的零密度、Case 或 $S_0$ 输入，也不把 toy 预算转成强哥德巴赫结论。
 
@@ -727,7 +825,13 @@ $\nu_A^{\max}(N\delta_A+2^{K-|A|})$ 控制其总权重。
 \]
 每个 $B_j<1$ 时所列块逐块无坏点；$\sum_jB_j<1$ 也强制这些块上的坏集并为空。若 $\sum_j\lfloor B_j\rfloor<\sum_j|M_j|$，至少有一个 good 目标。证明是各坏集基数为整数，逐项不超过 $\lfloor B_j\rfloor$，再用并集次可加性。
 
-以上不覆盖所列块族之外的低端目标；若要推出至 $X$ 的全局异常集清零，低端必须另行核查或加上相应预算。加权版假设块 $j$ 中 $\nu_m\ge\nu_{*,j}>0$，且坏权预算 $W_j$ 有限非负，则 $|E_j|\le\lfloor W_j/\nu_{*,j}\rfloor$。该准则不能将正幂级别的 Pintz 预算自动转成小于 $1$ 的有限预算。
+以上不覆盖所列块族之外的低端目标；若要推出至 $X$ 的全局异常集清零，低端必须另行核查或加上相应预算。加权版假设块 $j$ 中 $\nu_m\ge\nu_{*,j}>0$，且坏权预算 $W_j$ 有限非负，则 $|E_j|\le\min\{|M_j|,\lfloor W_j/\nu_{*,j}\rfloor\}$；逐块取整后相加可给所列块族的总坏数上界。新增 helper 与有理数测试核验每块独立取整、权重阈值取等及刚低于整数阈值的情形；它只落实该有限组合式，不增加解析预算。该准则不能将正幂级别的 Pintz 预算自动转成小于 $1$ 的有限预算。
+
+若已知各个体权重本身而非统一正下界，还可得到有限的最优基数预算。给定有限权重列 $0\le w_{(1)}\le\cdots\le w_{(n)}$，定义
+\[
+ k_* = \max\left\{k\in\{0,\ldots,n\}:\sum_{i=1}^k w_{(i)}\le W\right\}.
+\]
+任何满足 $\sum_{m\in E}\nu_m\le W$ 的坏集都有 $|E|\le k_*$：若取 $k$ 个不同目标，其权重和至少是 $k$ 个最小权重之和。此界对仅给出的有限权重列是尖锐的，因为取最小的 $k_*$ 个目标即可达到该 cardinality budget。相较粗界 $\lfloor W/\nu_*\rfloor$（当所有 $w_i\ge\nu_*>0$），有 $k_*\le\min(n,\lfloor W/\nu_*\rfloor)$，有时严格更小。测试通过小规模有理权重列的所有子集穷举作独立 oracle；这仍是有限组合优化，不提供权重来源或 Goldbach 异常集估值。
 
 ### 11.20 有限 Goldbach toy 实验（计算验证，非定理）
 
@@ -759,7 +863,7 @@ $\nu_A^{\max}(N\delta_A+2^{K-|A|})$ 控制其总权重。
  \lfloor N\delta_A-2^{K-|A|}\rfloor+1-\lfloor b_A\rfloor\right\}.
 \]
 
-**证明**：严格不等式 $n_A>N\delta_A-e_A$ 且 $n_A\in\mathbb Z$ 给出 $n_A\ge\lfloor N\delta_A-e_A\rfloor+1$；同时 $|H_A|\le\lfloor b_A\rfloor$。相减并以非负性截断，再对互不相交模式求和。该界可与 §11.18 的坏目标上界互补，但不估计 $b_A$ 或实际模式密度，也不能单独推出 Goldbach 全称结论。
+**证明**：严格不等式 $n_A>N\delta_A-e_A$ 且 $n_A\in\mathbb Z$ 给出 $n_A\ge\lfloor N\delta_A-e_A\rfloor+1$；同时 $|H_A|\le\lfloor b_A\rfloor$。相减并以非负性截断，再对互不相交模式求和。$b_A$ 达到或超过模式实际规模时下界归零；不可实现模式亦不贡献正下界。测试增加了分数预算、达到/超过模式大小的坏预算及重复索引造成空模式的边界例；另在 2,400 组小导体/区间/阈值/预算组合上用逐目标余数分组作独立 oracle，核验 good 下界不超过任意允许坏点预算下的最坏 good 计数。该界可与 §11.18 的坏目标上界互补，但不估计 $b_A$ 或实际模式密度，也不能单独推出 Goldbach 全称结论。
 
 ### 11.22 利用低 LCM 补集的双侧高模式误差界
 
@@ -915,7 +1019,9 @@ Cantelli 的简证：对 $a=n-M_1>0$ 和 $Y=q-M_1$，事件 $Y\ge a$ 蕴含 $(Y+
  \qquad
  B_L=\sum_{c_d>0}c_da_d+\sum_{c_d<0}|c_d|(1-a_d).
 \]
-若至少一个 $c_d>0$，则 $n_H<N\Delta_H+B_U$；若至少一个 $c_d<0$，则 $n_H<N\Delta_H+B_L$。因此可将各自严格式整数化为 $\lceil N\Delta_H+B\rceil-1$；没有严格符号的一侧使用 $\lfloor N\Delta_H+B\rfloor$，再与 $N$ 及另一侧界取小。若所有 $c_d=0$，则 $h_H\equiv0$，尾数精确为零。又 $B_U,B_L\le\sum_d|c_d|=:S_H\le\sum_{A\in H}2^{K-|A|}=E_H$，其中第一步由端点小数部分界，第二步由按 $d$ 合并前的三角不等式。因此合并不会劣于 §11.16 逐模式误差，若 lcm 项相消则可严格改善。更强地，所给上界也不大于 §11.22 的既有双侧误差界（$Q>0$）：合并预算中 $B_U\le S_H\le E_H$。若合并系数不全为零，则 $\Delta_H=\sum_dc_d/d\ge0$ 强迫至少一个 $c_d>0$（否则该和严格为负），故 $B_U$ 给出严格不等式 $n_H<N\Delta_H+B_U$；其整数化不大于 §11.22 用 $E_H$ 得到的高侧候选。§11.22 再与补集候选取小，故仍不低于本界。若所有 $c_d=0$ 或没有高模式，本界为精确 $0$；若没有低模式，§11.22 的界为总数 $N$，结论亦成立。
+若至少一个 $c_d>0$，则 $n_H<N\Delta_H+B_U$；若至少一个 $c_d<0$，则 $n_H<N\Delta_H+B_L$。因此可将各自严格式整数化为 $\lceil N\Delta_H+B\rceil-1$；没有严格符号的一侧使用 $\lfloor N\Delta_H+B\rfloor$，再与 $N$ 及另一侧界取小。若所有 $c_d=0$，则 $h_H\equiv0$，尾数精确为零。又 $B_U,B_L\le\sum_d|c_d|=:S_H\le\sum_{A\in H}2^{K-|A|}=E_H$，其中第一步由端点小数部分界，第二步由按 $d$ 合并前的三角不等式。因此合并不会劣于 §11.16 的粗聚合误差预算，若 lcm 项相消则可严格改善。这不声称支配 §11.16 后来增加的精细预算或逐模式分别取整之和。
+
+**双侧比较补证（2026-12-22，有限组合事实）**：所给上界也不大于 §11.22 的粗高/低侧双候选最小值（$Q>0$），但必须分别比较两侧，不能只由高侧比较推出。设 $Q\ge1$。高模式每个容斥项的模数 $d\ge q_A>Q\ge1$，故 $c_1=0$。全部模式的容斥展开在按模数合并前就相消为恒等式 $1$，所以补指标 $1-h_H$ 的合并系数是 $\widetilde c_d=\mathbf1_{d=1}-c_d$。于是 $\sum_d|\widetilde c_d|=1+S_H$，再由合并前后的三角不等式得 $1+S_H\le E_L$，其中 $E_L=\sum_{A\notin H}2^{K-|A|}$。已有 $B_U\le S_H\le E_H$，故同时有 $B_U\le E_H$ 和 $B_U<E_L$。若 $c\not\equiv0$，由 $\Delta_H=\sum_dc_d/d\ge0$ 知至少一个系数为正，因此 $B_U$ 对应严格上界；其整数化 $\lceil N\Delta_H+B_U\rceil-1$ 同时不大于 $\lceil N\Delta_H+E_H\rceil-1$ 与 $\lceil N\Delta_H+E_L\rceil-1$。再与 $N$ 取小即得所需比较。若 $c\equiv0$，本界为精确 $0$。若 $0<Q<1$，因所有 $q_A\ge1$，全部模式均为高模式、低侧为空，高模式数精确为 $N$；按 §11.22 对空低侧的精确处理，截断上界为 $N$。该补证仅涉及粗预算 $E_H,E_L$，不解决 §11.16 精细聚合界与 signed bracket 的反向支配问题。
 
 例导体 $(2,3)$、$Q=1$ 时 $h_H(m)=\mathbf1_{2\mid m}+\mathbf1_{3\mid m}-\mathbf1_{6\mid m}$，故 $c_2=c_3=1,c_6=-1$，$S_H=3$ 而逐模式误差预算 $E_H=5$。在 $[1,30]$ 上 $\Delta_H=2/3$、$N\Delta_H=20$，$a_2=a_3=a_6=0$，故 $B_L=1$，严格界得 $n_H<21$，即 $n_H\le20$；实际计数恰为 20。该端点敏感的有限组合估计没有新渐近幂次，也不改善任何 Pintz 解析输入。测试在多个导体列、阈值和小区间上与直接逐目标计数比较。
 
@@ -963,8 +1069,8 @@ Cantelli 的简证：对 $a=n-M_1>0$ 和 $Y=q-M_1$，事件 $Y\ge a$ 蕴含 $(Y+
 \[
  n_H(I)=N\Delta+D(I).
 \]
-§11.31 给出 $D(I)\le E_j(I)$（$j=L,U$ 对应左右端点形成的两个合法 signed 上预算；按系数符号决定严格/非严格整数化）。若完整周期矩或支撑 LP 证明某个预算 $B$ 满足 $\Delta\le B$，代入任一端点括号即得 $n_H(I)\le NB+E_j(I)$。每个整数化函数 $F_j(x)$ 都是单调的：非严格侧为 $\lfloor Nx+E_j\rfloor$，严格侧为 $\lceil Nx+E_j\rceil-1$，故 $B\ge\Delta$ 蕴含 $\min_jF_j(B)\ge\min_jF_j(\Delta)$。因此，固定导体列下若精确周期尾密度 $\Delta$ 已知，矩预算代入 signed bracket 不可能普遍优于 exact signed bracket；再与其他独立矩候选取 min 只是合法上界的整理。对下界同理，若密度下界 $b\le\Delta$，将 $b$ 代入 $N\Delta-E$ 只会降低下界候选；矩尾上界通常也不提供密度下界。
+§11.31 给出 $D(I)\le E_j(I)$（$j=L,U$ 对应左右端点形成的两个合法 signed 上预算；按系数符号决定严格/非严格整数化）。若完整周期矩或支撑 LP 证明某个预算 $B$ 满足 $\Delta\le B$，代入任一端点括号即得 $n_H(I)\le NB+E_j(I)$。固定端点与严格标记后，非严格上界整数化为 $F_{ns}(x)=\lfloor Nx+E\rfloor$，严格上界为 $F_s(x)=\lceil Nx+E\rceil-1$；二者对 $x$ 均单调不减，故 $B\ge\Delta$ 蕴含 $\min_jF_j(\Delta)\le\min_jF_j(B)$，截断到 $[0,N]$ 后仍成立。因此，固定导体列下若精确周期尾密度 $\Delta$ 已知，矩预算代入 signed bracket 不可能普遍优于 exact signed bracket；再与其他独立矩候选取 min 只是合法上界的整理。下界候选也分别是 $\lceil Nx-E\rceil$（非严格）与 $\lfloor Nx-E\rfloor+1$（严格），同样单调不减；若已知密度下界 $b\le\Delta$，将 $b$ 代入只会降低下界候选。测试增加了这些四种取整函数跨整数格点的单调性回归，并核对整数 $z$ 处严格不等式 $n<z$ 对应 $\lceil z\rceil-1=z-1$，不是 $\lfloor z\rfloor$。矩尾上界通常也不提供密度下界。
 
-反之，完整周期尾预算 $B$ 单独不是任意局部区间的尾密度上界。导体 $(2,3)$、$Q=2$ 时一周期 $q=(1,2,3,2,1,6)$，support-moment LP 给 $B=8/15$（仿射界 $3/4$），但单点区间 $I=[6,6]$ 的尾率为 $1>B$。在完整周期 $[1,6]$ 上，对每个 $d\mid T$ 有 $a_d=b_d=0$；此例合并后仅 $c_3=1$，故左端点上预算 $U_L=0$（非严格侧），signed bracket 给出 $n_H\le N\Delta=2$，即真实尾数 $2$。LP 只会给 $NB=16/5$，向下取整为 $3$。若基线只有较粗一阶预算 $B_1=3/4$，用 LP 值替换为 $8/15$ 确使同一 $NB+E_j$ 的中心项减少 $13N/60$；这是相对粗预算的严格 plug-in 改进，而非相对已知精确 $\Delta$ 的联合增益。
+反之，完整周期尾预算 $B$ 单独不是任意局部区间的尾密度上界。导体 $(2,3)$、$Q=2$ 时一周期 $q=(1,2,3,2,1,6)$，support-moment LP 给 $B=8/15$（仿射界 $3/4$），但单点区间 $I=[6,6]$ 的尾率为 $1>B$。在完整周期 $[1,6]$ 上，对每个 $d\mid T$ 有 $a_d=b_d=0$；此例合并后仅 $c_3=1$，故左端点上预算 $U_L=0$（非严格侧），signed bracket 给出 $n_H\le N\Delta=2$，即真实尾数 $2$。将 LP $B=8/15$ 代入时，单看非严格整数候选为 $\lfloor NB\rfloor=3$，另一严格候选为 $\lceil NB+1\rceil-1=4$，故 bracket 的最小上界为 $3$；精确 $\Delta$ 则给两个候选均为 $2$。若基线只有较粗一阶预算 $B_1=3/4$，两个候选为 $4,5$，其最小值 $4$；以 LP 值替换确使同一 $NB+E_j$ 的中心项减少 $13N/60$。这是相对粗预算的严格 plug-in 改进，而非相对已知精确 $\Delta$ 的联合增益。
 
 真正更紧的联合 LP 可以保留区间 residue weights、各 $d$ 的偏差 $\eta_d$ 与矩约束，但这加入标量矩预算和端点预算之外的新相关信息；逐项用绝对端点预算替代 $\eta_d$ 会丢失相关性。任何协同增益均需证明额外的区间层相关约束。以上是有限模型中的边界说明，不是新的解析数论定理或 Goldbach 输入。回归测试用 $(2,3)$ 的单点 $[6,6]$ 与完整周期 $[1,6]$ 对照，确认不能将周期 LP 密度直接移植为任意区间比例，并直接断言完整周期 signed bracket 返回精确括号 $(2,2)$。

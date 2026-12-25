@@ -51,8 +51,21 @@ class Case78PartitionTests(unittest.TestCase):
         # decreasing lambda_1 makes the required u threshold larger.
         self.assertGreater(Fraction(1, 100) ** (-3 * c), critical_u)
 
+    def test_min_cap_threshold_lambda_and_coefficient_boundary(self):
+        # The exponent v=lambda^(-3c) is the quantity inside the outer
+        # double exponential q0=exp(exp(v)).  These exact rational cases check
+        # the sign/domain boundaries without numerically evaluating exp.
+        self.assertEqual(Fraction(1) ** (-3 * Fraction(7, 5)), 1)
+        self.assertEqual(Fraction(25) ** (-3 * Fraction(0)), 1)
+        self.assertEqual(Fraction(2) ** (-3), Fraction(1, 8))
+        # For lambda>1,c>0, A<0 and v<1, so e<q0<e^e.  The usual Case 8
+        # restriction q>e^e then lies wholly past the cap threshold.
+        v = Fraction(1, 8)
+        self.assertGreater(v, 0)
+        self.assertLess(v, 1)
+
     def test_combining_min_cap_with_fixed_table_floor(self):
-        # If Theorem G supplies only min(A,B) and a table supplies L, their
+        # If one source supplies min(A,B) and a table supplies L, their
         # combined lower bound is max(min(A,B), L). It equals max(A,L) iff
         # A<=L or B>=A. Check this algebraic identity on a rational grid.
         levels = tuple(Fraction(k, 2) for k in range(0, 11))
@@ -62,8 +75,22 @@ class Case78PartitionTests(unittest.TestCase):
                     combined = max(min(A, B), L)
                     target = max(A, L)
                     self.assertEqual(combined == target,
-                                     A <= L or B >= A,
-                                     msg=(A, B, L, combined, target))
+                                      A <= L or B >= A,
+                                      msg=(A, B, L, combined, target))
+
+    def test_min_cap_saturation_boundary_and_strict_failure_case(self):
+        # Exact iff boundary: A=L saturates for all B; B=A saturates for all L.
+        A = Fraction(7, 3)
+        for B in (Fraction(-5), Fraction(0), Fraction(9)):
+            self.assertEqual(max(min(A, B), A), max(A, A))
+        for L in (Fraction(-2), Fraction(0), Fraction(4)):
+            self.assertEqual(max(min(A, A), L), max(A, L))
+
+        # In the strict complementary region A>L and B<A, equality fails.
+        L, B = Fraction(1), Fraction(2)
+        self.assertLess(L, A)
+        self.assertLess(B, A)
+        self.assertLess(max(min(A, B), L), max(A, L))
 
 
 if __name__ == "__main__":

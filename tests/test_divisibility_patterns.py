@@ -174,6 +174,27 @@ def high_lcm_pattern_budget(lower, upper, conductors, threshold):
     return (total_count, density_budget, error_budget, reciprocal_budget)
 
 
+def high_lcm_refined_pattern_error_budget(conductors, threshold):
+    """Return the summed §11.16 refined discrepancy budget for q_A>Q."""
+    conductors = tuple(conductors)
+    if not _valid_conductors(conductors):
+        raise ValueError("conductors must be positive integers")
+    if not _is_int_not_bool(threshold) or threshold < 0:
+        raise ValueError("threshold must be a nonnegative integer")
+    period = pattern_period(conductors)
+    error_budget = Fraction(0)
+    for mask in range(1 << len(conductors)):
+        pattern = tuple(i for i in range(len(conductors))
+                        if mask & (1 << i))
+        q = pattern_lcm(pattern, conductors)
+        if q <= threshold:
+            continue
+        term_count = 1 << (len(conductors) - len(pattern))
+        error_budget += ((term_count - 1) * (1 - Fraction(1, period))
+                         + (1 - Fraction(1, q)))
+    return error_budget
+
+
 def consolidated_high_lcm_interval_bound(lower, upper, conductors, threshold):
     """Bound high-LCM targets after merging equal-modulus IE coefficients.
 
@@ -738,7 +759,9 @@ def mode_specific_high_lcm_bound(lower, upper, conductors, threshold,
         ceil_size_minus_one = ((size_bound.numerator +
                                 size_bound.denominator - 1) //
                                size_bound.denominator) - 1
-        total += max(0, min(floor_budget, ceil_size_minus_one))
+        interval_size = upper - lower + 1
+        total += max(0, min(interval_size, floor_budget,
+                            ceil_size_minus_one))
     return total
 
 
@@ -805,6 +828,44 @@ def scaled_pattern(m, conductors, multiplier):
 
 
 class DivisibilityPatternTests(unittest.TestCase):
+    def test_signed_bracket_integerizations_are_monotone_and_strict_at_integers(self):
+        # For fixed N>0 and E, all signed endpoint candidates are monotone
+        # in the density input x.  Thus replacing exact Delta by an upper
+        # budget B>=Delta cannot tighten an upper bracket.  Include exact
+        # integer arguments, where strict n<z must round to ceil(z)-1.
+        def floor_fraction(x):
+            return x.numerator // x.denominator
+
+        def ceil_fraction(x):
+            return -((-x.numerator) // x.denominator)
+
+        def upper_nonstrict(x, N, E):
+            return floor_fraction(N * x + E)
+
+        def upper_strict(x, N, E):
+            return ceil_fraction(N * x + E) - 1
+
+        def lower_nonstrict(x, N, E):
+            return ceil_fraction(N * x - E)
+
+        def lower_strict(x, N, E):
+            return floor_fraction(N * x - E) + 1
+
+        self.assertEqual(upper_nonstrict(Fraction(1), 1, Fraction(0)), 1)
+        self.assertEqual(upper_strict(Fraction(1), 1, Fraction(0)), 0)
+        self.assertEqual(lower_nonstrict(Fraction(1), 1, Fraction(0)), 1)
+        self.assertEqual(lower_strict(Fraction(1), 1, Fraction(0)), 2)
+
+        densities = tuple(Fraction(i, 12) for i in range(25))
+        for N in range(1, 6):
+            for E in (Fraction(0), Fraction(1, 3), Fraction(2)):
+                for x, y in zip(densities, densities[1:]):
+                    with self.subTest(N=N, E=E, x=x, y=y):
+                        for candidate in (upper_nonstrict, upper_strict,
+                                          lower_nonstrict, lower_strict):
+                            self.assertLessEqual(candidate(x, N, E),
+                                                 candidate(y, N, E))
+
     def test_each_positive_integer_has_one_unique_pattern(self):
         conductors = (2, 3, 5, 7)
         classes = pattern_classes(120, conductors)
@@ -956,6 +1017,92 @@ class DivisibilityPatternTests(unittest.TestCase):
         )
         self.assertEqual(count, direct)
 
+    def test_high_lcm_refined_error_budget_controls_aggregate_discrepancy(self):
+        for conductors in ((), (1,), (1, 1), (2, 3), (1, 2, 2), (2, 3, 5)):
+            for threshold in (0, 1, 2, 5, 6):
+                refined = high_lcm_refined_pattern_error_budget(
+                    conductors, threshold)
+                old_error = sum(
+                    1 << (len(conductors) - mask.bit_count())
+                    for mask in range(1 << len(conductors))
+                    if pattern_lcm(
+                        tuple(i for i in range(len(conductors))
+                              if mask & (1 << i)), conductors) > threshold)
+                self.assertLessEqual(refined, old_error)
+                for lower, upper in ((-5, 5), (1, 20), (4, 4)):
+                    N = upper - lower + 1
+                    actual = Fraction(0)
+                    density = Fraction(0)
+                    strict_mode_lower = 0
+                    strict_mode_upper = 0
+                    for mask in range(1 << len(conductors)):
+                        pattern = tuple(i for i in range(len(conductors))
+                                        if mask & (1 << i))
+                        if pattern_lcm(pattern, conductors) > threshold:
+                            mode_count = sum(
+                                tuple(i for i, r in enumerate(conductors)
+                                      if m % r == 0) == pattern
+                                for m in range(lower, upper + 1))
+                            actual += mode_count
+                            density += pattern_density(conductors, pattern)
+                            e = 1 << (len(conductors) - len(pattern))
+                            x = N * pattern_density(conductors, pattern) + e
+                            y = N * pattern_density(conductors, pattern) - e
+                            strict_mode_lower += (
+                                y.numerator // y.denominator + 1)
+                            strict_mode_upper += (
+                                -((-x.numerator) // x.denominator) - 1)
+                    self.assertLessEqual(
+                        abs(actual - N * density), refined,
+                        msg=(conductors, threshold, lower, upper,
+                             actual, density, refined))
+                    real_cap = N * density + refined
+                    integer_cap = real_cap.numerator // real_cap.denominator
+                    self.assertLessEqual(actual, integer_cap)
+                    lower_real = N * density - refined
+                    aggregate_lower = max(
+                        0, -((-lower_real.numerator) // lower_real.denominator))
+                    self.assertGreaterEqual(actual, aggregate_lower)
+                    self.assertGreaterEqual(actual,
+                                            max(0, strict_mode_lower))
+                    self.assertLessEqual(actual,
+                                         min(N, strict_mode_upper))
+                    if lower > 0:
+                        signed_upper = consolidated_high_lcm_interval_bracket(
+                            lower, upper, conductors, threshold)[1]
+                        # Both bounds are valid integer upper bounds, so their
+                        # minimum remains valid and can combine distinct
+                        # aggregate and signed-endpoint information.
+                        self.assertLessEqual(actual,
+                                             min(integer_cap, signed_upper))
+
+    def test_high_lcm_refined_error_budget_empty_and_unit_edges(self):
+        self.assertEqual(high_lcm_refined_pattern_error_budget((), 1), 0)
+        self.assertEqual(high_lcm_refined_pattern_error_budget((1, 1), 1), 0)
+        self.assertEqual(high_lcm_refined_pattern_error_budget((2, 3), 6), 0)
+        with self.assertRaises(ValueError):
+            high_lcm_refined_pattern_error_budget((2, 0), 1)
+        with self.assertRaises(ValueError):
+            high_lcm_refined_pattern_error_budget((2,), -1)
+
+    def test_signed_upper_can_improve_refined_aggregate_without_candidate_domination(self):
+        # On [1,1] the refined aggregate cap is one while signed endpoints
+        # certify the exact zero.  This is one direction, not evidence that
+        # neither construction universally dominates the other.
+        error = high_lcm_refined_pattern_error_budget((2,), 1)
+        self.assertEqual(error, Fraction(1, 2))
+        real_cap = Fraction(1, 2) + error
+        self.assertEqual(real_cap.numerator // real_cap.denominator, 1)
+        self.assertEqual(consolidated_high_lcm_interval_bracket(
+            1, 1, (2,), 1)[:2], (0, 0))
+        # Nor does every raw endpoint budget lie below the per-divisor grid
+        # error cap. On [2,2], c_2=1 and b={2/2}=0 give U_U=1>1/2.
+        # It is a strict endpoint relaxation; integerization is a separate step.
+        raw_right_endpoint_budget = 1 - Fraction(2 % 2, 2)
+        self.assertGreater(raw_right_endpoint_budget, error)
+        self.assertEqual(consolidated_high_lcm_interval_bracket(
+            2, 2, (2,), 1)[:2], (1, 1))
+
     def test_mode_specific_high_lcm_bound_respects_supplied_budgets(self):
         conductors = (2, 3, 5)
         lower, upper, threshold = 1, 180, 5
@@ -1005,6 +1152,26 @@ class DivisibilityPatternTests(unittest.TestCase):
             1, 10, (2,), 1, {(0,): 3}), 2)
         self.assertEqual(mode_specific_high_lcm_good_lower_bound(
             1, 10, (2,), 1, {}), 0)
+        # Strict integerization remains valid at integral and negative values.
+        self.assertEqual(
+            (Fraction(5) - 1).numerator // (Fraction(5) - 1).denominator + 1,
+            5)
+        self.assertEqual(
+            (Fraction(-2)).numerator // Fraction(-2).denominator + 1, -1)
+        # Fractional budgets floor before subtraction; budgets at/above the
+        # exact mode size leave no certified good target.
+        self.assertEqual(mode_specific_high_lcm_good_lower_bound(
+            1, 10, (2,), 1, {(0,): Fraction(2, 3)}), 5)
+        self.assertEqual(mode_specific_high_lcm_good_lower_bound(
+            1, 10, (2,), 1, {(0,): 3}), 2)
+        self.assertEqual(mode_specific_high_lcm_good_lower_bound(
+            1, 10, (2,), 1, {(0,): 5}), 0)
+        self.assertEqual(mode_specific_high_lcm_good_lower_bound(
+            1, 10, (2,), 1, {(0,): 15}), 0)
+        # The contradictory repeated-index pattern is empty; it must not
+        # contribute a positive lower bound even with a large bad budget.
+        self.assertEqual(mode_specific_high_lcm_good_lower_bound(
+            1, 10, (2, 2), 1, {(0,): 10, (1,): 10, (0, 1): 10}), 0)
 
     def test_mode_specific_good_lower_bound_matches_direct_modes(self):
         conductors = (2, 3, 5)
@@ -1025,14 +1192,56 @@ class DivisibilityPatternTests(unittest.TestCase):
                           for pattern, values in grouped.items())
         self.assertLessEqual(lower_bound, direct_good)
 
+    def test_mode_specific_good_lower_bound_small_grid_oracle(self):
+        from itertools import product
+        conductor_lists = ((), (1,), (2,), (2, 2), (2, 3), (2, 3, 4))
+        intervals = tuple((lower, upper)
+                          for lower in range(1, 5)
+                          for upper in range(lower, min(7, lower + 3) + 1))
+        thresholds = (Fraction(1, 2), Fraction(1), Fraction(2),
+                      Fraction(3), Fraction(5))
+        budgets = (Fraction(0), Fraction(1, 2), Fraction(1),
+                   Fraction(3, 2), Fraction(3))
+        checked = 0
+        for conductors, (lower, upper), threshold, budget in product(
+                conductor_lists, intervals, thresholds, budgets):
+            counts = {}
+            for target in range(lower, upper + 1):
+                pattern = divisibility_pattern(target, conductors)
+                if pattern_lcm(pattern, conductors) > threshold:
+                    counts[pattern] = counts.get(pattern, 0) + 1
+            mode_caps = {pattern: min(count, budget.numerator // budget.denominator)
+                         for pattern, count in counts.items()}
+            worst_case_good = sum(
+                count - mode_caps[pattern]
+                for pattern, count in counts.items())
+            lower_bound = mode_specific_high_lcm_good_lower_bound(
+                lower, upper, conductors, threshold, mode_caps)
+            with self.subTest(conductors=conductors, interval=(lower, upper),
+                              threshold=threshold, budget=budget):
+                self.assertLessEqual(lower_bound, worst_case_good)
+                self.assertLessEqual(lower_bound, upper - lower + 1)
+            checked += 1
+        self.assertEqual(checked, 2400)
+
     def test_mode_specific_strict_size_integer_and_noninteger_endpoints(self):
         # For the full (2,3) mode on [1,6], x=N*delta+e=2 exactly.
         # Since the mode count is strictly below x, the correct integer cap is 1.
         self.assertEqual(mode_specific_high_lcm_bound(
             1, 6, (2, 3), 5, {(0, 1): 100}), 1)
+        # A contradictory duplicate-index pattern is impossible, but the
+        # generic discrepancy cap need not identify that: here delta=0,e=2,
+        # x=2, so the strict cap remains 1.  Exact mode enumeration gives 0.
+        self.assertEqual(exact_pattern_count(1, 1, (2, 2), (0,)), 0)
+        self.assertEqual(math.ceil(Fraction(2)) - 1, 1)
         # On [1,1], x=1/6+1=7/6, so ceil(x)-1 is again 1.
         self.assertEqual(mode_specific_high_lcm_bound(
             1, 1, (2, 3), 5, {(0, 1): 100}), 1)
+        # The interval has one target.  Even when the discrepancy allowance
+        # for a singleton mode exceeds one, a separate N cap keeps the bound
+        # within the interval cardinality.
+        self.assertEqual(mode_specific_high_lcm_bound(
+            1, 1, (2, 2, 2), 1, {(0,): 100}), 1)
         self.assertEqual(exact_pattern_count(1, 1, (2, 3), (0, 1)), 0)
         with self.assertRaises(ValueError):
             mode_specific_high_lcm_bound(1, 10, (2,), 1, None)
@@ -1064,6 +1273,40 @@ class DivisibilityPatternTests(unittest.TestCase):
                 11, 210, reduced, pattern)
             self.assertEqual(scaled_count, reduced_count,
                     msg=(pattern, scaled_count, reduced_count))
+
+    def test_even_block_scaled_pattern_counts_use_half_interval(self):
+        # m=2n maps the even targets in [X/2, X] to a half-sized integer
+        # interval.  Pattern membership reduces using 2*C, but the LCM cutoff
+        # remains the original conductor LCM.
+        conductors = (2, 3, 5, 8, 9)
+        multiplier = 7  # C in r_i | C*m; 2*C is used after m=2n.
+        threshold = 12
+        for X in (40, 41):  # Exercise both aligned and unaligned endpoints.
+            lower_n = (X + 3) // 4
+            upper_n = X // 2
+            reduced = reduced_conductors(conductors, 2 * multiplier)
+            patterns = [tuple(i for i in range(len(conductors))
+                              if mask & (1 << i))
+                        for mask in range(1 << len(conductors))]
+            total = 0
+            high_lcm = 0
+            direct_high_lcm = 0
+            for pattern in patterns:
+                exact = exact_pattern_count(
+                    lower_n, upper_n, reduced, pattern)
+                direct_targets = [
+                    n for n in range(lower_n, upper_n + 1)
+                    if divisibility_pattern(2 * multiplier * n,
+                                            conductors) == pattern
+                ]
+                self.assertEqual(exact, len(direct_targets),
+                                 msg=(X, pattern, exact, direct_targets))
+                total += exact
+                if pattern_lcm(pattern, conductors) > threshold:
+                    high_lcm += exact
+                    direct_high_lcm += len(direct_targets)
+            self.assertEqual(total, upper_n - lower_n + 1)
+            self.assertEqual(high_lcm, direct_high_lcm)
 
     def test_reduced_conductor_multiplier_validation(self):
         with self.assertRaises(ValueError):
@@ -1122,6 +1365,109 @@ class DivisibilityPatternTests(unittest.TestCase):
                                       (interval_upper - interval_lower + 1)
                                       * density)
                     self.assertLess(discrepancy, bound)
+
+    def test_pattern_density_discrepancy_includes_negative_integer_endpoints(self):
+        # The proposition is valid for arbitrary integer intervals, not only
+        # positive targets; use direct divisibility as an independent oracle.
+        for conductors in ((), (1,), (2, 3), (2, 2, 5)):
+            for lower, upper in ((-7, -7), (-6, -2), (-1, 3),
+                                 (0, 0), (-4, 5)):
+                N = upper - lower + 1
+                for mask in range(1 << len(conductors)):
+                    pattern = tuple(i for i in range(len(conductors))
+                                    if mask & (1 << i))
+                    count = sum(
+                        tuple(i for i, r in enumerate(conductors)
+                              if m % r == 0) == pattern
+                        for m in range(lower, upper + 1))
+                    density = pattern_density(conductors, pattern)
+                    discrepancy = abs(Fraction(count) - N * density)
+                    complement = tuple(i for i in range(len(conductors))
+                                       if i not in pattern)
+                    grid_bound = Fraction(0)
+                    for submask in range(1 << len(complement)):
+                        selected = pattern + tuple(
+                            complement[j] for j in range(len(complement))
+                            if submask & (1 << j))
+                        d = lcm(*(conductors[i] for i in selected)) if selected else 1
+                        grid_bound += 1 - Fraction(1, d)
+                    self.assertLessEqual(discrepancy, grid_bound)
+                    period = pattern_period(conductors)
+                    q_A = pattern_lcm(pattern, conductors)
+                    uniform_bound = (1 << (len(conductors) - len(pattern))) * (
+                        1 - Fraction(1, period))
+                    empty_term_refined = (
+                        ((1 << (len(conductors) - len(pattern))) - 1)
+                        * (1 - Fraction(1, period))
+                        + (1 - Fraction(1, q_A)))
+                    self.assertLessEqual(grid_bound, uniform_bound)
+                    self.assertLessEqual(grid_bound, empty_term_refined)
+                    self.assertLessEqual(discrepancy, uniform_bound)
+                    self.assertLessEqual(discrepancy, empty_term_refined)
+                    self.assertLess(grid_bound,
+                                    1 << (len(conductors) - len(pattern)))
+                    self.assertLess(discrepancy,
+                                    Fraction(1 << (len(conductors)
+                                                   - len(pattern))))
+
+    def test_uniform_mode_error_bound_equality_criterion(self):
+        # The sum of per-divisor grid bounds equals the uniform period cap
+        # exactly iff every d_J=ell; since J=empty has d_J=q_A, this is
+        # equivalent to q_A=ell (for ell>1).  At ell=1 every error is zero.
+        from itertools import product
+        for length in range(4):
+            for conductors in product(range(1, 5), repeat=length):
+                period = pattern_period(conductors)
+                for mask in range(1 << length):
+                    pattern = tuple(i for i in range(length)
+                                    if mask & (1 << i))
+                    complement = tuple(i for i in range(length)
+                                       if i not in pattern)
+                    sum_bound = Fraction(0)
+                    for submask in range(1 << len(complement)):
+                        selected = pattern + tuple(
+                            complement[j] for j in range(len(complement))
+                            if submask & (1 << j))
+                        d = lcm(*(conductors[i] for i in selected)) if selected else 1
+                        self.assertEqual(period % d, 0)
+                        sum_bound += 1 - Fraction(1, d)
+                    q_A = pattern_lcm(pattern, conductors)
+                    uniform = (1 << (length - len(pattern))) * (
+                        1 - Fraction(1, period))
+                    with self.subTest(conductors=conductors, pattern=pattern):
+                        self.assertLessEqual(sum_bound, uniform)
+                        self.assertEqual(sum_bound == uniform,
+                                         period == 1 or q_A == period)
+                        if period > 1 and q_A < period:
+                            self.assertLess(sum_bound, uniform)
+
+        # Equality of the discrepancy budget is not equality of the actual
+        # discrepancy: one-mode, one-point example with q_A=ell=3.
+        conductors, pattern = (3,), (0,)
+        density = pattern_density(conductors, pattern)
+        count = exact_pattern_count(1, 1, conductors, pattern)
+        sum_bound = Fraction(2, 3)
+        actual_discrepancy = abs(Fraction(count) - density)
+        self.assertEqual(pattern_period(conductors), 3)
+        self.assertEqual(pattern_lcm(pattern, conductors), 3)
+        self.assertEqual(sum_bound, 1 - Fraction(1, 3))
+        self.assertEqual(actual_discrepancy, Fraction(1, 3))
+        self.assertLess(actual_discrepancy, sum_bound)
+
+    def test_multiple_count_grid_bound_is_sharp_for_each_modulus(self):
+        # The floor identity works across zero and at negative endpoints too.
+        # The per-modulus constant is attained at [d,d], including d=1.
+        for d in range(1, 13):
+            grid_bound = 1 - Fraction(1, d)
+            self.assertEqual(abs(Fraction(1) - Fraction(1, d)), grid_bound)
+            for lower in range(-2 * d, 2 * d + 1):
+                for length in range(1, 2 * d + 1):
+                    upper = lower + length - 1
+                    count = upper // d - (lower - 1) // d
+                    direct = sum(m % d == 0 for m in range(lower, upper + 1))
+                    self.assertEqual(count, direct)
+                    self.assertLessEqual(abs(Fraction(count) - Fraction(length, d)),
+                                         grid_bound)
 
     def test_uniform_pattern_error_bound_without_enumerating_huge_period(self):
         conductors = (2**127 - 1, 3**83, 5**61, 7**47)
@@ -1437,6 +1783,24 @@ class DivisibilityPatternTests(unittest.TestCase):
                 1, 6, conductors, threshold)
         self.assertEqual((full_lower, full_upper, bracket_density, l1),
                          (2, 2, Fraction(1, 3), 1))
+        lp_only_full_upper = (6 * periodic_lp).numerator // (
+            6 * periodic_lp).denominator
+        self.assertEqual(6 * periodic_lp, Fraction(16, 5))
+        self.assertEqual(lp_only_full_upper, 3)
+        self.assertGreater(lp_only_full_upper, full_upper)
+        # With the one-term signed bracket, the two upper candidates are
+        # floor(Nx) and ceil(Nx+1)-1.  The exact density gives 2; LP and
+        # affine plug-ins give 3 and 4, respectively.
+        def ceil_fraction(x):
+            return -((-x.numerator) // x.denominator)
+
+        def one_term_upper_candidates(x):
+            return (6 * x.numerator // x.denominator,
+                    ceil_fraction(6 * x + 1) - 1)
+
+        self.assertEqual(one_term_upper_candidates(Fraction(1, 3)), (2, 2))
+        self.assertEqual(one_term_upper_candidates(periodic_lp), (3, 4))
+        self.assertEqual(one_term_upper_candidates(Fraction(3, 4)), (4, 5))
 
     def test_consolidated_high_lcm_interval_bound(self):
         conductors = (2, 3)

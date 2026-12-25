@@ -74,8 +74,191 @@ class Case8SourceRecordTests(unittest.TestCase):
         self.assertIn("Table 5: λ2 for realχ1 and ρ1", extracted)
         self.assertIn("0.04 0.94 3.96 3.511", extracted)
         self.assertIn("0.040 1.025 7.06 6.43", extracted)
+        for row in (
+                "0.05 0.93 3.67 3.268", "0.06 0.92 3.44 3.069",
+                "0.08 0.90 3.08 2.755", "0.10 0.89 2.83 2.511",
+                "0.12 0.88 2.612 2.313", "0.14 0.86 2.421 2.144",
+                "0.16 0.85 2.257 1.999", "0.18 0.84 2.111 1.870",
+                "0.20 0.83 1.985 1.755"):
+            self.assertIn(row, extracted)
         self.assertIn("the estimates of this section have not been proved", extracted)
         self.assertIn("extremely small values ofλ1", extracted)
+
+    def test_lemma85_text_anchor_separates_psi_phi_and_epsilon(self):
+        extracted = (SOURCE_DIR / "heath-brown-1992-linnik.txt").read_text(
+            encoding="utf-8")
+        paragraph = extracted[extracted.index("Lemma 8.5"):
+                              extracted.index("Lemma 8.6")]
+        # The text layer concatenates simple fractions.  Record the printed
+        # token strings, but do not claim this test itself visually verifies
+        # their fraction bars or the analytic statement.
+        self.assertIn("φ(χ1) = 14", extracted)
+        self.assertIn("f (0)( 1124 + ε)", paragraph)
+        self.assertIn("ψ = 12 φ(χ1)", extracted)
+        self.assertIn("1124", extracted[extracted.index("Lemma 8.5"):])
+        self.assertIn("97216", extracted)
+
+    def test_phi_weight_arithmetic_reproduces_eleven_over_twenty_four(self):
+        # Arithmetic cross-check only: with weights 1/2,1/2,1/4,1/4,
+        # phi(chi_1)=1/4, and the other three phi-values bounded by 1/3,
+        # the displayed upper bound is exactly 11/24.
+        psi_upper = (Fraction(1, 2) * Fraction(1, 4)
+                     + (Fraction(1, 2) + Fraction(1, 4) + Fraction(1, 4))
+                     * Fraction(1, 3))
+        self.assertEqual(psi_upper, Fraction(11, 24))
+        weights = (Fraction(1, 2), Fraction(1, 2),
+                   Fraction(1, 4), Fraction(1, 4))
+        phi_max = (Fraction(1, 4), Fraction(1, 3),
+                   Fraction(1, 3), Fraction(1, 3))
+        phi_one_lower = (Fraction(1, 4), Fraction(1, 4),
+                         Fraction(1, 3), Fraction(1, 3))
+        psi_at_max = sum(w * phi for w, phi in zip(weights, phi_max))
+        psi_lower_one = sum(w * phi for w, phi in zip(weights, phi_one_lower))
+        self.assertEqual(psi_at_max, Fraction(11, 24))
+        self.assertEqual(psi_at_max - psi_lower_one, Fraction(1, 24))
+        self.assertLess(psi_lower_one, Fraction(11, 24))
+        # Under these positive weights, equality requires all three bounded
+        # phi terms to attain 1/3; reducing any one term by d creates slack
+        # exactly equal to its coefficient times d.
+        d = Fraction(1, 12)
+        for index in (1, 2, 3):
+            with self.subTest(phi_index=index):
+                lowered = list(phi_max)
+                lowered[index] -= d
+                psi_lowered = sum(w * phi for w, phi in zip(weights, lowered))
+                self.assertEqual(psi_at_max - psi_lowered, weights[index] * d)
+
+    def test_extended_printed_table5_rows_have_positive_endpoint_margin(self):
+        # Finite transcription/arithmetic audit only.  For each adjacent pair
+        # through b=.20, the later row's printed lambda_2 exceeds a certified
+        # rational upper bound for A0 at the earlier endpoint.  Conditional on
+        # a uniform row floor for all lambda_1<=b, this handles (a,b]; it does
+        # not establish that row quantifier or any zero-free input.
+        rows = (
+            ("0.010", "5.68"), ("0.015", "5.18"),
+            ("0.020", "4.83"), ("0.03", "4.33"),
+            ("0.04", "3.96"), ("0.05", "3.67"),
+            ("0.06", "3.44"), ("0.08", "3.08"),
+            ("0.10", "2.83"), ("0.12", "2.612"),
+            ("0.14", "2.421"), ("0.16", "2.257"),
+            ("0.18", "2.111"), ("0.20", "1.985"),
+        )
+        margins = []
+        for (left, _), (_, printed) in zip(rows, rows[1:]):
+            with self.subTest(left=left):
+                upper_a0 = Fraction(12, 11) * _log_rational_bounds(
+                    1 / Fraction(left), terms=12)[1]
+                margin = Fraction(printed) - upper_a0
+                self.assertGreater(margin, 0)
+                margins.append(margin)
+        # The tightest printed adjacent comparison is .06 -> .08; even its
+        # exact rational certificate exceeds 0.01.
+        self.assertGreater(min(margins), Fraction(1, 100))
+
+    def test_extended_adjacent_margin_minimum_is_the_printed_006_to_008_pair(self):
+        rows = (
+            ("0.010", "5.68"), ("0.015", "5.18"),
+            ("0.020", "4.83"), ("0.03", "4.33"),
+            ("0.04", "3.96"), ("0.05", "3.67"),
+            ("0.06", "3.44"), ("0.08", "3.08"),
+            ("0.10", "2.83"), ("0.12", "2.612"),
+            ("0.14", "2.421"), ("0.16", "2.257"),
+            ("0.18", "2.111"), ("0.20", "1.985"),
+        )
+        margins = []
+        for (left, _), (_, printed) in zip(rows, rows[1:]):
+            upper_a0 = Fraction(12, 11) * _log_rational_bounds(
+                1 / Fraction(left), terms=12)[1]
+            margins.append((Fraction(printed) - upper_a0, left))
+        minimum, left = min(margins)
+        self.assertEqual(left, "0.06")
+        self.assertGreater(minimum, Fraction(1, 100))
+        self.assertLess(minimum, Fraction(11, 1000))
+
+    def test_full_table_margin_survives_hypothetical_lambda2_rounding_only(self):
+        # Conditional sensitivity check: if each printed lambda_2 is a nearest
+        # two-decimal value with absolute error <=.005, while printed lambda_1
+        # endpoints are exact, the weakest certified margin still exceeds
+        # .01-.005=.005.  The source does not establish this rounding model.
+        rows = (
+            ("0.010", "5.68"), ("0.015", "5.18"),
+            ("0.020", "4.83"), ("0.03", "4.33"),
+            ("0.04", "3.96"), ("0.05", "3.67"),
+            ("0.06", "3.44"), ("0.08", "3.08"),
+            ("0.10", "2.83"), ("0.12", "2.612"),
+            ("0.14", "2.421"), ("0.16", "2.257"),
+            ("0.18", "2.111"), ("0.20", "1.985"),
+        )
+        margins = []
+        for (left, _), (_, printed) in zip(rows, rows[1:]):
+            upper_a0 = Fraction(12, 11) * _log_rational_bounds(
+                1 / Fraction(left), terms=12)[1]
+            margins.append(Fraction(printed) - upper_a0)
+        hypothetical_floor_error = Fraction(1, 200)
+        self.assertGreater(min(margins), Fraction(1, 100))
+        self.assertGreater(min(margins) - hypothetical_floor_error, 0)
+
+    def test_full_table_uniform_floor_loss_budget_is_more_than_one_hundredth(self):
+        # For each row after the first, compute a certified budget p-U where
+        # U>A0(a).  All budgets exceed .01, so a hypothetical common downward
+        # floor error delta<=.01 leaves strict endpoint separation, with the
+        # displayed lambda_1 endpoints held exact.  No such source error bound
+        # or endpoint exactness is asserted by this test.
+        rows = (
+            ("0.010", "5.68"), ("0.015", "5.18"),
+            ("0.020", "4.83"), ("0.03", "4.33"),
+            ("0.04", "3.96"), ("0.05", "3.67"),
+            ("0.06", "3.44"), ("0.08", "3.08"),
+            ("0.10", "2.83"), ("0.12", "2.612"),
+            ("0.14", "2.421"), ("0.16", "2.257"),
+            ("0.18", "2.111"), ("0.20", "1.985"),
+        )
+        delta = Fraction(1, 100)
+        budgets = []
+        for (left, _), (_, printed) in zip(rows, rows[1:]):
+            U = Fraction(12, 11) * _log_rational_bounds(
+                1 / Fraction(left), terms=12)[1]
+            budget = Fraction(printed) - U
+            self.assertGreater(budget, delta)
+            self.assertGreater(Fraction(printed) - delta, U)
+            budgets.append(budget)
+        self.assertEqual(len(budgets), 13)
+
+    def test_left_endpoint_rounding_can_exceed_printed_comparison_margin(self):
+        # If the displayed .06 endpoint were only a nearest-.01 value, .055
+        # could be the actual left endpoint.  The resulting increase in A0
+        # is (12/11)log(12/11), far larger than the .06 -> .08 printed margin.
+        # Bound it by exact rational atanh certificates, not float arithmetic.
+        _, log_upper = _log_rational_bounds(Fraction(12, 11), terms=12)
+        log_lower, _ = _log_rational_bounds(Fraction(12, 11), terms=12)
+        endpoint_drift_lower = Fraction(12, 11) * log_lower
+        endpoint_drift_upper = Fraction(12, 11) * log_upper
+        self.assertGreater(endpoint_drift_lower, Fraction(9492150, 10 ** 8))
+        self.assertLess(endpoint_drift_upper, Fraction(9492151, 10 ** 8))
+        self.assertGreater(endpoint_drift_lower, Fraction(9, 100))
+        self.assertLess(endpoint_drift_upper, Fraction(1, 10))
+        printed_pair_margin = Fraction("3.08") - Fraction(12, 11) * (
+            _log_rational_bounds(Fraction(50, 3), terms=12)[1])
+        self.assertGreater(printed_pair_margin,
+                           Fraction(1082467262, 10 ** 11))
+        self.assertLess(printed_pair_margin,
+                        Fraction(1082467263, 10 ** 11))
+        self.assertGreater(printed_pair_margin, 0)
+        self.assertLess(printed_pair_margin, Fraction(11, 1000))
+        self.assertGreater(endpoint_drift_lower, printed_pair_margin)
+
+    def test_assumed_row_floor_passes_adjacent_band_by_monotonicity(self):
+        # Conditional endpoint propagation: if a row floor L >= A0(a),
+        # then A0(x)<L for every a<x<=b, since A0 strictly decreases.
+        # Here L is a printed rational stand-in, not a certified zero bound.
+        a, b, floor = Fraction(3, 50), Fraction(2, 25), Fraction("3.08")
+        _, endpoint_log_upper = _log_rational_bounds(1 / a, terms=12)
+        endpoint_a0_upper = Fraction(12, 11) * endpoint_log_upper
+        self.assertGreater(floor, endpoint_a0_upper)
+        midpoint = (a + b) / 2
+        _, midpoint_log_lower = _log_rational_bounds(1 / midpoint, terms=12)
+        midpoint_a0_lower = Fraction(12, 11) * midpoint_log_lower
+        self.assertLess(midpoint_a0_lower, floor)
 
     def test_printed_table5_rows_cover_adjacent_endpoint_comparisons(self):
         # Finite decimal transcription check only.  If row b is an interval
@@ -298,6 +481,28 @@ class Case8SourceRecordTests(unittest.TestCase):
         self.assertLess(first_budget, later_cap)
         self.assertEqual(Fraction("5.68") - first_budget,
                          (Fraction(12, 11) - epsilon) * t0)
+
+    def test_nondecreasing_endpoint_sign_does_not_exclude_flat_zero_segment(self):
+        # H is nondecreasing, but H(s)=0 and H(y)>=0 do not imply y>=s.
+        H = lambda y: max(Fraction(0), y - 1)
+        s, y = Fraction(1), Fraction(1, 2)
+        self.assertLess(y, s)
+        self.assertLessEqual(H(s), 0)
+        self.assertGreaterEqual(H(y), 0)
+        # A strict sign at s, or strict increase throughout the excluded
+        # range, is what rules out such a smaller admissible y.
+        strict_H = lambda x: x - s
+        self.assertEqual(strict_H(s), 0)
+        self.assertLess(strict_H(y), 0)
+
+    def test_perturbation_subtracts_baseline_constant(self):
+        # K is a toy constant, NOT a transcription of Lemma 8.5.
+        D, F0, f0 = Fraction(2), Fraction(3), Fraction(4)
+        K, eta = Fraction(2, 5), Fraction(1, 100)
+        baseline = D - F0 + K * f0
+        perturbed = D - F0 + (K + eta) * f0
+        self.assertEqual(perturbed - baseline, eta * f0)
+        self.assertNotEqual(perturbed - baseline, (K + eta) * f0)
 
     def test_generic_endpoint_root_perturbation_bound_and_boundary(self):
         # Exact rational model H0(y)=m(y-r), whose derivative lower bound is
